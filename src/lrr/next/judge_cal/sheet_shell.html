@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="@@CSP@@">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grading sheet @@SHEET@@</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<main id="sheet" @@SETTINGS@@>
+<h1>Grading sheet</h1>
+<section class="rubric" aria-label="How to grade">
+@@RUBRIC@@
+</section>
+<p class="before">@@BEFORE@@</p>
+<label class="blind"><input type="checkbox" id="blind"> @@BLIND@@</label>
+<p id="progress" aria-live="polite"></p>
+<nav class="moves" aria-label="Cards">
+<button type="button" id="previous">Previous card</button>
+<span id="position"></span>
+<button type="button" id="next">Next card</button>
+</nav>
+<article id="card" aria-live="polite">
+<h2>Question</h2>
+<p id="question"></p>
+<h2>Reference</h2>
+<p id="reference"></p>
+<h2>Answers to grade</h2>
+<ol id="items"></ol>
+<label class="flag"><input type="checkbox" id="flag"> The reference looks wrong or ambiguous</label>
+</article>
+<p class="keys">Keys: 1 full, 2 partial, 3 wrong, 4 cannot judge, for the selected answer;
+up and down select an answer; left and right move between cards; r marks the reference.
+Progress is kept in this browser as you go. Export when you are done, and hand in the file.</p>
+<section class="tools" aria-label="Save and restore">
+<button type="button" id="export">Export</button>
+<label class="import">Import an exported file
+<input type="file" id="import" accept="application/json,.json"></label>
+<button type="button" id="clear">Clear saved progress</button>
+<p id="message" role="status"></p>
+<label class="exported">The exported file, in case the download is blocked:
+<textarea id="exported" readonly rows="4"></textarea></label>
+</section>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

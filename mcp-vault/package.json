@@ -1,0 +1,24 @@
+{
+  "name": "mcp-vault",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Read-only MCP server for an Obsidian-style Markdown vault: search, read, links, backlinks, tags and frontmatter queries.",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.10.1",
+    "typescript": "7.0.2"
+  }
+}

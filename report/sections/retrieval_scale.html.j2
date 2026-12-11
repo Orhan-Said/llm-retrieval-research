@@ -1,0 +1,13 @@
+{# Included by retrieval.html.j2 once vault-XL results exist. #}
+{% set sizes = ["vault-S", "vault-L", "vault-XL"] %}
+<h3>The same questions as the vault grows</h3>
+<p>The three vault sizes are nested: every note of the small vault is in the large ones, so the {{ qn("all", "with_evidence") }} answerable questions and their evidence stay the same while the vault grows from {{ corpus("notes", "vault-S") | f0 }} to {{ corpus("notes", "vault-XL") | f0 }} notes.</p>
+{% call m.chart("qualityBySize", {"corpora": sizes}, "Evidence recall@5 as the vault grows " ~ ((corpus("notes", "vault-XL") / corpus("notes", "vault-S")) | f0) ~ " times over", "Each panel highlights one method; the grey lines are the other methods. Same " ~ qn("all", "with_evidence") ~ " questions at every size.") %}
+  {% for name in sizes %}
+  {{ m.table(rows("retrieval", corpus=name, embedder="bge-base", questions="all"), [("method", "Method", "label"), ("recall@5", "Evidence recall@5", "ci"), ("complete@5", "Complete@5", "ci"), ("mrr", "MRR", "f3")], name | label) }}
+  {% endfor %}
+  {% for name in sizes %}{% if has("retrieval_latency", corpus=name, embedder="bge-base") %}
+  {{ m.table(rows("retrieval_latency", corpus=name, embedder="bge-base"), latency_columns, (name | label) ~ ": per-query latency") }}
+  {% endif %}{% endfor %}
+{% endcall %}
+{% include "sections/retrieval_scale_findings.html.j2" %}

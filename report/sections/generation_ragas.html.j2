@@ -1,0 +1,77 @@
+{# Included by generation_results.html.j2 once judge scores exist. Every figure comes from
+   ragas.csv, judge_agreement.csv, judge_vs_exact_match.csv and generation.csv. The cut at
+   which the judge's answer accuracy counts as "correct" (0.75) is CORRECT_FROM in
+   src/lrr/summary_judge.py, a fixed property of the code. #}
+{% import "macros.html.j2" as m %}
+{% set metrics = [("faithfulness", "Faithfulness"), ("answer_relevancy", "Answer relevancy"), ("context_precision", "Context precision"), ("context_recall", "Context recall"), ("answer_accuracy", "Answer accuracy")] %}
+{% set heading = dict(metrics) %}
+{% set judge = env.models.judge.model %}
+{% macro heat(corpus) %}
+<div class="scroll">
+<table class="heat">
+  <caption>Mean Ragas score per arm on {{ corpus | label }}, judge {{ judge }}. Darker is higher.</caption>
+  <thead><tr><th scope="col">Arm</th>{% for key, name in metrics %}<th scope="col">{{ name }}</th>{% endfor %}<th scope="col">Answers</th></tr></thead>
+  <tbody>
+  {% for row in rows("ragas", corpus=corpus, judge=judge, metric="faithfulness") %}
+    <tr><th scope="row">{{ row.arm | label }}</th>
+    {% for key, name in metrics %}
+      {% if has("ragas", corpus=corpus, judge=judge, arm=row.arm, metric=key) %}
+      {% set value = pick("ragas", "mean", corpus=corpus, judge=judge, arm=row.arm, metric=key) %}
+      {% if value is none %}<td>n/a</td>{% else %}<td class="h{{ ' hot' if value > 0.6 }}" style="--v: {{ value | f2 }}">{{ value | f2 }}</td>{% endif %}
+      {% else %}<td>n/a</td>{% endif %}
+    {% endfor %}
+    <td>{{ row.n | f0 }}{% if not row.complete %} of {{ row.planned | f0 }}{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}
+{# Per corpus: the arms the judge graded, the answer arms it left out, and for each metric
+   the lowest and highest arm mean. #}
+{% set spread = {} %}
+{% set graded, skipped = {}, {} %}
+{% for corpus in ["vault-S", "musique"] %}
+{% set arms = rows("ragas", corpus=corpus, judge=judge, metric="faithfulness") | map(attribute="arm") | list %}
+{% set _ = graded.update({corpus: arms}) %}
+{% set _ = skipped.update({corpus: rows("generation", corpus=corpus, questions="answerable") | map(attribute="arm") | reject("in", arms) | list}) %}
+{% for key, name in metrics %}
+{% set found = rows("ragas", corpus=corpus, judge=judge, metric=key) | sort(attribute="mean") | list %}
+{% if found %}{% set _ = spread.update({corpus ~ "|" ~ key: {"low": found[0], "high": found[-1], "arms": found | length, "max_low": found | map(attribute="low") | max, "min_high": found | map(attribute="high") | min}}) %}{% endif %}
+{% endfor %}
+{% endfor %}
+{% macro names(arms) -%}{% for a in arms %}{{ a | label }}{{ "" if loop.last else (" and " if loop.revindex == 2 else "; ") }}{% endfor %}{%- endmacro %}
+{% macro width(corpus, key) -%}{% set s = spread[corpus ~ "|" ~ key] %}{{ (s.high.mean - s.low.mean) | f2 }}{%- endmacro %}
+<h3>Ragas scores</h3>
+<p>{{ ev("measured") }} Ragas{{ cite("ragas") }} grades each answer and its retrieved context with a judge model. The judge here is {{ judge }}, from a different vendor than the generator, so no model grades its own family. A model graded these answers, and no person has graded them yet. The <a href="#followup-judge_cal">judge-calibration follow-up</a> prepares that check. Scores are for the first repeat of each arm. The judge graded {{ graded["vault-S"] | length }} of the {{ rows("generation", corpus="vault-S", questions="answerable") | length }} vault arms and left out {{ names(skipped["vault-S"]) }}. On MuSiQue it graded {{ graded["musique"] | length }} of the {{ rows("generation", corpus="musique", questions="answerable") | length }} arms and left out {{ names(skipped["musique"]) }}. The last column counts the answers graded for faithfulness. Where the judge run stopped short of the answers it was meant to grade, the column says so. For {{ "long_context" | label }} the judge graded faithfulness on a sample of {{ pick("ragas", "n", corpus="vault-S", judge=judge, arm="long_context", metric="faithfulness") | f0 }} questions only. A cell reads n/a where a metric does not apply to an arm or where no answer was graded.</p>
+{{ heat("vault-S") }}
+{% if graded["musique"] %}
+{{ heat("musique") }}
+{% endif %}
+{% set fv, av = spread["vault-S|faithfulness"], spread["vault-S|answer_accuracy"] %}
+{% set fm, am = spread["musique|faithfulness"], spread["musique|answer_accuracy"] %}
+<p>{{ ev("measured") }} <strong>Faithfulness does not separate the arms, and answer accuracy does.</strong> On the vault, mean faithfulness runs from {{ fv.low.mean | f2 }} for {{ fv.low.arm | label }} to {{ fv.high.mean | f2 }} for {{ fv.high.arm | label }}, a spread of {{ width("vault-S", "faithfulness") }}. Answer accuracy runs from {{ av.low.mean | f2 }} for {{ av.low.arm | label }} to {{ av.high.mean | f2 }} for {{ av.high.arm | label }}, a spread of {{ width("vault-S", "answer_accuracy") }}. On MuSiQue the two spreads are {{ width("musique", "faithfulness") }} and {{ width("musique", "answer_accuracy") }}. Context recall also separates the arms, with a spread of {{ width("vault-S", "context_recall") }} on the vault and {{ width("musique", "context_recall") }} on MuSiQue. On both corpora every arm's 95% interval for faithfulness overlaps every other arm's. {{ ev("opinion") }} The likely reason is what faithfulness asks. It checks whether a reply is supported by the passages the arm retrieved, not whether those passages hold the answer, so an arm that retrieved the wrong notes and said NOT_FOUND can still score well.{{ require((fv.high.mean - fv.low.mean) * 4 < av.high.mean - av.low.mean and (fm.high.mean - fm.low.mean) * 4 < am.high.mean - am.low.mean, "faithfulness spreads less than a quarter as far as answer accuracy on both corpora") }}{{ require(fv.max_low < fv.min_high and fm.max_low < fm.min_high, "every faithfulness interval overlaps every other on both corpora") }}{{ require(av.low.high < av.high.low and am.low.high < am.high.low, "answer accuracy separates the lowest and the highest arm on both corpora") }}{% set rv, rm = spread["vault-S|context_recall"], spread["musique|context_recall"] %}{{ require(rv.high.mean - rv.low.mean > 0.3 and rm.high.mean - rm.low.mean > 0.3, "context recall spreads by more than 0.3 on both corpora") }}</p>
+{% set agreement = rows("judge_agreement") %}
+{% if agreement %}
+{% set judge_a, judge_b = agreement[0].judge_a, agreement[0].judge_b %}
+{{ require(agreement | map(attribute="judge_a") | unique | list == [judge_a] and agreement | map(attribute="judge_b") | unique | list == [judge_b] and judge in [judge_a, judge_b], "one pair of judges, one of them the main judge") }}
+{% set second = judge_a if judge_b == judge else judge_b %}
+{% set second_rows = rows("ragas", corpus="vault-S", judge=second, metric="answer_accuracy") %}
+{% set second_n = second_rows | sum(attribute="n") %}
+{% set low_rank = agreement | selectattr("spearman", "lt", 0.7) | map(attribute="metric") | list %}
+{% set high_rank = agreement | selectattr("spearman", "gt", 0.85) | map(attribute="metric") | list %}
+{% set by = {} %}{% for row in agreement %}{% set _ = by.update({row.metric: row}) %}{% endfor %}
+<h3>Do two judges agree?</h3>
+<p>{{ ev("measured") }} A second judge, {{ second }}, from the same vendor as {{ judge }}, graded {{ second_n | f0 }} of the same answers, {{ second_rows[0].n | f0 }} questions in each of {{ names(second_rows | map(attribute="arm") | list) }}. The two judges rank the answers alike on {% for k in high_rank %}{{ heading[k] | lower }} (rank correlation {{ by[k].spearman | f3 }}){{ "" if loop.last else " and " }}{% endfor %}. They rank them less alike on {% for k in low_rank %}{{ heading[k] | lower }} ({{ by[k].spearman | f3 }}){{ "" if loop.last else (" and " if loop.revindex == 2 else ", ") }}{% endfor %}.{% if "context_precision" in by and by.context_precision.n < second_n %} The context precision figure rests on {{ by.context_precision.n | f0 }} answers, because {{ "agentic_vault" | label }} gets no context precision.{{ require("agentic_vault" in second_rows | map(attribute="arm") | list and not has("ragas", corpus="vault-S", judge=second, arm="agentic_vault", metric="context_precision") and by.context_precision.n == second_n - second_rows[0].n, "the agent arm has no context precision, so that correlation rests on the other two arms") }}{% endif %} On answer relevancy their means also differ, {{ by.answer_relevancy.mean_a | f2 }} for {{ judge_a }} against {{ by.answer_relevancy.mean_b | f2 }} for {{ judge_b }}. So the scores for {% for k in low_rank %}{{ heading[k] | lower }}{{ "" if loop.last else (" and " if loop.revindex == 2 else ", ") }}{% endfor %} depend on which judge graded them. Two judges of one vendor that agree would still not show what a judge from another vendor, or a person, would say.{{ require(second_rows | map(attribute="n") | unique | list | length == 1 and second_n == by.answer_accuracy.n, "the second judge graded the same number of questions in each arm, and those are the answers the agreement rests on") }}{{ require("faithfulness" in low_rank and "answer_relevancy" in low_rank and "context_recall" in high_rank and "answer_accuracy" in high_rank and low_rank | length + high_rank | length == agreement | length, "rank correlation is low for faithfulness and answer relevancy, high for context recall and answer accuracy, and every metric is one or the other") }}{{ require((by.answer_relevancy.mean_a - by.answer_relevancy.mean_b) | abs > 0.05, "the two judges' answer relevancy means differ by more than 0.05") }}</p>
+{% set agreement_named = [] %}
+{% for row in agreement %}{% set _ = agreement_named.append(dict(row, metric=heading[row.metric])) %}{% endfor %}
+{{ m.table(agreement_named, [("metric", "Metric", "text"), ("n", "Answers", "f0"), ("mean_a", "Mean, " ~ judge_a, "f3"), ("mean_b", "Mean, " ~ judge_b, "f3"), ("mean_abs_diff", "Mean absolute difference", "f3"), ("spearman", "Rank correlation", "f3")], "Two judges on the same answers") }}
+{% endif %}
+{% set against_em = rows("judge_vs_exact_match") %}
+{% if against_em %}
+{% set main = rows("judge_vs_exact_match", judge=judge) %}
+{% set other = against_em | rejectattr("judge", "equalto", judge) | list %}
+{% set graded_all = rows("ragas", judge=judge, metric="answer_accuracy") | sum(attribute="n") %}
+{{ require(main | length == 1 and main[0].n == graded_all, "the main judge's row covers every answer it graded for answer accuracy on both corpora") }}
+<p>{{ ev("measured") }} The judge's answer accuracy can also be checked against exact match, which needs no model. A judge counts an answer as correct when it scores it at 0.75 or more (<code>CORRECT_FROM</code> in <code>src/lrr/summary_judge.py</code>). Over all {{ main[0].n | f0 }} answers that {{ judge }} graded on both corpora, its verdict agrees with exact match on {{ (main[0].agree * 100) | f1 }}% of them. It calls {{ main[0].judge_yes_em_no | f0 }} answers correct that exact match scores wrong, and {{ main[0].judge_no_em_yes | f0 }} answers wrong that exact match scores right.{% for row in other %} The row for {{ row.judge }} rests on far fewer answers, {{ row.n | f0 }}, so its agreement of {{ row.agree | f3 }} says much less.{{ require(row.n * 10 < main[0].n, "the second judge's row rests on under a tenth of the main judge's answers") }}{% endfor %}{{ require(main[0].agree > 0.9, "the main judge agrees with exact match on over 90% of answers") }}</p>
+{{ m.table(against_em, [("judge", "Judge", "text"), ("n", "Answers", "f0"), ("agree", "Agreement with exact match", "f3"), ("judge_yes_em_no", "Judge yes, exact match no", "f0"), ("judge_no_em_yes", "Judge no, exact match yes", "f0")]) }}
+{% endif %}

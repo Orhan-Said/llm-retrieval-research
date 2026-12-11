@@ -1,0 +1,122 @@
+{# Included by generation.html.j2 once answers exist. #}
+{% import "macros.html.j2" as m %}
+{% set answer_columns = [("arm", "Arm", "label"), ("n", "Questions", "f0"), ("planned", "Planned", "f0"), ("repeats", "Repeats", "f0"), ("em", "Exact match", "f3"), ("em_low", "95% low", "f2"), ("em_high", "95% high", "f2"), ("f1", "Token F1", "f3"), ("em_sd_runs", "SD between repeats", "f3"), ("abstained", "Said NOT_FOUND", "f3"), ("unresolved_errors", "Failed calls", "text")] %}
+{# context_tokens is the o200k count of the contexts a row recorded (lrr.run_generation.to_row).
+   long_context records a placeholder for the whole corpus, not the corpus, so its cell is
+   shown as n/a; its input tokens column carries the provider's count of the prompt. #}
+{% set cost_columns = [("arm", "Arm", "label"), ("usd_per_question", "USD per question", "f4"), ("input_tokens", "Input tokens (provider count)", "f0"), ("output_tokens", "Output tokens", "f0"), ("llm_calls", "Model calls", "f2"), ("context_tokens", "Context shown, o200k tokens", "f0"), ("p50_s", "Median s", "f2"), ("p95_s", "95th pct s", "f2")] %}
+{% set pair_columns = [("corpus", "Corpus", "label"), ("arm", "Arm", "label"), ("against", "Against", "label"), ("n", "Questions", "f0"), ("diff", "Difference in exact match", "signed"), ("low", "95% low", "signed"), ("high", "95% high", "signed"), ("p", "p", "p"), ("p_holm", "p after Holm", "p"), ("ahead", "Questions ahead", "f0"), ("behind", "Questions behind", "f0")] %}
+{# The pairs generation_findings.html.j2 cites, in the order it cites them. #}
+{% set cited_pairs = [("vault-S", "agentic_search", "graph_expand"), ("vault-S", "agentic_vault", "graph_expand"), ("vault-S", "agentic_hybrid", "graph_expand"),
+  ("vault-S", "long_context", "agentic_search"), ("vault-S", "long_context", "agentic_vault"), ("vault-S", "long_context", "agentic_hybrid"),
+  ("vault-S", "agentic_search", "agentic_vault"), ("vault-S", "agentic_search", "agentic_hybrid"), ("vault-S", "agentic_vault", "agentic_hybrid"),
+  ("vault-S", "graph_expand", "hybrid_rerank"), ("vault-S", "graph_expand", "kg_rag"), ("vault-S", "graph_expand", "bm25"),
+  ("vault-S", "hybrid_rerank", "kg_rag"), ("vault-S", "hybrid_rerank", "bm25"), ("vault-S", "kg_rag", "bm25"),
+  ("vault-S", "hyde", "dense"), ("vault-S", "hybrid_rerank", "hybrid"), ("vault-S", "multi_query", "dense"), ("vault-S", "multi_query", "hybrid"),
+  ("vault-S", "text2sql", "graph_expand"), ("vault-S", "text2sql", "hybrid_rerank"),
+  ("musique", "agentic_hybrid", "hybrid_rerank"), ("musique", "closed_book", "bm25"),
+  ("vault-S", "bm25", "dense"), ("musique", "bm25", "dense"), ("vault-S", "hybrid", "dense"), ("musique", "hybrid", "dense"),
+  ("musique", "multi_query", "dense")] %}
+<p class="lede">{{ ev("measured") }} Every arm answers the same questions with the same generator and the same answer rules, so arms differ only in what they put in front of the model. An answer scores 1 for an exact match with the reference answer and 0 otherwise (<code>score_answer</code> in <code>src/lrr/metrics.py</code>). Text is compared after lower-casing it and removing punctuation and the articles a, an and the. A date matches when the first date in the answer is the reference date, in any of the date forms the scorer reads. A number matches when the first number in the answer equals the reference value as a number. A list matches only when its items, split at commas, semicolons, line breaks and the word "and", form exactly the reference set. So a partly right list scores 0, and only token F1 gives it partial credit. A question's score is its mean over the repeats. The interval around one arm's score is a 95% Wilson interval over questions. Two arms are compared with a paired bootstrap over the same questions (<code>lrr.stats.paired_diff</code>, 10,000 draws). A difference is called measurable when its 95% interval excludes zero and its p is below 0.03. When the interval touches zero, or p lies between 0.03 and about 0.06, the report calls the difference not settled, because the verdict then depends on the order of the bootstrap draws.</p>
+{% set answerable = rows("generation", corpus="vault-S", questions="answerable") %}
+{% set short = answerable | rejectattr("complete") | list %}
+{% if short %}
+<p class="note"><strong>Not every arm finished.</strong> {{ short | length }} of {{ answerable | length }} arms stopped before asking every planned question in every repeat, because the run reached its spend cap or was interrupted: {% for row in short %}{{ row.arm | label }} ({{ row.n | f0 }} of {{ row.planned | f0 }}){{ ", " if not loop.last else "." }}{% endfor %} Their scores cover fewer questions than the others and are not directly comparable.</p>
+{% else %}
+<p>Every arm was asked every planned question in every repeat ({{ answerable[0].planned | f0 }} answerable questions an arm). A call that failed counts as asked and as a wrong answer. The table's last column lists those.</p>
+{{ require(answerable | map(attribute="planned") | unique | list | length == 1, "every arm was planned on the same number of answerable questions") }}
+{% endif %}
+{% set findings_part = "vault" %}
+{% include "sections/generation_findings.html.j2" %}
+
+<h3>Answer accuracy on the vault</h3>
+{% call m.chart("answerQuality", {"corpus": "vault-S"}, "Exact match on the vault's " ~ (qn("all", "with_evidence") | f0) ~ " answerable questions", "Dot is the mean over questions and repeats, line the 95% Wilson interval over questions.") %}
+  {{ m.table(rows("generation", corpus="vault-S", questions="answerable"), answer_columns) }}
+{% endcall %}
+{% call m.chart("answerByType", {"corpus": "vault-S"}, "Exact match by question type", (qn("factoid") | f0) ~ " questions per type. Intervals are wide at this size, so read differences inside a panel with care.") %}
+  {% for kind in ["factoid", "multi-hop", "cross-note", "link-following"] %}
+  {{ m.table(rows("generation", corpus="vault-S", questions=kind), answer_columns[:8], kind | label) }}
+  {% endfor %}
+{% endcall %}
+{% if has("generation_vs_dense", corpus="vault-S", arm="bm25", questions="answerable", metric="em") %}
+<h3>Each arm against naive RAG</h3>
+<p>Paired over the same questions. A positive difference means the arm answered more questions exactly than dense retrieval with the same generator.</p>
+{{ m.table(rows("generation_vs_dense", corpus="vault-S", questions="answerable", metric="em"), [("arm", "Arm", "label"), ("n", "Questions", "f0"), ("diff", "Difference in exact match", "signed"), ("low", "95% low", "signed"), ("high", "95% high", "signed"), ("p", "Bootstrap p", "f4")]) }}
+{% endif %}
+
+<h3>The pairs the findings cite</h3>
+{% set cited = [] %}
+{% for corpus, arm, against in cited_pairs %}
+{% set found = rows("generation_pairs", corpus=corpus, arm=arm, against=against, questions="answerable", metric="em") %}
+{{ require(found | length == 1, "one pair row for " ~ arm ~ " against " ~ against ~ " on " ~ corpus) }}
+{% set _ = cited.append(found[0]) %}
+{% endfor %}
+<p>Each row pairs two arms over the same answerable questions. A question counts as ahead when its mean over the repeats is higher for the arm than for the arm it is compared against, and as behind when it is lower. The p after Holm's adjustment treats every pair of arms of one corpus as one family ({{ cited[0].family | f0 }} pairs on the vault). It is given for readers who want a family-wise reading. The findings use the unadjusted interval. They call a difference not settled when its interval touches zero or its p lies between 0.03 and about 0.06.</p>
+{{ m.table(cited, pair_columns) }}
+
+<h3>What the generator was shown</h3>
+<p>{{ ev("measured") }} For the {{ rows("generation_evidence", corpus="vault-S", questions="answerable") | length }} one-shot arms that return a ranked list, the table splits the answerable question-repeats by outcome and by whether the arm's top five notes held a note of every evidence group ("shown"). The generator was handed the top five chunks. For {{ "parent_doc" | label }} and {{ "graph_ppr" | label }} those are the first five notes. For the arms that rank chunks, two chunks can come from one note, so "shown" is an upper bound on what the generator saw. A shown note does not mean that its evidence passage was shown. {{ "kg_rag" | label }}, {{ "text2sql" | label }} and the agents are left out, because what they show is not a top-five list (<code>src/lrr/summary_answers.py</code>).</p>
+{{ m.table(rows("generation_evidence", corpus="vault-S", questions="answerable"), [("arm", "Arm", "label"), ("attempts", "Question-repeats", "f0"), ("shown", "Shown", "f0"), ("shown_correct", "Shown, correct", "f0"), ("shown_not_found", "Shown, NOT_FOUND", "f0"), ("shown_wrong", "Shown, wrong", "f0"), ("missing", "Missing", "f0"), ("missing_correct", "Missing, correct", "f0"), ("missing_not_found", "Missing, NOT_FOUND", "f0"), ("missing_wrong", "Missing, wrong", "f0"), ("correct_given_shown", "Correct when shown", "f3"), ("correct_given_missing", "Correct when missing", "f3")], "Answerable vault questions, three repeats each") }}
+
+<h3>When the answer is not there</h3>
+{% set evidence_rows = rows("generation_evidence", corpus="vault-S", questions="answerable") %}
+{% call m.chart("abstention", {"corpus": "vault-S"}, "How often each arm declines to answer", (qn("unanswerable") | f0) ~ " questions have no answer in the vault, and " ~ (qn("all", "with_evidence") | f0) ~ " do. An arm should say NOT_FOUND to the first kind and not to the second.") %}
+<div class="scroll">
+<table>
+  <caption>Declining on the questions with no answer, and on the questions that have one. Shares of question-repeats.</caption>
+  <thead><tr><th scope="col">Arm</th><th class="num" scope="col">Unanswerable questions</th><th class="num" scope="col">Correctly declined</th><th class="num" scope="col">Answerable questions</th><th class="num" scope="col">Said NOT_FOUND to an answerable question</th><th class="num" scope="col">Wrong answer, not NOT_FOUND</th></tr></thead>
+  <tbody>
+  {% for row in rows("generation", corpus="vault-S", questions="unanswerable") %}
+  {% set split = evidence_rows | selectattr("arm", "equalto", row.arm) | list %}
+    <tr><th scope="row">{{ row.arm | label }}</th><td class="num">{{ row.n | f0 }}</td><td class="num">{{ row.declined_correctly | f3 }}</td><td class="num">{{ pick("generation", "n", corpus="vault-S", arm=row.arm, questions="answerable") | f0 }}</td><td class="num">{{ pick("generation", "abstained", corpus="vault-S", arm=row.arm, questions="answerable") | f3 }}</td><td class="num">{{ split[0].confident_wrong | f3 if split else "n/a" }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p>Correctly declined counts a NOT_FOUND that the model chose. For {{ "text2sql" | label }}, a NOT_FOUND written because a query failed would not count. The last column comes from the evidence table above and covers only the ranked-list arms.</p>
+{% endcall %}
+
+<h3>Cost and latency</h3>
+{% set cost_rows = [] %}
+{% for row in rows("generation", corpus="vault-S", questions="answerable") %}{% set _ = cost_rows.append(dict(row, context_tokens=none) if row.arm == "long_context" else row) %}{% endfor %}
+{% call m.chart("costVsQuality", {"corpus": "vault-S"}, "What accuracy costs", "Generator cost per question by this project's metering at list prices, against exact match. The line joins mean scores and tests no difference between arms. A name marks the most accurate arm on the line in each price range, and hovering a dot or opening the table view names the others. Retrieval itself runs locally and is not priced. Input tokens are the provider's count, cached tokens included. Context shown is the o200k count of the passages, query results or tool results that the arm put in the prompt. For " ~ ("long_context" | label) ~ " that cell reads n/a, because its rows record a placeholder for the corpus. Its input tokens give the size of its prompt.") %}
+  {{ m.table(cost_rows, cost_columns) }}
+{% endcall %}
+{% call m.chart("latencyRange", {"corpus": "vault-S"}, "Time to an answer", "End to end per question: retrieval, every model call, and tool calls for the agentic arms. Six questions were in flight at a time (the --concurrency default of src/lrr/run_generation.py), so these are wall times under that load, not times on a quiet machine. Time spent waiting for one of the six places is not counted.") %}
+  {{ m.table(rows("generation", corpus="vault-S", questions="answerable"), [("arm", "Arm", "label"), ("p50_s", "Median s", "f2"), ("p95_s", "95th pct s", "f2"), ("llm_calls", "Model calls", "f2")]) }}
+{% endcall %}
+
+{% if answered("dense", corpus="musique") %}
+<h3>The public check: MuSiQue</h3>
+{% set findings_part = "musique" %}
+{% include "sections/generation_findings.html.j2" %}
+{% call m.chart("answerQuality", {"corpus": "musique"}, "Exact match on the MuSiQue slice", (qn("all", set="musique") | f0) ~ " multi-hop questions over Wikipedia paragraphs, scored by the SQuAD rules against every reference answer. Dot is the mean, line the 95% Wilson interval.") %}
+  {{ m.table(rows("generation", corpus="musique", questions="answerable"), answer_columns) }}
+{% endcall %}
+{{ m.table(rows("generation_vs_dense", corpus="musique", questions="answerable", metric="em"), [("arm", "Arm", "label"), ("n", "Questions", "f0"), ("diff", "Difference in exact match", "signed"), ("low", "95% low", "signed"), ("high", "95% high", "signed"), ("p", "Bootstrap p", "p")], "Each MuSiQue arm against dense retrieval, paired over the same questions") }}
+{% set hop_arms = rows("generation_hops", corpus="musique", questions="2hop") | map(attribute="arm") | list %}
+<div class="scroll">
+<table>
+  <caption>Exact match on MuSiQue by hop count, with the 95% Wilson interval</caption>
+  <thead><tr><th scope="col">Arm</th>{% for hop in ["2hop", "3hop", "4hop"] %}<th class="num" scope="col">{{ hop | label }} ({{ qn(hop, set="musique") | f0 }} questions)</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for arm in hop_arms %}
+    <tr><th scope="row">{{ arm | label }}</th>{% for hop in ["2hop", "3hop", "4hop"] %}{% set found = rows("generation_hops", corpus="musique", arm=arm, questions=hop) %}{{ require(found | length == 1, "one hop row for " ~ arm ~ " at " ~ hop) }}<td class="num">{{ cell(found[0], "em", "ci") }}</td>{% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+
+{% if has("ragas", corpus="vault-S", arm="dense", metric="faithfulness") %}
+{% include "sections/generation_ragas.html.j2" %}
+{% endif %}
+
+<h3>What the runs cost</h3>
+{% set spent = rows("costs", stage="answers") %}
+{% set judged = rows("costs", stage="judge") %}
+{% set built = rows("costs", stage="graph build") %}
+{{ require(spent | length + judged | length + built | length == rows("costs") | length, "every costs row is an answer, judge or graph-build row") }}
+<p>{{ ev("measured") }} These figures are this project's own metering at the list prices in <code>src/lrr/prices.py</code>, not a provider bill. The answers cost {{ spent | sum(attribute="usd") | f2 }} USD over both corpora and all repeats, {{ rows("costs", stage="answers", corpus="vault-S") | sum(attribute="usd") | f2 }} on the vault and {{ rows("costs", stage="answers", corpus="musique") | sum(attribute="usd") | f2 }} on MuSiQue. The judge cost {{ judged | sum(attribute="usd") | f2 }} USD. Building the knowledge graph cost {{ built | sum(attribute="usd") | f2 }} USD once{% if built %}, in {{ built[0].llm_calls | f0 }} model calls{% endif %}.</p>
+{{ m.table(spent, [("corpus", "Corpus", "label"), ("arm", "Arm", "label"), ("repeat", "Repeat", "f0"), ("questions", "Questions", "f0"), ("usd", "USD", "f2"), ("input_tokens", "Input tokens", "f0"), ("cache_read_tokens", "Of which read from the cache", "f0"), ("output_tokens", "Output tokens", "f0")], "Answer calls of the generator, " ~ env.models.generator.model ~ ", per arm and repeat. Input tokens count fresh, cache-read and cache-write tokens.") }}
+{{ m.table(judged, [("corpus", "Corpus", "label"), ("arm", "Arm", "label"), ("repeat", "Repeat", "f0"), ("model", "Judge", "text"), ("questions", "Answers graded", "f0"), ("usd", "USD", "f2")], "Judge calls, per arm and judge model") }}

@@ -1,0 +1,74 @@
+[project]
+name = "lrr"
+version = "0.1.0"
+description = "Reproducible comparison of retrieval approaches for LLMs: RAG variants, Obsidian-style vaults and storage back ends"
+requires-python = ">=3.12,<3.13"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Orhan Said" }]
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyyaml",
+    "tiktoken",
+    "tqdm",
+    "python-dotenv",
+    "pydantic",
+    "sentence-transformers",
+    "torch",
+    "lancedb",
+    "qdrant-client",
+    "psycopg[binary]",
+    "pgvector",
+    "neo4j",
+    "networkx",
+    "scipy",
+    "anthropic",
+    "openai",
+    "httpx2",  # imported by lrr.judge_client to meter the judge's token usage
+    "langchain",
+    "langchain-core",
+    "langchain-community",
+    "langchain-anthropic",
+    "langchain-openai",
+    "langchain-text-splitters",
+    "langgraph",
+    "langchain-mcp-adapters",
+    "ragas",
+    "matplotlib",
+    "psutil",
+    "sqlite-vec>=0.1.9",
+    "jinja2>=3.1.6",
+]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest",
+    "pytest-cov>=7.1.0",
+    "ruff",
+]
+
+[project.urls]
+Repository = "https://github.com/Orhan-Said/llm-retrieval-research"
+Report = "https://orhan-said.github.io/llm-retrieval-research/"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lrr"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# Word pools are split strings and filler paragraphs are wrapped strings, on purpose.
+ignore = ["SIM905", "ISC004"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

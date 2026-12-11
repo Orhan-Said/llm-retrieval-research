@@ -1,0 +1,5 @@
+type,subtype,planned,candidates,remaining,commit,code,removed_b_names_a,removed_b_title_one_term,removed_b_links_linker,removed_b_names_linker
+factoid,note/fact,10,86,86,73c679e,01bef893c8,,,,
+multi-hop,link/hop,12,389,98,73c679e,01bef893c8,230,61,,
+link-following,backlink/pages_linking,4,30,12,73c679e,01bef893c8,,,14,4
+cross-note,folder/two_notes,4,268,268,73c679e,01bef893c8,,,,

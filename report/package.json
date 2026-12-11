@@ -1,0 +1,16 @@
+{
+  "name": "lrr-report",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Browser checks for the built report page.",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "shots": "node tests/shots.mjs",
+    "figures": "node tests/figures.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

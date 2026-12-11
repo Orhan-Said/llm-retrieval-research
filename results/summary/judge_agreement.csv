@@ -1,0 +1,6 @@
+judge_a,judge_b,metric,n,mean_a,mean_b,mean_abs_diff,spearman
+gpt-5.4-mini,gpt-5.4-nano,faithfulness,120,0.8269,0.8464,0.1261,0.4953
+gpt-5.4-mini,gpt-5.4-nano,answer_relevancy,120,0.6183,0.7173,0.1724,0.6982
+gpt-5.4-mini,gpt-5.4-nano,context_precision,80,0.4234,0.3298,0.1374,0.6611
+gpt-5.4-mini,gpt-5.4-nano,context_recall,120,0.75,0.7688,0.0187,0.9487
+gpt-5.4-mini,gpt-5.4-nano,answer_accuracy,120,0.6521,0.6125,0.0521,0.8945

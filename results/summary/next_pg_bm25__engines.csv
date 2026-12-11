@@ -1,0 +1,6 @@
+engine,server,extension,version,pinned,postgres,versions_match,licence,code,commit
+SQLite FTS5,sqlite,sqlite,3.54.0,,,True,public domain,01bef893c8,2422af7
+pg_textsearch,textsearch,pg_textsearch,1.6.1,1.6.1,17.12,True,PostgreSQL,01bef893c8,2422af7
+ParadeDB pg_search,paradedb,pg_search,0.28.0,0.28.0,17.12,True,AGPL-3.0,01bef893c8,2422af7
+pgvector (textsearch server),textsearch,vector,1.0.0,1.0.0,17.12,True,PostgreSQL,01bef893c8,2422af7
+pgvector (ParadeDB server),paradedb,vector,0.8.7,0.8.7,17.12,True,PostgreSQL,01bef893c8,2422af7

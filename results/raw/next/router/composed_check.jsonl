@@ -1,0 +1,3 @@
+{"stage": "compose", "slug": "router", "commit": "1038a43", "code": "a5676be97d", "at": "2026-12-10T23:20:01+00:00", "load1": 3.05, "text_arm": "graph_expand", "n": 180, "em_equal": true, "usd_equal": true, "differing_ids": [], "chosen_after_run": false}
+{"stage": "compose", "slug": "router", "commit": "1038a43", "code": "a5676be97d", "at": "2026-12-10T23:20:01+00:00", "load1": 3.05, "text_arm": "hybrid_rerank", "n": 180, "em_equal": true, "usd_equal": true, "differing_ids": [], "chosen_after_run": false}
+{"stage": "compose", "slug": "router", "commit": "1038a43", "code": "a5676be97d", "at": "2026-12-10T23:20:01+00:00", "load1": 3.05, "text_arm": "long_context", "n": 180, "em_equal": true, "usd_equal": true, "differing_ids": [], "chosen_after_run": true}

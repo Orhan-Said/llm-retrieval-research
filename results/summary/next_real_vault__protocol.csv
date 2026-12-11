@@ -1,0 +1,6 @@
+type,subtype,planned,drafted,unwritable,failed_wording,failed_answerer,failed_necessity,failed_single_note,waiting,kept_v1,left_out_single_note,kept,added_challenger,added_pooled,quotes_rejected,spans_rejected,comparers,answer_in_code,index_linkers,linkers,code,commit,writer_models,checker_models,vendors,same_vendor
+factoid,note/fact,10,10,0,0,0,0,0,0,10,0,10,5,0,0,0,8,0,0,0,01bef893c8,73c679e,,,,
+multi-hop,link/hop,12,14,0,0,0,2,0,0,12,0,12,20,9,0,1,15,0,0,0,01bef893c8,73c679e,,,,
+link-following,backlink/pages_linking,4,4,0,0,0,0,0,0,4,0,4,0,0,0,0,0,0,4,10,01bef893c8,73c679e,,,,
+cross-note,folder/two_notes,4,7,0,0,0,0,3,0,4,0,4,5,2,1,0,2,1,0,0,01bef893c8,73c679e,,,,
+all,all,30,35,0,0,0,2,3,0,30,0,30,30,11,1,1,25,1,4,10,01bef893c8,73c679e,claude-opus-5-5,claude-sonnet-5-5,anthropic,True

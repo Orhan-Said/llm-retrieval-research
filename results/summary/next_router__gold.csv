@@ -1,0 +1,7 @@
+size,target,n,exact,exact_low,exact_high,median_ms,build_s,code,commit
+S,gold_reachable,51,1.0,0.929953,1.0,0.072,0.0275,a5676be97d,1038a43
+S,sql_friendly,43,1.0,0.91799,1.0,0.039,0.0275,a5676be97d,1038a43
+L,gold_reachable,51,1.0,0.929953,1.0,0.172,0.063,a5676be97d,1038a43
+L,sql_friendly,43,1.0,0.91799,1.0,0.15,0.063,a5676be97d,1038a43
+XL,gold_reachable,51,1.0,0.929953,1.0,0.65,0.4196,a5676be97d,1038a43
+XL,sql_friendly,43,1.0,0.91799,1.0,0.488,0.4196,a5676be97d,1038a43

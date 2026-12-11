@@ -1,0 +1,15 @@
+<header class="masthead">
+  <h1>Retrieval approaches for LLMs, compared by measurement</h1>
+  <p class="standfirst">Ways of putting the right text in front of a language model, run on one Obsidian-style Markdown vault at three sizes and on a public multi-hop question set, with the storage back ends underneath them benchmarked on their own. Measured numbers on this page come from runs made with the code at <a href="https://github.com/Orhan-Said/llm-retrieval-research">github.com/Orhan-Said/llm-retrieval-research</a>. The Reproduce section says where each kind is stored. Anything else is marked as literature or opinion.</p>
+  <dl class="facts">
+    {# The first and last UTC day of the "at" and "run_at" stamps of the rows under
+       results/raw. The rows of the main study's paid stages carry no stamp. #}
+    <div><dt>Runs</dt><dd>2026-12-09 to 2026-12-11 (UTC)</dd></div>
+    <div><dt>Environment record</dt><dd>{{ env.recorded_at[:10] }}</dd></div>
+    <div><dt>Machine</dt><dd>{{ env.machine.chip }}, {{ env.machine.cores }} cores, {{ env.machine.memory_gb | f0 }} GB</dd></div>
+    <div><dt>Embedder</dt><dd>{{ env.models.embedders["bge-base"].hub }}</dd></div>
+    <div><dt>Generator</dt><dd>{{ env.models.generator.model }}</dd></div>
+    <div><dt>Judge</dt><dd>{{ env.models.judge.model }}</dd></div>
+    <div><dt>Code</dt><dd>{% if draft %}<strong>Draft:</strong> {% endif %}{% for v in code_versions %}<code>{{ v.code }}</code>{% if not loop.last %}, {% endif %}{% else %}no version recorded{% endfor %}{{ check_versions(code_versions, unstamped, draft) }}</dd></div>
+  </dl>
+</header>

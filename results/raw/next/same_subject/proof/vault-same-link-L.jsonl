@@ -1,0 +1,10 @@
+{"label": "vault-same-link-L", "check": "s_notes_identical", "passed": true, "checked": 395, "failed": 0, "detail": "", "code": "a413912460", "commit": "ac824d0", "at": "2026-12-09T22:07:24+00:00", "load1": 19.19}
+{"label": "vault-same-link-L", "check": "asides_closed", "passed": true, "checked": 2765, "failed": 0, "detail": "", "code": "a413912460", "commit": "ac824d0", "at": "2026-12-09T22:07:24+00:00", "load1": 19.19}
+{"label": "vault-same-link-L", "check": "one_mention", "passed": true, "checked": 2765, "failed": 0, "detail": "", "code": "a413912460", "commit": "ac824d0", "at": "2026-12-09T22:07:24+00:00", "load1": 19.19}
+{"label": "vault-same-link-L", "check": "carrier_rule", "passed": true, "checked": 2765, "failed": 0, "detail": "", "code": "a413912460", "commit": "ac824d0", "at": "2026-12-09T22:07:24+00:00", "load1": 19.19}
+{"label": "vault-same-link-L", "check": "no_leak", "passed": true, "checked": 288, "failed": 0, "detail": "", "code": "a413912460", "commit": "ac824d0", "at": "2026-12-09T22:07:24+00:00", "load1": 19.19}
+{"label": "vault-same-link-L", "check": "links_unchanged", "passed": true, "checked": 395, "failed": 0, "detail": "", "code": "a413912460", "commit": "ac824d0", "at": "2026-12-09T22:07:24+00:00", "load1": 19.19}
+{"label": "vault-same-link-L", "check": "backlink_answers", "passed": true, "checked": 14, "failed": 0, "detail": "", "code": "a413912460", "commit": "ac824d0", "at": "2026-12-09T22:07:24+00:00", "load1": 19.19}
+{"label": "vault-same-link-L", "check": "questions_unchanged", "passed": true, "checked": 242, "failed": 0, "detail": "27 published files", "code": "a413912460", "commit": "ac824d0", "at": "2026-12-09T22:07:24+00:00", "load1": 19.19}
+{"label": "vault-same-link-L", "check": "titles_unique", "passed": true, "checked": 2765, "failed": 0, "detail": "", "code": "a413912460", "commit": "ac824d0", "at": "2026-12-09T22:07:24+00:00", "load1": 19.19}
+{"label": "vault-same-link-L", "check": "df_as_planned", "passed": true, "checked": 30, "failed": 0, "detail": "3440 chunks, 3440 before the mentions", "code": "a413912460", "commit": "ac824d0", "at": "2026-12-09T22:07:24+00:00", "load1": 19.19}

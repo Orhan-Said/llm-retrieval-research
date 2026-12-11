@@ -1,0 +1,7 @@
+role,label,questions,n,lead_diff,lead_low,lead_high,lead_state,change_diff,change_low,change_high,p,p_holm,margin,change,code,commit
+primary,vault-mention-text-XL,all,160,0.040253,0.012277,0.072917,ahead,-0.048958,-0.088542,-0.013542,0.006599,0.006599,0.045,shrinks,a413912460,ac824d0
+primary,vault-mention-text-XL,link-following/opaque,13,0.0,0.0,0.0,not measurable,-0.730769,-0.846154,-0.615385,0.0002,0.0004,0.365,shrinks,a413912460,ac824d0
+s2,vault-mention-text-XL-s2,all,160,0.045982,0.020461,0.07619,ahead,-0.043229,-0.081771,-0.008854,0.015398,0.015398,0.045,shrinks,a413912460,ac824d0
+s2,vault-mention-text-XL-s2,link-following/opaque,13,0.0,0.0,0.0,not measurable,-0.730769,-0.846154,-0.615385,0.0002,0.0004,0.365,shrinks,a413912460,ac824d0
+any-carrier,vault-mention-any-text-XL,all,160,0.039732,0.011979,0.072024,ahead,-0.049479,-0.090625,-0.009896,0.013799,0.013799,0.045,shrinks,a413912460,ac824d0
+any-carrier,vault-mention-any-text-XL,link-following/opaque,13,0.0,0.0,0.0,not measurable,-0.730769,-0.846154,-0.615385,0.0002,0.0004,0.365,shrinks,a413912460,ac824d0

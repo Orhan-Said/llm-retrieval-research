@@ -1,0 +1,259 @@
+size,part,check,store,variant,passed,failed,failed_ids,detail,code,commit
+L,analysis,same_across_builds,postgres-fts-split,presplit,True,0,,2 builds,01bef893c8,2422af7
+L,analysis,same_across_builds,postgres-fts-split,fts5tok,True,0,,2 builds,01bef893c8,2422af7
+L,analysis,same_across_builds,postgres-fts-split,fts5tok-nostop,True,0,,2 builds,01bef893c8,2422af7
+L,analysis,plan_uses_index,postgres-fts-split,presplit,False,18,F001 F002 F003 F004 F005 F006 F007 F008 F010 F011 F012 F014,first 20 questions; indexes pgbm25_postgres_fts_split_gin_tsv_presplit; first failure read: no index read,01bef893c8,2422af7
+L,analysis,plan_uses_index,postgres-fts-split,fts5tok,False,20,F001 F002 F003 F004 F005 F006 F007 F008 F009 F010 F011 F012,first 20 questions; indexes pgbm25_postgres_fts_split_gin_tsv_fts5tok; first failure read: no index read,01bef893c8,2422af7
+L,analysis,plan_uses_index,postgres-fts-split,fts5tok-nostop,False,18,F001 F002 F003 F004 F005 F006 F007 F008 F010 F011 F012 F014,first 20 questions; indexes pgbm25_postgres_fts_split_gin_tsv_fts5tok_nostop; first failure read: no index read,01bef893c8,2422af7
+L,analysis,same_across_builds,pg_textsearch-presplit,terms,True,0,,2 builds,01bef893c8,2422af7
+L,analysis,topk_exact,pg_textsearch-presplit,terms,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+L,analysis,plan_uses_index,pg_textsearch-presplit,terms,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_presplit_bm25,01bef893c8,2422af7
+L,analysis,same_across_builds,pg_textsearch-fts5tok,fts5,True,0,,2 builds,01bef893c8,2422af7
+L,analysis,topk_exact,pg_textsearch-fts5tok,fts5,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+L,analysis,plan_uses_index,pg_textsearch-fts5tok,fts5,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_fts5tok_bm25,01bef893c8,2422af7
+L,analysis,same_across_builds,paradedb-fts5tok,fts5,True,0,,2 builds,01bef893c8,2422af7
+L,analysis,plan_uses_index,paradedb-fts5tok,fts5,True,0,,first 20 questions; indexes pgbm25_paradedb_fts5tok_bm25,01bef893c8,2422af7
+L,analysis,same_across_builds,paradedb-stop,question,True,0,,2 builds,01bef893c8,2422af7
+L,analysis,plan_uses_index,paradedb-stop,question,True,0,,first 20 questions; indexes pgbm25_paradedb_stop_bm25,01bef893c8,2422af7
+L,analysis,same_across_builds,paradedb-nostem,question,True,0,,2 builds,01bef893c8,2422af7
+L,analysis,plan_uses_index,paradedb-nostem,question,True,0,,first 20 questions; indexes pgbm25_paradedb_nostem_bm25,01bef893c8,2422af7
+L,analysis,same_across_builds,pg_textsearch-k0.9-b0.4,question,True,0,,2 builds,01bef893c8,2422af7
+L,analysis,topk_exact,pg_textsearch-k0.9-b0.4,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+L,analysis,plan_uses_index,pg_textsearch-k0.9-b0.4,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_k0_9_b0_4_bm25,01bef893c8,2422af7
+L,analysis,same_across_builds,pg_textsearch-k1.5-b0.75,question,True,0,,2 builds,01bef893c8,2422af7
+L,analysis,topk_exact,pg_textsearch-k1.5-b0.75,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+L,analysis,plan_uses_index,pg_textsearch-k1.5-b0.75,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_k1_5_b0_75_bm25,01bef893c8,2422af7
+L,analysis,same_across_builds,pg_textsearch-k1.2-b0.3,question,True,0,,2 builds,01bef893c8,2422af7
+L,analysis,topk_exact,pg_textsearch-k1.2-b0.3,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+L,analysis,plan_uses_index,pg_textsearch-k1.2-b0.3,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_k1_2_b0_3_bm25,01bef893c8,2422af7
+L,analysis,same_across_builds,pg_textsearch-k1.2-b1.0,question,True,0,,2 builds,01bef893c8,2422af7
+L,analysis,topk_exact,pg_textsearch-k1.2-b1.0,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+L,analysis,plan_uses_index,pg_textsearch-k1.2-b1.0,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_k1_2_b1_0_bm25,01bef893c8,2422af7
+L,analysis,same_across_builds,reference,fts5-idf,True,0,,2 builds,01bef893c8,2422af7
+L,analysis,same_across_builds,reference,lucene-idf,True,0,,2 builds,01bef893c8,2422af7
+L,analysis,same_across_builds,reference,fts5-idf-nostop,True,0,,2 builds,01bef893c8,2422af7
+L,analysis,same_across_builds,study-hybrid-lucene,terms,True,0,,2 builds,01bef893c8,2422af7
+L,analysis,vector_exact,study-hybrid-lucene,terms,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+L,analysis,code_constant,,,True,0,,"start 01bef893c8, end 01bef893c8",01bef893c8,2422af7
+S,analysis,same_across_builds,postgres-fts-split,presplit,True,0,,2 builds,01bef893c8,2422af7
+S,analysis,same_across_builds,postgres-fts-split,fts5tok,True,0,,2 builds,01bef893c8,2422af7
+S,analysis,same_across_builds,postgres-fts-split,fts5tok-nostop,True,0,,2 builds,01bef893c8,2422af7
+S,analysis,plan_uses_index,postgres-fts-split,presplit,False,20,F001 F002 F003 F004 F005 F006 F007 F008 F009 F010 F011 F012,first 20 questions; indexes pgbm25_postgres_fts_split_gin_tsv_presplit; first failure read: no index read,01bef893c8,2422af7
+S,analysis,plan_uses_index,postgres-fts-split,fts5tok,False,20,F001 F002 F003 F004 F005 F006 F007 F008 F009 F010 F011 F012,first 20 questions; indexes pgbm25_postgres_fts_split_gin_tsv_fts5tok; first failure read: no index read,01bef893c8,2422af7
+S,analysis,plan_uses_index,postgres-fts-split,fts5tok-nostop,False,20,F001 F002 F003 F004 F005 F006 F007 F008 F009 F010 F011 F012,first 20 questions; indexes pgbm25_postgres_fts_split_gin_tsv_fts5tok_nostop; first failure read: no index read,01bef893c8,2422af7
+S,analysis,same_across_builds,pg_textsearch-presplit,terms,True,0,,2 builds,01bef893c8,2422af7
+S,analysis,topk_exact,pg_textsearch-presplit,terms,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+S,analysis,plan_uses_index,pg_textsearch-presplit,terms,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_presplit_bm25,01bef893c8,2422af7
+S,analysis,same_across_builds,pg_textsearch-fts5tok,fts5,True,0,,2 builds,01bef893c8,2422af7
+S,analysis,topk_exact,pg_textsearch-fts5tok,fts5,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+S,analysis,plan_uses_index,pg_textsearch-fts5tok,fts5,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_fts5tok_bm25,01bef893c8,2422af7
+S,analysis,same_across_builds,paradedb-fts5tok,fts5,True,0,,2 builds,01bef893c8,2422af7
+S,analysis,plan_uses_index,paradedb-fts5tok,fts5,True,0,,first 20 questions; indexes pgbm25_paradedb_fts5tok_bm25,01bef893c8,2422af7
+S,analysis,same_across_builds,paradedb-stop,question,True,0,,2 builds,01bef893c8,2422af7
+S,analysis,plan_uses_index,paradedb-stop,question,True,0,,first 20 questions; indexes pgbm25_paradedb_stop_bm25,01bef893c8,2422af7
+S,analysis,same_across_builds,paradedb-nostem,question,True,0,,2 builds,01bef893c8,2422af7
+S,analysis,plan_uses_index,paradedb-nostem,question,True,0,,first 20 questions; indexes pgbm25_paradedb_nostem_bm25,01bef893c8,2422af7
+S,analysis,same_across_builds,pg_textsearch-k0.9-b0.4,question,True,0,,2 builds,01bef893c8,2422af7
+S,analysis,topk_exact,pg_textsearch-k0.9-b0.4,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+S,analysis,plan_uses_index,pg_textsearch-k0.9-b0.4,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_k0_9_b0_4_bm25,01bef893c8,2422af7
+S,analysis,same_across_builds,pg_textsearch-k1.5-b0.75,question,True,0,,2 builds,01bef893c8,2422af7
+S,analysis,topk_exact,pg_textsearch-k1.5-b0.75,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+S,analysis,plan_uses_index,pg_textsearch-k1.5-b0.75,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_k1_5_b0_75_bm25,01bef893c8,2422af7
+S,analysis,same_across_builds,pg_textsearch-k1.2-b0.3,question,True,0,,2 builds,01bef893c8,2422af7
+S,analysis,topk_exact,pg_textsearch-k1.2-b0.3,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+S,analysis,plan_uses_index,pg_textsearch-k1.2-b0.3,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_k1_2_b0_3_bm25,01bef893c8,2422af7
+S,analysis,same_across_builds,pg_textsearch-k1.2-b1.0,question,True,0,,2 builds,01bef893c8,2422af7
+S,analysis,topk_exact,pg_textsearch-k1.2-b1.0,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+S,analysis,plan_uses_index,pg_textsearch-k1.2-b1.0,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_k1_2_b1_0_bm25,01bef893c8,2422af7
+S,analysis,same_across_builds,reference,fts5-idf,True,0,,2 builds,01bef893c8,2422af7
+S,analysis,same_across_builds,reference,lucene-idf,True,0,,2 builds,01bef893c8,2422af7
+S,analysis,same_across_builds,reference,fts5-idf-nostop,True,0,,2 builds,01bef893c8,2422af7
+S,analysis,same_across_builds,study-hybrid-lucene,terms,True,0,,2 builds,01bef893c8,2422af7
+S,analysis,vector_exact,study-hybrid-lucene,terms,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+S,analysis,code_constant,,,True,0,,"start 01bef893c8, end 01bef893c8",01bef893c8,2422af7
+XL,analysis,same_across_builds,postgres-fts-split,presplit,True,0,,2 builds,01bef893c8,2422af7
+XL,analysis,same_across_builds,postgres-fts-split,fts5tok,True,0,,2 builds,01bef893c8,2422af7
+XL,analysis,same_across_builds,postgres-fts-split,fts5tok-nostop,True,0,,2 builds,01bef893c8,2422af7
+XL,analysis,plan_uses_index,postgres-fts-split,presplit,False,17,F001 F002 F003 F004 F005 F006 F007 F008 F010 F011 F012 F014,first 20 questions; indexes pgbm25_postgres_fts_split_gin_tsv_presplit; first failure read: no index read,01bef893c8,2422af7
+XL,analysis,plan_uses_index,postgres-fts-split,fts5tok,False,20,F001 F002 F003 F004 F005 F006 F007 F008 F009 F010 F011 F012,first 20 questions; indexes pgbm25_postgres_fts_split_gin_tsv_fts5tok; first failure read: no index read,01bef893c8,2422af7
+XL,analysis,plan_uses_index,postgres-fts-split,fts5tok-nostop,False,17,F001 F002 F003 F004 F005 F006 F007 F008 F010 F011 F012 F014,first 20 questions; indexes pgbm25_postgres_fts_split_gin_tsv_fts5tok_nostop; first failure read: no index read,01bef893c8,2422af7
+XL,analysis,same_across_builds,pg_textsearch-presplit,terms,True,0,,2 builds,01bef893c8,2422af7
+XL,analysis,topk_exact,pg_textsearch-presplit,terms,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+XL,analysis,plan_uses_index,pg_textsearch-presplit,terms,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_presplit_bm25,01bef893c8,2422af7
+XL,analysis,same_across_builds,pg_textsearch-fts5tok,fts5,True,0,,2 builds,01bef893c8,2422af7
+XL,analysis,topk_exact,pg_textsearch-fts5tok,fts5,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+XL,analysis,plan_uses_index,pg_textsearch-fts5tok,fts5,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_fts5tok_bm25,01bef893c8,2422af7
+XL,analysis,same_across_builds,paradedb-fts5tok,fts5,False,39,F003 F009 F020 F038 M2-001 M2-003 M2-004 M2-009 M2-010 M2-011 M2-021 M3-005,2 builds,01bef893c8,2422af7
+XL,analysis,plan_uses_index,paradedb-fts5tok,fts5,True,0,,first 20 questions; indexes pgbm25_paradedb_fts5tok_bm25,01bef893c8,2422af7
+XL,analysis,same_across_builds,paradedb-stop,question,False,37,F009 F014 F015 F038 F040 M2-004 M2-006 M2-008 M2-010 M2-013 M2-017 M2-021,2 builds,01bef893c8,2422af7
+XL,analysis,plan_uses_index,paradedb-stop,question,True,0,,first 20 questions; indexes pgbm25_paradedb_stop_bm25,01bef893c8,2422af7
+XL,analysis,same_across_builds,paradedb-nostem,question,False,45,F009 F017 F033 M2-001 M2-003 M2-004 M2-009 M2-010 M2-012 M2-016 M2-019 M2-021,2 builds,01bef893c8,2422af7
+XL,analysis,plan_uses_index,paradedb-nostem,question,True,0,,first 20 questions; indexes pgbm25_paradedb_nostem_bm25,01bef893c8,2422af7
+XL,analysis,same_across_builds,pg_textsearch-k0.9-b0.4,question,True,0,,2 builds,01bef893c8,2422af7
+XL,analysis,topk_exact,pg_textsearch-k0.9-b0.4,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+XL,analysis,plan_uses_index,pg_textsearch-k0.9-b0.4,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_k0_9_b0_4_bm25,01bef893c8,2422af7
+XL,analysis,same_across_builds,pg_textsearch-k1.5-b0.75,question,True,0,,2 builds,01bef893c8,2422af7
+XL,analysis,topk_exact,pg_textsearch-k1.5-b0.75,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+XL,analysis,plan_uses_index,pg_textsearch-k1.5-b0.75,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_k1_5_b0_75_bm25,01bef893c8,2422af7
+XL,analysis,same_across_builds,pg_textsearch-k1.2-b0.3,question,True,0,,2 builds,01bef893c8,2422af7
+XL,analysis,topk_exact,pg_textsearch-k1.2-b0.3,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+XL,analysis,plan_uses_index,pg_textsearch-k1.2-b0.3,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_k1_2_b0_3_bm25,01bef893c8,2422af7
+XL,analysis,same_across_builds,pg_textsearch-k1.2-b1.0,question,True,0,,2 builds,01bef893c8,2422af7
+XL,analysis,topk_exact,pg_textsearch-k1.2-b1.0,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+XL,analysis,plan_uses_index,pg_textsearch-k1.2-b1.0,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_k1_2_b1_0_bm25,01bef893c8,2422af7
+XL,analysis,same_across_builds,reference,fts5-idf,True,0,,2 builds,01bef893c8,2422af7
+XL,analysis,same_across_builds,reference,lucene-idf,True,0,,2 builds,01bef893c8,2422af7
+XL,analysis,same_across_builds,reference,fts5-idf-nostop,True,0,,2 builds,01bef893c8,2422af7
+XL,analysis,same_across_builds,study-hybrid-lucene,terms,True,0,,2 builds,01bef893c8,2422af7
+XL,analysis,vector_exact,study-hybrid-lucene,terms,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+XL,analysis,code_constant,,,True,0,,"start 01bef893c8, end 01bef893c8",01bef893c8,2422af7
+L,hybrid,same_across_builds,study-hybrid,terms,True,0,,2 builds,01bef893c8,2422af7
+L,hybrid,vector_exact,study-hybrid,terms,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+L,hybrid,same_across_builds,pg_textsearch-hybrid,question,True,0,,2 builds,01bef893c8,2422af7
+L,hybrid,same_across_builds,pg_textsearch-hybrid,terms,True,0,,2 builds,01bef893c8,2422af7
+L,hybrid,plan_uses_index,pg_textsearch-hybrid,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_hybrid_bm25,01bef893c8,2422af7
+L,hybrid,plan_uses_index,pg_textsearch-hybrid,terms,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_hybrid_bm25,01bef893c8,2422af7
+L,hybrid,vector_exact,pg_textsearch-hybrid,question,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+L,hybrid,vector_exact,pg_textsearch-hybrid,terms,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+L,hybrid,same_across_builds,pg_textsearch-hybrid-hnsw,question-ef40,True,0,,2 builds,01bef893c8,2422af7
+L,hybrid,same_across_builds,pg_textsearch-hybrid-hnsw,question-ef1000,True,0,,2 builds,01bef893c8,2422af7
+L,hybrid,plan_uses_index,pg_textsearch-hybrid-hnsw,question-ef40,False,20,F001 F002 F003 F004 F005 F006 F007 F008 F009 F010 F011 F012,"first 20 questions; indexes pgbm25_pg_textsearch_hybrid_hnsw_bm25, pgbm25_pg_textsearch_hybrid_hnsw_hnsw; first failure read: Index Scan using pgbm25_pg_textsearch_hybrid_hnsw_bm25",01bef893c8,2422af7
+L,hybrid,plan_uses_index,pg_textsearch-hybrid-hnsw,question-ef1000,False,20,F001 F002 F003 F004 F005 F006 F007 F008 F009 F010 F011 F012,"first 20 questions; indexes pgbm25_pg_textsearch_hybrid_hnsw_bm25, pgbm25_pg_textsearch_hybrid_hnsw_hnsw; first failure read: Index Scan using pgbm25_pg_textsearch_hybrid_hnsw_bm25",01bef893c8,2422af7
+L,hybrid,same_across_builds,paradedb-hybrid,question,True,0,,2 builds,01bef893c8,2422af7
+L,hybrid,same_across_builds,paradedb-hybrid,terms,True,0,,2 builds,01bef893c8,2422af7
+L,hybrid,same_across_builds,paradedb-hybrid,question-par2,True,0,,2 builds,01bef893c8,2422af7
+L,hybrid,plan_uses_index,paradedb-hybrid,question,True,0,,first 20 questions; indexes pgbm25_paradedb_hybrid_bm25,01bef893c8,2422af7
+L,hybrid,plan_uses_index,paradedb-hybrid,terms,True,0,,first 20 questions; indexes pgbm25_paradedb_hybrid_bm25,01bef893c8,2422af7
+L,hybrid,plan_uses_index,paradedb-hybrid,question-par2,True,0,,first 20 questions; indexes pgbm25_paradedb_hybrid_bm25,01bef893c8,2422af7
+L,hybrid,vector_exact,paradedb-hybrid,question,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+L,hybrid,vector_exact,paradedb-hybrid,terms,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+L,hybrid,vector_exact,paradedb-hybrid,question-par2,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+L,hybrid,code_constant,,,True,0,,"start 01bef893c8, end 01bef893c8",01bef893c8,2422af7
+S,hybrid,same_across_builds,study-hybrid,terms,True,0,,2 builds,01bef893c8,2422af7
+S,hybrid,vector_exact,study-hybrid,terms,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+S,hybrid,same_across_builds,pg_textsearch-hybrid,question,True,0,,2 builds,01bef893c8,2422af7
+S,hybrid,same_across_builds,pg_textsearch-hybrid,terms,True,0,,2 builds,01bef893c8,2422af7
+S,hybrid,plan_uses_index,pg_textsearch-hybrid,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_hybrid_bm25,01bef893c8,2422af7
+S,hybrid,plan_uses_index,pg_textsearch-hybrid,terms,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_hybrid_bm25,01bef893c8,2422af7
+S,hybrid,vector_exact,pg_textsearch-hybrid,question,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+S,hybrid,vector_exact,pg_textsearch-hybrid,terms,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+S,hybrid,same_across_builds,pg_textsearch-hybrid-hnsw,question-ef40,True,0,,2 builds,01bef893c8,2422af7
+S,hybrid,same_across_builds,pg_textsearch-hybrid-hnsw,question-ef1000,True,0,,2 builds,01bef893c8,2422af7
+S,hybrid,plan_uses_index,pg_textsearch-hybrid-hnsw,question-ef40,False,20,F001 F002 F003 F004 F005 F006 F007 F008 F009 F010 F011 F012,"first 20 questions; indexes pgbm25_pg_textsearch_hybrid_hnsw_bm25, pgbm25_pg_textsearch_hybrid_hnsw_hnsw; first failure read: Index Scan using pgbm25_pg_textsearch_hybrid_hnsw_bm25",01bef893c8,2422af7
+S,hybrid,plan_uses_index,pg_textsearch-hybrid-hnsw,question-ef1000,False,20,F001 F002 F003 F004 F005 F006 F007 F008 F009 F010 F011 F012,"first 20 questions; indexes pgbm25_pg_textsearch_hybrid_hnsw_bm25, pgbm25_pg_textsearch_hybrid_hnsw_hnsw; first failure read: Index Scan using pgbm25_pg_textsearch_hybrid_hnsw_bm25",01bef893c8,2422af7
+S,hybrid,same_across_builds,paradedb-hybrid,question,True,0,,2 builds,01bef893c8,2422af7
+S,hybrid,same_across_builds,paradedb-hybrid,terms,True,0,,2 builds,01bef893c8,2422af7
+S,hybrid,same_across_builds,paradedb-hybrid,question-par2,True,0,,2 builds,01bef893c8,2422af7
+S,hybrid,plan_uses_index,paradedb-hybrid,question,True,0,,first 20 questions; indexes pgbm25_paradedb_hybrid_bm25,01bef893c8,2422af7
+S,hybrid,plan_uses_index,paradedb-hybrid,terms,True,0,,first 20 questions; indexes pgbm25_paradedb_hybrid_bm25,01bef893c8,2422af7
+S,hybrid,plan_uses_index,paradedb-hybrid,question-par2,True,0,,first 20 questions; indexes pgbm25_paradedb_hybrid_bm25,01bef893c8,2422af7
+S,hybrid,vector_exact,paradedb-hybrid,question,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+S,hybrid,vector_exact,paradedb-hybrid,terms,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+S,hybrid,vector_exact,paradedb-hybrid,question-par2,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+S,hybrid,code_constant,,,True,0,,"start 01bef893c8, end 01bef893c8",01bef893c8,2422af7
+XL,hybrid,same_across_builds,study-hybrid,terms,True,0,,2 builds,01bef893c8,2422af7
+XL,hybrid,vector_exact,study-hybrid,terms,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+XL,hybrid,same_across_builds,pg_textsearch-hybrid,question,True,0,,2 builds,01bef893c8,2422af7
+XL,hybrid,same_across_builds,pg_textsearch-hybrid,terms,True,0,,2 builds,01bef893c8,2422af7
+XL,hybrid,plan_uses_index,pg_textsearch-hybrid,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_hybrid_bm25,01bef893c8,2422af7
+XL,hybrid,plan_uses_index,pg_textsearch-hybrid,terms,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_hybrid_bm25,01bef893c8,2422af7
+XL,hybrid,vector_exact,pg_textsearch-hybrid,question,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+XL,hybrid,vector_exact,pg_textsearch-hybrid,terms,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+XL,hybrid,same_across_builds,pg_textsearch-hybrid-hnsw,question-ef40,False,141,F002 F003 F005 F006 F009 F010 F011 F012 F014 F015 F016 F017,2 builds,01bef893c8,2422af7
+XL,hybrid,same_across_builds,pg_textsearch-hybrid-hnsw,question-ef1000,False,73,F001 F003 F005 F006 F011 F016 F017 F020 F021 F024 F025 F031,2 builds,01bef893c8,2422af7
+XL,hybrid,plan_uses_index,pg_textsearch-hybrid-hnsw,question-ef40,True,0,,"first 20 questions; indexes pgbm25_pg_textsearch_hybrid_hnsw_bm25, pgbm25_pg_textsearch_hybrid_hnsw_hnsw",01bef893c8,2422af7
+XL,hybrid,plan_uses_index,pg_textsearch-hybrid-hnsw,question-ef1000,True,0,,"first 20 questions; indexes pgbm25_pg_textsearch_hybrid_hnsw_bm25, pgbm25_pg_textsearch_hybrid_hnsw_hnsw",01bef893c8,2422af7
+XL,hybrid,same_across_builds,paradedb-hybrid,question,False,16,F003 F006 F009 F012 F018 F020 F023 F025 M2-001 M2-014 M2-020 M3-007,2 builds,01bef893c8,2422af7
+XL,hybrid,same_across_builds,paradedb-hybrid,terms,False,15,F003 F006 F009 F012 F018 F020 F023 F025 M2-001 M2-014 M2-020 M3-009,2 builds,01bef893c8,2422af7
+XL,hybrid,same_across_builds,paradedb-hybrid,question-par2,False,16,F003 F006 F009 F012 F018 F020 F023 F025 M2-001 M2-014 M2-020 M3-007,2 builds,01bef893c8,2422af7
+XL,hybrid,plan_uses_index,paradedb-hybrid,question,True,0,,first 20 questions; indexes pgbm25_paradedb_hybrid_bm25,01bef893c8,2422af7
+XL,hybrid,plan_uses_index,paradedb-hybrid,terms,True,0,,first 20 questions; indexes pgbm25_paradedb_hybrid_bm25,01bef893c8,2422af7
+XL,hybrid,plan_uses_index,paradedb-hybrid,question-par2,True,0,,first 20 questions; indexes pgbm25_paradedb_hybrid_bm25,01bef893c8,2422af7
+XL,hybrid,vector_exact,paradedb-hybrid,question,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+XL,hybrid,vector_exact,paradedb-hybrid,terms,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+XL,hybrid,vector_exact,paradedb-hybrid,question-par2,True,0,,exact top 30 by score value within 1e-05,01bef893c8,2422af7
+XL,hybrid,code_constant,,,True,0,,"start 01bef893c8, end 01bef893c8",01bef893c8,2422af7
+L,lexical,same_across_builds,sqlite-fts5,bm25,True,0,,2 builds,01bef893c8,2422af7
+L,lexical,same_across_builds,postgres-fts,ts_rank,True,0,,2 builds,01bef893c8,2422af7
+L,lexical,same_across_builds,postgres-fts,ts_rank_cd,True,0,,2 builds,01bef893c8,2422af7
+L,lexical,same_across_builds,postgres-fts,ts_rank_q,True,0,,2 builds,01bef893c8,2422af7
+L,lexical,same_across_builds,postgres-fts,ts_rank_cd_q,True,0,,2 builds,01bef893c8,2422af7
+L,lexical,plan_uses_index,postgres-fts,ts_rank,False,19,F001 F002 F003 F004 F005 F006 F007 F008 F009 F010 F011 F012,first 20 questions; indexes lexical_gin; first failure read: no index read,01bef893c8,2422af7
+L,lexical,plan_uses_index,postgres-fts,ts_rank_cd,False,19,F001 F002 F003 F004 F005 F006 F007 F008 F009 F010 F011 F012,first 20 questions; indexes lexical_gin; first failure read: no index read,01bef893c8,2422af7
+L,lexical,plan_uses_index,postgres-fts,ts_rank_q,False,19,F001 F002 F003 F004 F005 F006 F007 F008 F009 F010 F011 F012,first 20 questions; indexes lexical_gin; first failure read: no index read,01bef893c8,2422af7
+L,lexical,plan_uses_index,postgres-fts,ts_rank_cd_q,False,19,F001 F002 F003 F004 F005 F006 F007 F008 F009 F010 F011 F012,first 20 questions; indexes lexical_gin; first failure read: no index read,01bef893c8,2422af7
+L,lexical,same_across_builds,pg_textsearch,question,True,0,,2 builds,01bef893c8,2422af7
+L,lexical,same_across_builds,pg_textsearch,terms,True,0,,2 builds,01bef893c8,2422af7
+L,lexical,topk_exact,pg_textsearch,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+L,lexical,topk_exact,pg_textsearch,terms,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+L,lexical,plan_uses_index,pg_textsearch,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_bm25,01bef893c8,2422af7
+L,lexical,plan_uses_index,pg_textsearch,terms,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_bm25,01bef893c8,2422af7
+L,lexical,same_across_builds,pg_textsearch-english,question,True,0,,2 builds,01bef893c8,2422af7
+L,lexical,same_across_builds,pg_textsearch-english,terms,True,0,,2 builds,01bef893c8,2422af7
+L,lexical,topk_exact,pg_textsearch-english,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+L,lexical,topk_exact,pg_textsearch-english,terms,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+L,lexical,plan_uses_index,pg_textsearch-english,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_english_bm25,01bef893c8,2422af7
+L,lexical,plan_uses_index,pg_textsearch-english,terms,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_english_bm25,01bef893c8,2422af7
+L,lexical,same_across_builds,paradedb,question,True,0,,2 builds,01bef893c8,2422af7
+L,lexical,same_across_builds,paradedb,terms,True,0,,2 builds,01bef893c8,2422af7
+L,lexical,plan_uses_index,paradedb,question,True,0,,first 20 questions; indexes pgbm25_paradedb_bm25,01bef893c8,2422af7
+L,lexical,plan_uses_index,paradedb,terms,True,0,,first 20 questions; indexes pgbm25_paradedb_bm25,01bef893c8,2422af7
+L,lexical,code_constant,,,True,0,,"start 01bef893c8, end 01bef893c8",01bef893c8,2422af7
+S,lexical,same_across_builds,sqlite-fts5,bm25,True,0,,2 builds,01bef893c8,2422af7
+S,lexical,same_across_builds,postgres-fts,ts_rank,True,0,,2 builds,01bef893c8,2422af7
+S,lexical,same_across_builds,postgres-fts,ts_rank_cd,True,0,,2 builds,01bef893c8,2422af7
+S,lexical,same_across_builds,postgres-fts,ts_rank_q,True,0,,2 builds,01bef893c8,2422af7
+S,lexical,same_across_builds,postgres-fts,ts_rank_cd_q,True,0,,2 builds,01bef893c8,2422af7
+S,lexical,plan_uses_index,postgres-fts,ts_rank,False,20,F001 F002 F003 F004 F005 F006 F007 F008 F009 F010 F011 F012,first 20 questions; indexes lexical_gin; first failure read: no index read,01bef893c8,2422af7
+S,lexical,plan_uses_index,postgres-fts,ts_rank_cd,False,20,F001 F002 F003 F004 F005 F006 F007 F008 F009 F010 F011 F012,first 20 questions; indexes lexical_gin; first failure read: no index read,01bef893c8,2422af7
+S,lexical,plan_uses_index,postgres-fts,ts_rank_q,False,20,F001 F002 F003 F004 F005 F006 F007 F008 F009 F010 F011 F012,first 20 questions; indexes lexical_gin; first failure read: no index read,01bef893c8,2422af7
+S,lexical,plan_uses_index,postgres-fts,ts_rank_cd_q,False,20,F001 F002 F003 F004 F005 F006 F007 F008 F009 F010 F011 F012,first 20 questions; indexes lexical_gin; first failure read: no index read,01bef893c8,2422af7
+S,lexical,same_across_builds,pg_textsearch,question,True,0,,2 builds,01bef893c8,2422af7
+S,lexical,same_across_builds,pg_textsearch,terms,True,0,,2 builds,01bef893c8,2422af7
+S,lexical,topk_exact,pg_textsearch,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+S,lexical,topk_exact,pg_textsearch,terms,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+S,lexical,plan_uses_index,pg_textsearch,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_bm25,01bef893c8,2422af7
+S,lexical,plan_uses_index,pg_textsearch,terms,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_bm25,01bef893c8,2422af7
+S,lexical,same_across_builds,pg_textsearch-english,question,True,0,,2 builds,01bef893c8,2422af7
+S,lexical,same_across_builds,pg_textsearch-english,terms,True,0,,2 builds,01bef893c8,2422af7
+S,lexical,topk_exact,pg_textsearch-english,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+S,lexical,topk_exact,pg_textsearch-english,terms,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+S,lexical,plan_uses_index,pg_textsearch-english,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_english_bm25,01bef893c8,2422af7
+S,lexical,plan_uses_index,pg_textsearch-english,terms,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_english_bm25,01bef893c8,2422af7
+S,lexical,same_across_builds,paradedb,question,True,0,,2 builds,01bef893c8,2422af7
+S,lexical,same_across_builds,paradedb,terms,True,0,,2 builds,01bef893c8,2422af7
+S,lexical,plan_uses_index,paradedb,question,True,0,,first 20 questions; indexes pgbm25_paradedb_bm25,01bef893c8,2422af7
+S,lexical,plan_uses_index,paradedb,terms,True,0,,first 20 questions; indexes pgbm25_paradedb_bm25,01bef893c8,2422af7
+S,lexical,code_constant,,,True,0,,"start 01bef893c8, end 01bef893c8",01bef893c8,2422af7
+XL,lexical,same_across_builds,sqlite-fts5,bm25,True,0,,2 builds,01bef893c8,2422af7
+XL,lexical,same_across_builds,postgres-fts,ts_rank,True,0,,2 builds,01bef893c8,2422af7
+XL,lexical,same_across_builds,postgres-fts,ts_rank_cd,True,0,,2 builds,01bef893c8,2422af7
+XL,lexical,same_across_builds,postgres-fts,ts_rank_q,True,0,,2 builds,01bef893c8,2422af7
+XL,lexical,same_across_builds,postgres-fts,ts_rank_cd_q,True,0,,2 builds,01bef893c8,2422af7
+XL,lexical,plan_uses_index,postgres-fts,ts_rank,False,11,F002 F004 F005 F006 F008 F010 F011 F012 F014 F017 F019,first 20 questions; indexes lexical_gin; first failure read: no index read,01bef893c8,2422af7
+XL,lexical,plan_uses_index,postgres-fts,ts_rank_cd,False,11,F002 F004 F005 F006 F008 F010 F011 F012 F014 F017 F019,first 20 questions; indexes lexical_gin; first failure read: no index read,01bef893c8,2422af7
+XL,lexical,plan_uses_index,postgres-fts,ts_rank_q,False,11,F002 F004 F005 F006 F008 F010 F011 F012 F014 F017 F019,first 20 questions; indexes lexical_gin; first failure read: no index read,01bef893c8,2422af7
+XL,lexical,plan_uses_index,postgres-fts,ts_rank_cd_q,False,11,F002 F004 F005 F006 F008 F010 F011 F012 F014 F017 F019,first 20 questions; indexes lexical_gin; first failure read: no index read,01bef893c8,2422af7
+XL,lexical,same_across_builds,pg_textsearch,question,True,0,,2 builds,01bef893c8,2422af7
+XL,lexical,same_across_builds,pg_textsearch,terms,True,0,,2 builds,01bef893c8,2422af7
+XL,lexical,topk_exact,pg_textsearch,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+XL,lexical,topk_exact,pg_textsearch,terms,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+XL,lexical,plan_uses_index,pg_textsearch,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_bm25,01bef893c8,2422af7
+XL,lexical,plan_uses_index,pg_textsearch,terms,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_bm25,01bef893c8,2422af7
+XL,lexical,same_across_builds,pg_textsearch-english,question,True,0,,2 builds,01bef893c8,2422af7
+XL,lexical,same_across_builds,pg_textsearch-english,terms,True,0,,2 builds,01bef893c8,2422af7
+XL,lexical,topk_exact,pg_textsearch-english,question,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+XL,lexical,topk_exact,pg_textsearch-english,terms,True,0,,"first 20 of 180 questions, top 30, relative tolerance 1e-05",01bef893c8,2422af7
+XL,lexical,plan_uses_index,pg_textsearch-english,question,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_english_bm25,01bef893c8,2422af7
+XL,lexical,plan_uses_index,pg_textsearch-english,terms,True,0,,first 20 questions; indexes pgbm25_pg_textsearch_english_bm25,01bef893c8,2422af7
+XL,lexical,same_across_builds,paradedb,question,False,37,F001 F002 F003 F009 F020 F038 M2-001 M2-004 M2-009 M2-010 M3-007 M3-008,2 builds,01bef893c8,2422af7
+XL,lexical,same_across_builds,paradedb,terms,False,37,F001 F002 F003 F009 F020 F038 M2-001 M2-004 M2-009 M2-010 M2-011 M3-007,2 builds,01bef893c8,2422af7
+XL,lexical,plan_uses_index,paradedb,question,True,0,,first 20 questions; indexes pgbm25_paradedb_bm25,01bef893c8,2422af7
+XL,lexical,plan_uses_index,paradedb,terms,True,0,,first 20 questions; indexes pgbm25_paradedb_bm25,01bef893c8,2422af7
+XL,lexical,code_constant,,,True,0,,"start 01bef893c8, end 01bef893c8",01bef893c8,2422af7
+L,timed-hybrid,code_constant,,,True,0,,"start 01bef893c8, end 01bef893c8",01bef893c8,2422af7
+S,timed-hybrid,code_constant,,,True,0,,"start 01bef893c8, end 01bef893c8",01bef893c8,2422af7
+XL,timed-hybrid,code_constant,,,True,0,,"start 01bef893c8, end 01bef893c8",01bef893c8,2422af7
+L,timed-lexical,code_constant,,,True,0,,"start 01bef893c8, end 01bef893c8",01bef893c8,2422af7
+S,timed-lexical,code_constant,,,True,0,,"start 01bef893c8, end 01bef893c8",01bef893c8,2422af7
+XL,timed-lexical,code_constant,,,True,0,,"start 01bef893c8, end 01bef893c8",01bef893c8,2422af7

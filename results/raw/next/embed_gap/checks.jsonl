@@ -1,0 +1,45 @@
+{"check": "duplicates", "corpus": "vault-S", "variant": "P0", "passed": true, "chunks": 430, "duplicate_texts": 0, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "boundaries", "corpus": "vault-S", "variant": "P0", "passed": true, "chunks": 430, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "no_separator", "corpus": "vault-S", "variant": "P0", "passed": true, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "lengths", "corpus": "vault-S", "variant": "P0", "passed": true, "max_wordpiece": 270, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "cache_recompute", "corpus": "vault-S", "variant": "P0", "passage_cache": "bge-base-ab831b1a2401e19ad72f685a.npy", "passed": true, "min_cosine": 0.9999999365597276, "chunks": 200, "cache_hit": true, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "boundaries", "corpus": "vault-S", "variant": "PH", "passed": true, "chunks": 430, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "no_separator", "corpus": "vault-S", "variant": "PH", "passed": true, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "lengths", "corpus": "vault-S", "variant": "PH", "passed": true, "max_wordpiece": 273, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "cache_recompute", "corpus": "vault-S", "variant": "PH", "passage_cache": "bge-base-22ebb7b0b4fe29799ccd2d63.npy", "passed": null, "min_cosine": null, "chunks": 0, "cache_hit": false, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "boundaries", "corpus": "vault-S", "variant": "EP", "passed": true, "chunks": 430, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "no_separator", "corpus": "vault-S", "variant": "EP", "passed": true, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "lengths", "corpus": "vault-S", "variant": "EP", "passed": true, "max_wordpiece": 272, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "cache_recompute", "corpus": "vault-S", "variant": "EP", "passage_cache": "e5-base-1ddb92d412028f17d530dc98.npy", "passed": null, "min_cosine": null, "chunks": 0, "cache_hit": false, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "duplicates", "corpus": "vault-L", "variant": "P0", "passed": true, "chunks": 3440, "duplicate_texts": 0, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "boundaries", "corpus": "vault-L", "variant": "P0", "passed": true, "chunks": 3440, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "no_separator", "corpus": "vault-L", "variant": "P0", "passed": true, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "lengths", "corpus": "vault-L", "variant": "P0", "passed": true, "max_wordpiece": 275, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "cache_recompute", "corpus": "vault-L", "variant": "P0", "passage_cache": "bge-base-e1a5df0a033dc0198f75332d.npy", "passed": true, "min_cosine": 0.9999999164772897, "chunks": 200, "cache_hit": true, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "boundaries", "corpus": "vault-L", "variant": "PH", "passed": true, "chunks": 3440, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "no_separator", "corpus": "vault-L", "variant": "PH", "passed": true, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "lengths", "corpus": "vault-L", "variant": "PH", "passed": true, "max_wordpiece": 280, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "cache_recompute", "corpus": "vault-L", "variant": "PH", "passage_cache": "bge-base-78beee5abf908113ded165f1.npy", "passed": null, "min_cosine": null, "chunks": 0, "cache_hit": false, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "boundaries", "corpus": "vault-L", "variant": "EP", "passed": true, "chunks": 3440, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "no_separator", "corpus": "vault-L", "variant": "EP", "passed": true, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "lengths", "corpus": "vault-L", "variant": "EP", "passed": true, "max_wordpiece": 277, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "cache_recompute", "corpus": "vault-L", "variant": "EP", "passage_cache": "e5-base-38a7d41335e92c2b78b12bb2.npy", "passed": null, "min_cosine": null, "chunks": 0, "cache_hit": false, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "duplicates", "corpus": "vault-XL", "variant": "P0", "passed": true, "chunks": 34400, "duplicate_texts": 1, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "boundaries", "corpus": "vault-XL", "variant": "P0", "passed": true, "chunks": 34400, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "no_separator", "corpus": "vault-XL", "variant": "P0", "passed": true, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "lengths", "corpus": "vault-XL", "variant": "P0", "passed": true, "max_wordpiece": 284, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "cache_recompute", "corpus": "vault-XL", "variant": "P0", "passage_cache": "bge-base-98b95bd71b803daabeea78d8.npy", "passed": true, "min_cosine": 0.9999998984492949, "chunks": 200, "cache_hit": true, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "boundaries", "corpus": "vault-XL", "variant": "PH", "passed": true, "chunks": 34400, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "no_separator", "corpus": "vault-XL", "variant": "PH", "passed": true, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "lengths", "corpus": "vault-XL", "variant": "PH", "passed": true, "max_wordpiece": 288, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "cache_recompute", "corpus": "vault-XL", "variant": "PH", "passage_cache": "bge-base-70a1a0768f683dcfa07d5736.npy", "passed": null, "min_cosine": null, "chunks": 0, "cache_hit": false, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "boundaries", "corpus": "vault-XL", "variant": "EP", "passed": true, "chunks": 34400, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "no_separator", "corpus": "vault-XL", "variant": "EP", "passed": true, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "lengths", "corpus": "vault-XL", "variant": "EP", "passed": true, "max_wordpiece": 286, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "cache_recompute", "corpus": "vault-XL", "variant": "EP", "passage_cache": "e5-base-3bb1d7275306377454022f1d.npy", "passed": null, "min_cosine": null, "chunks": 0, "cache_hit": false, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "noinst_equal", "corpus": "vault", "variant": "Q0", "passed": true, "min_cosine": 0.9999998668970909, "n": 180, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "lengths", "corpus": "vault", "variant": "QI", "passed": true, "max_wordpiece": 32, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "lengths", "corpus": "vault", "variant": "EQ", "passed": true, "max_wordpiece": 34, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "no_separator", "corpus": "vault", "variant": "questions", "passed": true, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "split_hashes", "corpus": "vault-XL", "variant": "P0", "passed": true, "hashes": ["52f458c75ac24e1a", "01851a49f0c31ad9"], "indexed_rows": 34220, "commit": "4b4d113", "code": "eb2202ef95"}
+{"check": "services", "corpus": "", "variant": "", "passed": false, "services": ["neo4j", "paradedb", "postgres", "postgres-textsearch", "qdrant"], "enforced": false, "commit": "4b4d113", "code": "eb2202ef95"}

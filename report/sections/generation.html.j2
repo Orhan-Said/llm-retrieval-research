@@ -1,0 +1,33 @@
+{% if answered("dense") %}
+{% include "sections/generation_results.html.j2" %}
+{% else %}
+<p class="note"><strong>Not run yet.</strong> Answer quality, cost, latency and the Ragas scores need calls to two paid APIs: the generator and a judge from a different vendor. The code for all sixteen arms is in the repository and unit-tested, and the run is capped by a spend limit. This section fills in once the keys are in place and the run has been approved.</p>
+<p>What it will report, for all sixteen arms on the {{ qn() }} vault questions and for nine of them on the {{ qn("all", set="musique") }} public ones, over three repeats: exact match and token F1 with intervals, dollars and tokens per question, and median and 95th-percentile latency. On the vault it will also report abstention on the {{ qn("unanswerable") }} unanswerable questions. From the first repeat only, it will report Ragas scores on the answerable vault questions for fourteen of the vault arms (all but no retrieval and text-to-SQL). Ten of them get all five metrics. The three agents get no context precision, because their contexts are not ranked. The whole corpus in the prompt gets only the two answer metrics, plus faithfulness on a sample of 40 questions. It will also report how far two judge models agree on a sample of 40 questions in three arms.</p>
+<h3>What retrieval alone says about cost</h3>
+{% set generator = env.models.generator.model %}
+{% set price = pick("prices", "input", model=generator) %}
+{% set cached = pick("prices", "cached_input", model=generator) %}
+<p>{{ ev("measured") }} The size of the context each method hands to the model is known without calling it. Tokens are counted with OpenAI's o200k tokenizer, because this study has no offline copy of the generator's own tokenizer. The dollar column multiplies that count by the generator's list price for input in prompts of up to {{ pick("prices", "long_from", model=generator) | f0 }} tokens, {{ price | f2 }} USD per million tokens{{ cite("anthropic_pricing") }}. It leaves out the question, the instructions and the answer, and the extra model calls that query rewriting and agents make. The generator's own count for the same text was not measured and may differ, so the dollar column is an estimate. The ratios between rows stay the same if the two counts differ by the same factor for all of this text.</p>
+<div class="scroll">
+<table>
+  <caption>Context per question on the small vault, and what it costs as input</caption>
+  <thead><tr><th scope="col">What goes in the prompt</th><th class="num" scope="col">Context tokens</th><th class="num" scope="col">USD per 1,000 questions</th></tr></thead>
+  <tbody>
+  {% for row in rows("retrieval", corpus="vault-S", embedder="bge-base", questions="all") %}
+    <tr><th scope="row">{{ row.method | label }}</th><td class="num">{{ row.context_tokens | f0 }}</td><td class="num">{{ (row.context_tokens * price / 1000) | f2 }}</td></tr>
+  {% endfor %}
+    <tr><th scope="row">The whole small vault, no caching, at the normal rate</th><td class="num">{{ corpus("tokens", "vault-S") | f0 }}</td><td class="num">{{ (corpus("tokens", "vault-S") * price / 1000) | f2 }}</td></tr>
+    <tr><th scope="row">The whole small vault, read from the prompt cache, at the normal rate</th><td class="num">{{ corpus("tokens", "vault-S") | f0 }}</td><td class="num">{{ (corpus("tokens", "vault-S") * cached / 1000) | f2 }}</td></tr>
+  </tbody>
+</table>
+</div>
+{% set whole = corpus("tokens", "vault-S") %}
+{% set five = r("context_tokens", "dense") %}
+{% set long_from = pick("prices", "long_from", model=generator) %}
+{% set factor = pick("prices", "long_factor", model=generator) %}
+<p>{{ ev("measured") }} The whole small vault is about {{ (whole / five) | f0 }} times the context of five retrieved chunks, and about {{ (whole * cached / (five * price)) | f0 }} times their input cost when it is read from the prompt cache. Both ratios use the o200k count and the normal rate. The generator bills by its own count of the whole prompt, which this edition did not measure. If that count is over {{ long_from | f0 }} tokens, every token of the call costs {{ factor | f0 }} times the normal rate{{ cite("anthropic_pricing") }}. The two dollar figures for the whole small vault would then be {{ factor | f0 }} times too low.{% if has("corpora", corpus="vault-XL") %}
+{% set large = corpus("tokens", "vault-L") %}
+{% set largest = corpus("tokens", "vault-XL") %}
+{{ require(large > long_from and largest > long_from, "the large and the largest vault are both over the long-prompt price threshold") }}
+ By the o200k count the large vault is {{ (large / 1000) | f0 }} thousand tokens and the largest {{ (largest / 1e6) | f1 }} million. Both counts are over the {{ long_from | f0 }}-token threshold. At the long-prompt rate the whole large vault costs about {{ (large * price * factor / 1e6) | f2 }} USD of input per question, or {{ (large * cached * factor / 1e6) | f3 }} USD read from the prompt cache. The whole largest vault costs about {{ (largest * price * factor / 1e6) | f2 }} USD, or {{ (largest * cached * factor / 1e6) | f2 }} USD from the cache. For the large vault that is about {{ (large * factor / whole) | f0 }} times the cost of the whole small vault at the normal rate. Whether either vault fits in one prompt was not checked.{% endif %}</p>
+{% endif %}

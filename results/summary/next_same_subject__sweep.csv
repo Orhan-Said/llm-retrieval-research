@@ -1,0 +1,9 @@
+label,density,mentions,questions,n,lead_diff,lead_low,lead_high,change_diff,change_low,change_high,change_p,code,commit
+vault-mention-text-XL-d25,0.25,4997,all,160,0.032961,0.007589,0.061905,-0.05625,-0.090625,-0.027083,0.0002,a413912460,ac824d0
+vault-mention-text-XL-d25,0.25,4997,link-following/opaque,13,0.038462,0.0,0.115385,-0.692308,-0.807692,-0.576923,0.0002,a413912460,ac824d0
+vault-mention-text-XL-d50,0.5,9994,all,160,0.032961,0.007813,0.062128,-0.05625,-0.092708,-0.025,0.0002,a413912460,ac824d0
+vault-mention-text-XL-d50,0.5,9994,link-following/opaque,13,0.0,0.0,0.0,-0.730769,-0.846154,-0.615385,0.0002,a413912460,ac824d0
+vault-mention-text-XL,1.0,19987,all,160,0.040253,0.012277,0.072917,-0.048958,-0.088542,-0.013542,0.006599,a413912460,ac824d0
+vault-mention-text-XL,1.0,19987,link-following/opaque,13,0.0,0.0,0.0,-0.730769,-0.846154,-0.615385,0.0002,a413912460,ac824d0
+vault-mention-text-XL-dall,all,22120,all,160,0.042336,0.014583,0.075149,-0.046875,-0.086458,-0.010417,0.008599,a413912460,ac824d0
+vault-mention-text-XL-dall,all,22120,link-following/opaque,13,0.0,0.0,0.0,-0.730769,-0.846154,-0.615385,0.0002,a413912460,ac824d0

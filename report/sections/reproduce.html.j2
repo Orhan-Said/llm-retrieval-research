@@ -1,0 +1,50 @@
+{% import "macros.html.j2" as m %}
+<p>The measured numbers on this page are produced by commands in the repository at <a href="https://github.com/Orhan-Said/llm-retrieval-research">github.com/Orhan-Said/llm-retrieval-research</a>. Clone it with git, because a run stamps its rows with a code version that git computes. The results of the runs are stored under <code>results/</code>: raw rows as JSON lines, summaries as CSV. Vault sizes in tokens come from each vault's <code>MANIFEST.json</code>, written when the vault is built. The large and largest vaults are not committed and are rebuilt by <code>lrr.vault.build</code>. Question counts are read from <code>data/questions/</code>, and list prices from <code>src/lrr/prices.py</code>. The page itself is built from these files and fails to build if a sentence asks for a number that is not there.</p>
+<pre><code>git clone https://github.com/Orhan-Said/llm-retrieval-research.git &amp;&amp; cd llm-retrieval-research
+uv sync                                   # Python {{ env.runtime.python }} and pinned packages
+(cd mcp-vault && npm ci); (cd report && npm ci && npx playwright install chromium)
+docker compose up -d postgres qdrant neo4j # Postgres + pgvector, Qdrant, Neo4j on loopback ports
+uv run python -m lrr.vault.build --size S # also L and XL; same seed, same vault
+uv run python -m lrr.musique              # the public slice, checked against a file hash
+./scripts/run_llm_free.sh                 # storage benchmark, recall probe, retrieval, index timing
+cp .env.example .env                      # then add ANTHROPIC_API_KEY and OPENAI_API_KEY
+./scripts/run_llm.sh pilot                # ten questions an arm, capped at one dollar in total
+MAX_USD=2 ./scripts/run_llm.sh graph      # knowledge-graph triples, needed by one arm
+MAX_USD=20 ./scripts/run_llm.sh answers   # 16 arms on the vault, 9 on the public set, three repeats; stops at the cap and resumes
+MAX_USD=20 ./scripts/run_llm.sh judge     # Ragas scores from a judge of another vendor; stops at the cap and resumes
+uv run python -m lrr.report.build         # this page</code></pre>
+<p>Every stage of <code>scripts/run_llm.sh</code> ends with <code>lrr.summary_generation</code>, <code>lrr.summary_judge</code> and <code>lrr.summary_answers</code>. The last of these writes the three derived answer tables, <code>generation_pairs.csv</code>, <code>generation_evidence.csv</code> and <code>generation_hops.csv</code>, under <code>results/summary/</code>.</p>
+{% if has_table("costs") %}
+{# The caps in the commands above, against the spend costs.csv records for each run.
+   scripts/run_llm.sh splits MAX_USD between a stage's runs: answers 70% vault and 30%
+   MuSiQue, judge 60% vault, 30% MuSiQue and 10% for the second judge. #}
+{% set judge_runs = [("vault-S", "gpt-5.4-nano", 0.6), ("musique", "gpt-5.4-nano", 0.3), ("vault-S", "gpt-5.4-mini", 0.1)] %}
+{% set answer_runs = [("vault-S", 0.7), ("musique", 0.3)] %}
+{% set judge_spent, answer_spent = [], [] %}
+{% for corpus, model, part in judge_runs %}{% set _ = judge_spent.append(rows("costs", stage="judge", corpus=corpus, model=model) | sum(attribute="usd")) %}{{ require(judge_spent[-1] < 20 * part, "the judge cap of 20 USD leaves the " ~ corpus ~ " " ~ model ~ " run a share above its recorded spend") }}{% endfor %}
+{% for corpus, part in answer_runs %}{% set _ = answer_spent.append(rows("costs", stage="answers", corpus=corpus) | sum(attribute="usd")) %}{{ require(answer_spent[-1] < 20 * part, "the answer cap of 20 USD leaves the " ~ corpus ~ " run a share above its recorded spend") }}{% endfor %}
+<p>{{ ev("measured") }} <strong>The caps.</strong> <code>scripts/run_llm.sh</code> splits <code>MAX_USD</code> between a stage's runs. With a cap of 20 USD the answer stage gives {{ (20 * 0.7) | f0 }} USD to the vault and {{ (20 * 0.3) | f0 }} USD to MuSiQue, and <code>results/summary/costs.csv</code> records {{ answer_spent[0] | f2 }} and {{ answer_spent[1] | f2 }} USD for those runs. The judge stage gives {{ (20 * 0.6) | f0 }}, {{ (20 * 0.3) | f0 }} and {{ (20 * 0.1) | f0 }} USD to the vault, MuSiQue and the second judge, against a recorded {{ judge_spent[0] | f2 }}, {{ judge_spent[1] | f2 }} and {{ judge_spent[2] | f2 }} USD.</p>
+{% set sp = {} %}{% for row in rows("costs") %}{% set _ = sp.update({row.stage: sp.get(row.stage, 0) + row.usd}) %}{% endfor %}
+{{ require("answers" in sp and "judge" in sp, "the cost table records the answer and judge stages") }}
+<p>{{ ev("measured") }} <strong>Recorded spend.</strong> By this project's own metering at list prices, not a provider's bill, <code>results/summary/costs.csv</code> records {% for stage, usd in sp | dictsort %}{{ usd | f2 }} USD for the {{ stage }} stage{{ ", " if loop.revindex > 2 else " and " if loop.revindex == 2 }}{% endfor %}. The pilot's spend is inside the answer and judge figures because it wrote the same files. The global-question follow-up records a cost per question for each arm in its answer table and no total.</p>
+{% endif %}
+<h3>Versions</h3>
+<div class="scroll">
+<table>
+  <thead><tr><th scope="col">Component</th><th scope="col">Version</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Code behind the tables</th><td>{% for v in code_versions %}<code>{{ v.code }}</code> ({{ v.tables | join(", ") }}){{ "; " if not loop.last }}{% else %}not recorded{% endfor %}. A code version is a hash of <code>src/</code> and <code>uv.lock</code> as committed, without the package that builds this page, so it stays the same across commits that change only text or the page. It names the code that measured the raw rows. The summary tables are recomputed from those rows on demand, so the code that summarised them can be newer than the code that measured them. The repository's <a href="https://github.com/Orhan-Said/llm-retrieval-research#reproducibility-notes">README</a> says when that happened. Commit ids on this page name commits of the development history, which is not published. Environment recorded at commit <code>{{ env.git_commit[:7] }}</code>{% if "code" in env %}, code <code>{{ env.code }}</code>{% endif %}.</td></tr>
+    <tr><th scope="row">Machine</th><td>{{ env.machine.model }}, {{ env.machine.chip }}, {{ env.machine.cores }} cores, {{ env.machine.memory_gb | f0 }} GB, macOS {{ env.machine.os_version }}</td></tr>
+    <tr><th scope="row">Runtimes</th><td>Python {{ env.runtime.python }}, Node {{ env.runtime.node }}, SQLite {{ env.runtime.sqlite }}, {{ env.runtime.docker }}</td></tr>
+    {% for name, container in env.containers.items() %}
+    <tr><th scope="row">{{ name }}</th><td>{{ container.image }} <code>{{ container.image_id[:19] }}</code></td></tr>
+    {% endfor %}
+    <tr><th scope="row">Embedders</th><td>{% for name, model in env.models.embedders.items() %}{{ model.hub }} at <code>{{ model.revision[:10] }}</code>{{ ", " if not loop.last }}{% endfor %}</td></tr>
+    <tr><th scope="row">Reranker</th><td>{{ env.models.reranker.hub }} at <code>{{ env.models.reranker.revision[:10] }}</code></td></tr>
+    <tr><th scope="row">Generator</th><td>{{ env.models.generator.model }}. Each request sets the model and at most {{ env.models.generator.max_tokens | f0 }} output tokens. It sends no sampling parameters and no thinking or effort field, so the API's defaults apply to those.</td></tr>
+    {% set also = env.models.judge.also_used or (rows("judge_agreement") | map(attribute="judge_a") | unique | list if has_table("judge_agreement") else []) %}
+    <tr><th scope="row">Judge</th><td>{{ env.models.judge.model }}{% if also %}; also {{ also | join(", ") }} on a sample{% endif %}</td></tr>
+    <tr><th scope="row">Packages</th><td>{% for name, version in env.packages.items() %}{{ name }} {{ version }}{{ ", " if not loop.last }}{% endfor %}</td></tr>
+  </tbody>
+</table>
+</div>

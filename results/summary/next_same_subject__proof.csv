@@ -1,0 +1,131 @@
+label,check,passed,checked,failed,detail,code,commit
+vault-mention-any-text-XL,s_notes_identical,True,395,0,,a413912460,ac824d0
+vault-mention-any-text-XL,distractors_restored,True,31205,0,,a413912460,ac824d0
+vault-mention-any-text-XL,one_mention,True,31205,0,,a413912460,ac824d0
+vault-mention-any-text-XL,carrier_rule,True,19987,0,,a413912460,ac824d0
+vault-mention-any-text-XL,no_leak,True,240,0,,a413912460,ac824d0
+vault-mention-any-text-XL,links_unchanged,True,395,0,,a413912460,ac824d0
+vault-mention-any-text-XL,backlink_answers,True,14,0,,a413912460,ac824d0
+vault-mention-any-text-XL,questions_unchanged,True,242,0,27 published files,a413912460,ac824d0
+vault-mention-any-text-XL,titles_unique,True,0,0,no added titles,a413912460,ac824d0
+vault-mention-any-text-XL,df_as_planned,True,30,0,"34402 chunks, 34400 before the mentions",a413912460,ac824d0
+vault-mention-link-L,s_notes_identical,True,395,0,,a413912460,ac824d0
+vault-mention-link-L,distractors_restored,True,2765,0,,a413912460,ac824d0
+vault-mention-link-L,one_mention,True,2765,0,,a413912460,ac824d0
+vault-mention-link-L,carrier_rule,True,1771,0,,a413912460,ac824d0
+vault-mention-link-L,no_leak,True,240,0,,a413912460,ac824d0
+vault-mention-link-L,links_unchanged,True,395,0,,a413912460,ac824d0
+vault-mention-link-L,backlink_answers,True,14,0,,a413912460,ac824d0
+vault-mention-link-L,questions_unchanged,True,242,0,27 published files,a413912460,ac824d0
+vault-mention-link-L,titles_unique,True,0,0,no added titles,a413912460,ac824d0
+vault-mention-link-L,df_as_planned,True,30,0,"3440 chunks, 3440 before the mentions",a413912460,ac824d0
+vault-mention-link-XL,s_notes_identical,True,395,0,,a413912460,ac824d0
+vault-mention-link-XL,distractors_restored,True,31205,0,,a413912460,ac824d0
+vault-mention-link-XL,one_mention,True,31205,0,,a413912460,ac824d0
+vault-mention-link-XL,carrier_rule,True,19987,0,,a413912460,ac824d0
+vault-mention-link-XL,no_leak,True,240,0,,a413912460,ac824d0
+vault-mention-link-XL,links_unchanged,True,395,0,,a413912460,ac824d0
+vault-mention-link-XL,backlink_answers,True,14,0,,a413912460,ac824d0
+vault-mention-link-XL,questions_unchanged,True,242,0,27 published files,a413912460,ac824d0
+vault-mention-link-XL,titles_unique,True,0,0,no added titles,a413912460,ac824d0
+vault-mention-link-XL,df_as_planned,True,30,0,"34400 chunks, 34400 before the mentions",a413912460,ac824d0
+vault-mention-text-L,s_notes_identical,True,395,0,,a413912460,ac824d0
+vault-mention-text-L,distractors_restored,True,2765,0,,a413912460,ac824d0
+vault-mention-text-L,one_mention,True,2765,0,,a413912460,ac824d0
+vault-mention-text-L,carrier_rule,True,1771,0,,a413912460,ac824d0
+vault-mention-text-L,no_leak,True,240,0,,a413912460,ac824d0
+vault-mention-text-L,links_unchanged,True,395,0,,a413912460,ac824d0
+vault-mention-text-L,backlink_answers,True,14,0,,a413912460,ac824d0
+vault-mention-text-L,questions_unchanged,True,242,0,27 published files,a413912460,ac824d0
+vault-mention-text-L,titles_unique,True,0,0,no added titles,a413912460,ac824d0
+vault-mention-text-L,df_as_planned,True,30,0,"3440 chunks, 3440 before the mentions",a413912460,ac824d0
+vault-mention-text-XL,s_notes_identical,True,395,0,,a413912460,ac824d0
+vault-mention-text-XL,distractors_restored,True,31205,0,,a413912460,ac824d0
+vault-mention-text-XL,one_mention,True,31205,0,,a413912460,ac824d0
+vault-mention-text-XL,carrier_rule,True,19987,0,,a413912460,ac824d0
+vault-mention-text-XL,no_leak,True,240,0,,a413912460,ac824d0
+vault-mention-text-XL,links_unchanged,True,395,0,,a413912460,ac824d0
+vault-mention-text-XL,backlink_answers,True,14,0,,a413912460,ac824d0
+vault-mention-text-XL,questions_unchanged,True,242,0,27 published files,a413912460,ac824d0
+vault-mention-text-XL,titles_unique,True,0,0,no added titles,a413912460,ac824d0
+vault-mention-text-XL,df_as_planned,True,30,0,"34400 chunks, 34400 before the mentions",a413912460,ac824d0
+vault-mention-text-XL-d25,s_notes_identical,True,395,0,,a413912460,ac824d0
+vault-mention-text-XL-d25,distractors_restored,True,31205,0,,a413912460,ac824d0
+vault-mention-text-XL-d25,one_mention,True,31205,0,,a413912460,ac824d0
+vault-mention-text-XL-d25,carrier_rule,True,4997,0,,a413912460,ac824d0
+vault-mention-text-XL-d25,no_leak,True,240,0,,a413912460,ac824d0
+vault-mention-text-XL-d25,links_unchanged,True,395,0,,a413912460,ac824d0
+vault-mention-text-XL-d25,backlink_answers,True,14,0,,a413912460,ac824d0
+vault-mention-text-XL-d25,questions_unchanged,True,242,0,27 published files,a413912460,ac824d0
+vault-mention-text-XL-d25,titles_unique,True,0,0,no added titles,a413912460,ac824d0
+vault-mention-text-XL-d25,df_as_planned,True,30,0,"34400 chunks, 34400 before the mentions",a413912460,ac824d0
+vault-mention-text-XL-d50,s_notes_identical,True,395,0,,a413912460,ac824d0
+vault-mention-text-XL-d50,distractors_restored,True,31205,0,,a413912460,ac824d0
+vault-mention-text-XL-d50,one_mention,True,31205,0,,a413912460,ac824d0
+vault-mention-text-XL-d50,carrier_rule,True,9994,0,,a413912460,ac824d0
+vault-mention-text-XL-d50,no_leak,True,240,0,,a413912460,ac824d0
+vault-mention-text-XL-d50,links_unchanged,True,395,0,,a413912460,ac824d0
+vault-mention-text-XL-d50,backlink_answers,True,14,0,,a413912460,ac824d0
+vault-mention-text-XL-d50,questions_unchanged,True,242,0,27 published files,a413912460,ac824d0
+vault-mention-text-XL-d50,titles_unique,True,0,0,no added titles,a413912460,ac824d0
+vault-mention-text-XL-d50,df_as_planned,True,30,0,"34400 chunks, 34400 before the mentions",a413912460,ac824d0
+vault-mention-text-XL-dall,s_notes_identical,True,395,0,,a413912460,ac824d0
+vault-mention-text-XL-dall,distractors_restored,True,31205,0,,a413912460,ac824d0
+vault-mention-text-XL-dall,one_mention,True,31205,0,,a413912460,ac824d0
+vault-mention-text-XL-dall,carrier_rule,True,22120,0,,a413912460,ac824d0
+vault-mention-text-XL-dall,no_leak,True,240,0,,a413912460,ac824d0
+vault-mention-text-XL-dall,links_unchanged,True,395,0,,a413912460,ac824d0
+vault-mention-text-XL-dall,backlink_answers,True,14,0,,a413912460,ac824d0
+vault-mention-text-XL-dall,questions_unchanged,True,242,0,27 published files,a413912460,ac824d0
+vault-mention-text-XL-dall,titles_unique,True,0,0,no added titles,a413912460,ac824d0
+vault-mention-text-XL-dall,df_as_planned,True,30,0,"34400 chunks, 34400 before the mentions",a413912460,ac824d0
+vault-mention-text-XL-s2,s_notes_identical,True,395,0,,a413912460,ac824d0
+vault-mention-text-XL-s2,distractors_restored,True,31205,0,,a413912460,ac824d0
+vault-mention-text-XL-s2,one_mention,True,31205,0,,a413912460,ac824d0
+vault-mention-text-XL-s2,carrier_rule,True,19987,0,,a413912460,ac824d0
+vault-mention-text-XL-s2,no_leak,True,240,0,,a413912460,ac824d0
+vault-mention-text-XL-s2,links_unchanged,True,395,0,,a413912460,ac824d0
+vault-mention-text-XL-s2,backlink_answers,True,14,0,,a413912460,ac824d0
+vault-mention-text-XL-s2,questions_unchanged,True,242,0,27 published files,a413912460,ac824d0
+vault-mention-text-XL-s2,titles_unique,True,0,0,no added titles,a413912460,ac824d0
+vault-mention-text-XL-s2,df_as_planned,True,30,0,"34400 chunks, 34400 before the mentions",a413912460,ac824d0
+vault-same-link-L,s_notes_identical,True,395,0,,a413912460,ac824d0
+vault-same-link-L,asides_closed,True,2765,0,,a413912460,ac824d0
+vault-same-link-L,one_mention,True,2765,0,,a413912460,ac824d0
+vault-same-link-L,carrier_rule,True,2765,0,,a413912460,ac824d0
+vault-same-link-L,no_leak,True,288,0,,a413912460,ac824d0
+vault-same-link-L,links_unchanged,True,395,0,,a413912460,ac824d0
+vault-same-link-L,backlink_answers,True,14,0,,a413912460,ac824d0
+vault-same-link-L,questions_unchanged,True,242,0,27 published files,a413912460,ac824d0
+vault-same-link-L,titles_unique,True,2765,0,,a413912460,ac824d0
+vault-same-link-L,df_as_planned,True,30,0,"3440 chunks, 3440 before the mentions",a413912460,ac824d0
+vault-same-link-XL,s_notes_identical,True,395,0,,a413912460,ac824d0
+vault-same-link-XL,asides_closed,True,31205,0,,a413912460,ac824d0
+vault-same-link-XL,one_mention,True,31205,0,,a413912460,ac824d0
+vault-same-link-XL,carrier_rule,True,31205,0,,a413912460,ac824d0
+vault-same-link-XL,no_leak,True,288,0,,a413912460,ac824d0
+vault-same-link-XL,links_unchanged,True,395,0,,a413912460,ac824d0
+vault-same-link-XL,backlink_answers,True,14,0,,a413912460,ac824d0
+vault-same-link-XL,questions_unchanged,True,242,0,27 published files,a413912460,ac824d0
+vault-same-link-XL,titles_unique,True,31205,0,,a413912460,ac824d0
+vault-same-link-XL,df_as_planned,True,30,0,"34400 chunks, 34400 before the mentions",a413912460,ac824d0
+vault-same-text-L,s_notes_identical,True,395,0,,a413912460,ac824d0
+vault-same-text-L,asides_closed,True,2765,0,,a413912460,ac824d0
+vault-same-text-L,one_mention,True,2765,0,,a413912460,ac824d0
+vault-same-text-L,carrier_rule,True,2765,0,,a413912460,ac824d0
+vault-same-text-L,no_leak,True,288,0,,a413912460,ac824d0
+vault-same-text-L,links_unchanged,True,395,0,,a413912460,ac824d0
+vault-same-text-L,backlink_answers,True,14,0,,a413912460,ac824d0
+vault-same-text-L,questions_unchanged,True,242,0,27 published files,a413912460,ac824d0
+vault-same-text-L,titles_unique,True,2765,0,,a413912460,ac824d0
+vault-same-text-L,df_as_planned,True,30,0,"3440 chunks, 3440 before the mentions",a413912460,ac824d0
+vault-same-text-XL,s_notes_identical,True,395,0,,a413912460,ac824d0
+vault-same-text-XL,asides_closed,True,31205,0,,a413912460,ac824d0
+vault-same-text-XL,one_mention,True,31205,0,,a413912460,ac824d0
+vault-same-text-XL,carrier_rule,True,31205,0,,a413912460,ac824d0
+vault-same-text-XL,no_leak,True,288,0,,a413912460,ac824d0
+vault-same-text-XL,links_unchanged,True,395,0,,a413912460,ac824d0
+vault-same-text-XL,backlink_answers,True,14,0,,a413912460,ac824d0
+vault-same-text-XL,questions_unchanged,True,242,0,27 published files,a413912460,ac824d0
+vault-same-text-XL,titles_unique,True,31205,0,,a413912460,ac824d0
+vault-same-text-XL,df_as_planned,True,30,0,"34400 chunks, 34400 before the mentions",a413912460,ac824d0

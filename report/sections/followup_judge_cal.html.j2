@@ -1,0 +1,235 @@
+{% import "macros.html.j2" as m %}
+{# Calibrate the judge against a person (lrr.next.judge_cal). Every figure comes from
+   results/summary/next_judge_cal__*.csv. The status table exists from the start and says
+   the calibration is pending; agreement, confusion and contrast appear only once a person
+   has graded every answer of a sheet, so each block that reads them asks has_table first.
+   Design constants that no table carries (sample sizes, the 0.75 cut, the time estimates,
+   the planning half-widths) are stated in words as design and come from
+   src/lrr/next/judge_cal/settings.py and the follow-up's written design. The reference
+   sentence counts of the 160 answerable vault questions (74 with one sentence, 66 with two,
+   20 with three) were recomputed from lrr.corpus.load_questions with
+   frame.reference_sentences. #}
+{% set S = "next_judge_cal__status" %}
+{% set A = "next_judge_cal__agreement" %}
+{% set CF = "next_judge_cal__confusion" %}
+{% set C = "next_judge_cal__contrast" %}
+{% set firsts = rows(S, kind="first") if has_table(S) else [] %}
+{% if not firsts %}
+<p>No result of this follow-up is in this edition yet.</p>
+{% else %}
+{# The status row the report reads: the reported first sheet, or else the row of the only
+   first sheet, from the grader who has graded most of it. The status table records no build
+   time and sorts sheets by their hash id, so with several first sheets and none reported the
+   report cannot tell which is newest; the build stops then rather than describe an arbitrary
+   sheet, until the summary marks the newest one. #}
+{% set reported = rows(S, kind="first", reported=true) %}
+{% set first_sheets = firsts | map(attribute="sheet") | unique | list %}
+{{ require(reported or first_sheets | length == 1, "with no reported sheet, the status table holds a single first sheet, so the report describes the only one") }}
+{% set st = reported[0] if reported else (firsts | sort(attribute="graded", reverse=true) | first) %}
+{% set thr = st.kappa_threshold %}
+{% set margin = st.equivalence_margin %}
+{% set done = st.state == "complete" %}
+{% set mine = {"sheet": st.sheet, "grader": st.grader} %}
+{# Whether the main study's paid runs are in this edition: answers in "generation", judge
+   scores in "ragas" and "judge_agreement" (lrr.summary, lrr.summary_judge). #}
+{% set answers_run = has_table("generation") %}
+{% set judges_run = has_table("ragas") or has_table("judge_agreement") %}
+{# Design constants: PRIMARY_JUDGE in settings.py, the second judge in scripts/run_llm.sh. #}
+{% set PRIMARY = "gpt-5.4-nano" %}
+{% set SECOND = "gpt-5.4-mini" %}
+{% set part_names = {"paired": "Answers every judge graded", "wide": "Sample of the other arms", "all": "All arms, each weighted equally", "retest": "Retest"} %}
+{% set part_phrases = {"paired": "the answers every judge graded", "all": "all judged arms, each weighted equally"} %}
+{% set rater_names = {"exact_match": "Exact match", "retest": "The person, second sitting"} %}
+{% set metric_names = {"agree_diff": "Difference in agreement with the person", "kappa_diff": "Difference in kappa with the person", "mean_diff": "Judge mean score minus the person's mean level", "sides_with_judge": "Share where the person sided with the judge"} %}
+{% macro span(value, low, high, fmt="f3") -%}
+{% if fmt == "signed" %}{{ value | signed }} (95% interval {{ low | signed }} to {{ high | signed }}){% else %}{{ value | f3 }} (95% interval {{ low | f2 }} to {{ high | f2 }}){% endif %}
+{%- endmacro %}
+
+{% if not done %}
+{% if st.answers > 0 and st.graded == 0 %}
+<p>A grading sheet now exists, and no person has graded it yet. So this follow-up has no agreement result in this edition, and this section gives no agreement number.{{ require(st.state == "pending" and st.graded == 0 and not has_table(A) and not has_table(C), "a sheet is drawn, nothing is graded and no agreement table exists") }}</p>
+{% elif st.answers > 0 %}
+<p>A person has started grading the sheet and has not finished it. So this follow-up has no agreement result in this edition, and this section gives no agreement number.{{ require(st.state == "partial" and 0 < st.graded < st.answers, "grading has started but is not complete") }}</p>
+{% else %}
+<p>No result of this follow-up is in this edition yet.</p>
+{% endif %}
+{% endif %}
+
+<h4>What was asked</h4>
+<p>The study's design checks the judge model behind its Ragas answer-accuracy scores only against a second judge from the same vendor and against exact match.{% if not judges_run %} None of those judge runs is in this edition yet.{{ require(not has_table("ragas") and not has_table("judge_agreement"), "no judge run of the main study is in this edition") }}{% endif %} This follow-up asks how often each judge model's answer-accuracy verdict agrees with a person who grades whether an answer is correct, not only with the other judge, and how often exact match agrees with that person.</p>
+<p>The design works like this. A person grades answers from the small vault on a sheet that shows only the question, the reference answer and the answer text. The sheet hides the arm, the question id, every judge score and the exact-match result, and the person gives each answer one of four levels. These are full (correct and complete), partial (right in part), wrong, and cannot judge. The sample takes every answer both judge models graded, which the design puts at 40 questions in 3 arms, and adds 3 answers per question type from each of the 11 other judged arms, about 250 answers in all. A judge counts as saying correct at a score of at least 0.75, the cut the report's judge tables use (<code>CORRECT_FROM</code> in <code>lrr.summary_judge</code>), and the person counts as saying correct for full. These sample sizes and the cut are design settings in <code>src/lrr/next/judge_cal/settings.py</code>, not results.</p>
+<p>The design fixed the thresholds in that file, and the rules that use them, before any grading. A judge meets the bar when the lower end of the 95% interval of its Cohen's kappa against the person is at least {{ thr | f1 }}, and falls short when the upper end is below {{ thr | f1 }}. Otherwise this sample cannot say. The two judges count as equally close to the person only when the 95% interval of the difference in their agreement lies within {{ margin | f1 }} either way. Every interval treats the question as the unit, so several answers to one question count once. Shares of agreement take a Wilson interval over per-question means, or a question bootstrap where every arm is weighted equally, and kappa intervals and paired differences resample questions.</p>
+
+<h4>Where it stands</h4>
+{% set status_shown = [] %}
+{% for r in firsts %}
+{% set _ = status_shown.append(dict(r, grader_text=(r.grader or "none yet"), em_text=((r.em_reproduces | f0) ~ " of " ~ (r.answers | f0)))) %}
+{% endfor %}
+{{ m.table(status_shown, [("state", "State", "text"), ("grader_text", "Grader", "text"), ("answers", "Answers sampled", "f0"), ("cards", "Cards", "f0"), ("graded", "Answers graded", "f0"), ("em_text", "Exact match reproduced, of answers sampled", "text"), ("kappa_threshold", "Kappa bar set in advance", "f1"), ("equivalence_margin", "Equivalence margin", "f1")], "The calibration's status, one row per sheet and grader (next_judge_cal__status.csv)") }}
+<p>The precondition is that exact match, recomputed in the same process for every sampled answer, gives back the published per-answer value. Re-running the judges would cost money, so the sample keeps a snapshot of their scores instead. {% if st.answers == 0 %}Nobody has checked the precondition yet, because the sample holds no answer, which is why the table reads 0 of 0.{{ require(st.answers == 0 and st.em_reproduces == 0, "nothing sampled, so nothing reproduced") }}{% elif st.em_reproduces == st.answers %}Exact match recomputed for all {{ st.answers | f0 }} sampled answers equals the published value.{{ require(st.em_reproduces == st.answers, "exact match reproduces on every sampled answer") }}{% else %}Exact match recomputed for the sampled answers differs from the published value for {{ (st.answers - st.em_reproduces) | f0 }} of the {{ st.answers | f0 }}.{{ require(st.em_reproduces < st.answers, "exact match differs on some sampled answers") }}{% endif %}</p>
+{% if st.answers > 0 %}
+<p>The package drew the sample from a frame of {{ st.frame_rows | f0 }} judged answers, after leaving out the answers whose generation failed ({{ st.frame_error_rows | f0 }}) and those no judge scored ({{ st.frame_unjudged | f0 }}). The sheet shows {{ st.distinct_texts | f0 }} distinct answer texts, and {{ st.not_found_answers | f0 }} of the {{ st.answers | f0 }} sampled answers say NOT_FOUND{% if done %}. The agreement figures below count those answers, and next_judge_cal__agreement.csv also holds every figure without them{% endif %}.{{ require(st.answers > 0 and st.frame_rows >= st.answers, "a sheet is drawn from a frame at least as large") }}</p>
+{% endif %}
+
+{# The verdict of each hypothesis, by the rule fixed before grading. A verdict is set only
+   from the rows, and each branch restates its condition with require. An interval end the
+   bootstrap could not define leaves the hypothesis open (a rule of the design). #}
+{% set ver = namespace(h1a="not measured yet", h1b="not measured yet", h2="not measured yet", h3="not measured yet") %}
+{% if done and has_table(A) %}
+{% set h1a = rows(A, rater=PRIMARY, part="all", primary=true, **mine) %}
+{% if h1a %}
+{% set a = h1a[0] %}
+{% if a.kappa_low is none or a.kappa_high is none %}{% set ver.h1a = "open, the interval is undefined at one end" %}{{ require(a.kappa_low is none or a.kappa_high is none, "H1a open: an end of the nano kappa interval is undefined") }}{% elif a.kappa_low >= thr %}{% set ver.h1a = "supported" %}{{ require(a.kappa_low >= thr, "H1a supported: nano kappa lower end at or above the bar") }}{% elif a.kappa_high < thr %}{% set ver.h1a = "refuted" %}{{ require(a.kappa_high < thr, "H1a refuted: nano kappa upper end below the bar") }}{% else %}{% set ver.h1a = "open, the interval includes the bar" %}{{ require(a.kappa_low < thr <= a.kappa_high, "H1a open: nano kappa interval includes the bar") }}{% endif %}
+{% endif %}
+{% set seconds = rows(A, rater_kind="judge", part="paired", primary=true, **mine) | rejectattr("rater", "equalto", PRIMARY) | list %}
+{% if seconds %}
+{% set b = seconds[0] %}
+{% if b.kappa_low is none or b.kappa_high is none %}{% set ver.h1b = "open, the interval is undefined at one end" %}{{ require(b.kappa_low is none or b.kappa_high is none, "H1b open: an end of the second judge's kappa interval is undefined") }}{% elif b.kappa_low >= thr %}{% set ver.h1b = "supported" %}{{ require(b.kappa_low >= thr, "H1b supported: second judge kappa lower end at or above the bar") }}{% elif b.kappa_high < thr %}{% set ver.h1b = "refuted" %}{{ require(b.kappa_high < thr, "H1b refuted: second judge kappa upper end below the bar") }}{% else %}{% set ver.h1b = "open, the interval includes the bar" %}{{ require(b.kappa_low < thr <= b.kappa_high, "H1b open: second judge kappa interval includes the bar") }}{% endif %}
+{% endif %}
+{% set em_all = rows(A, rater="exact_match", part="all", primary=true, **mine) %}
+{% if em_all %}
+{% set e = em_all[0] %}
+{# H2 has one pre-set outcome, supported; every other interval is not supported, and the
+   words after the comma describe the interval without a rule of their own. #}
+{% if e.lean_low is none or e.lean_high is none %}{% set ver.h2 = "not supported, the interval is undefined at one end" %}{{ require(e.lean_low is none or e.lean_high is none, "H2 not supported: an end of the lean interval is undefined") }}{% elif e.lean_high < 0 %}{% set ver.h2 = "supported" %}{{ require(e.lean_high < 0, "H2 supported: exact match says correct less often than the person") }}{% elif e.lean_low > 0 %}{% set ver.h2 = "not supported, the interval lies above zero" %}{{ require(e.lean_low > 0, "H2 not supported: the lean interval lies above zero") }}{% else %}{% set ver.h2 = "not supported, the interval includes zero" %}{{ require(e.lean_low <= 0 <= e.lean_high, "H2 not supported: the lean interval includes zero") }}{% endif %}
+{% endif %}
+{% endif %}
+{% if done and has_table(C) %}
+{% set pair_rows = rows(C, metric="agree_diff", part="paired", **mine) %}
+{% if pair_rows %}
+{% set c = pair_rows[0] %}
+{% if c.low is none or c.high is none %}{% set ver.h3 = "open, the interval is undefined at one end" %}{{ require(c.low is none or c.high is none, "H3 open: an end of the agreement difference interval is undefined") }}{% else %}
+{% set within = -margin < c.low and c.high < margin %}
+{% set apart = c.low > 0 or c.high < 0 %}
+{% if within and apart %}{% set ver.h3 = "not settled, the interval lies within the margin and also excludes zero" %}{{ require(within and apart, "H3 not settled: both pre-set rules hold") }}{% elif within %}{% set ver.h3 = "supported" %}{{ require(within and not apart, "H3 supported: the agreement difference lies within the margin and includes zero") }}{% elif apart %}{% set ver.h3 = "refuted" %}{{ require(apart and not within, "H3 refuted: one judge agrees with the person measurably more often") }}{% else %}{% set ver.h3 = "open, the interval includes zero and is wider than the margin" %}{{ require(c.low <= 0 <= c.high and not within, "H3 open") }}{% endif %}
+{% endif %}
+{% endif %}
+{% endif %}
+{% set hypotheses = [
+  {"h": "H1a", "claim": "The primary judge (" ~ PRIMARY ~ ") agrees with the person at a kappa of at least " ~ (thr | f1) ~ ", over all judged arms weighted equally", "rule": "Supported when the 95% interval's lower end is at least " ~ (thr | f1) ~ ", refuted when its upper end is below it, open otherwise", "verdict": ver.h1a},
+  {"h": "H1b", "claim": "The second judge (" ~ SECOND ~ ") does the same on the answers both judges graded", "rule": "The same test", "verdict": ver.h1b},
+  {"h": "H2", "claim": "Exact match says correct less often than the person, on replies with an ANSWER line, over all judged arms weighted equally", "rule": "Supported when the paired interval of exact match's yes rate minus the person's lies below zero. The design names no other outcome, so every other interval counts as not supported", "verdict": ver.h2},
+  {"h": "H3", "claim": "The two judges agree with the person about equally well", "rule": "Supported when the interval of the difference in agreement lies within " ~ (margin | f1) ~ " either way, refuted when it excludes zero. An interval that does both meets both rules, a case the design did not settle, and the report calls it not settled", "verdict": ver.h3}] %}
+{{ m.table(hypotheses, [("h", "Hypothesis", "text"), ("claim", "Stated before grading", "text"), ("rule", "Decision rule", "text"), ("verdict", "Verdict", "text")], "The four hypotheses and their verdicts under the rules fixed before grading") }}
+
+<ul>
+{% if st.state == "pending" %}
+{% set pending_firsts = firsts | selectattr("state", "equalto", "pending") | list %}
+  <li><strong>The sheet is drawn, and nobody has graded it yet.</strong> {% if firsts | length == 1 %}The status table holds one first-sheet row, in state pending{% else %}The status table holds {{ firsts | length }} first-sheet rows for one sheet, all in state pending{% endif %}, with {{ st.answers | f0 }} answers sampled, {{ st.cards | f0 }} cards and {{ st.graded | f0 }} answers graded.{{ require(st.state == "pending" and st.graded == 0 and pending_firsts | length == firsts | length, "every first-sheet row is pending and nothing is graded") }}{% if st.answers > 0 %} Each card holds one of the {{ st.questions | f0 }} questions. The sheet has two parts. The first holds {{ st.paired_answers | f0 }} answers that every judge model graded, from {{ st.paired_arms | f0 }} arms on {{ st.paired_questions | f0 }} questions. The second holds {{ st.wide_answers | f0 }} answers from the {{ st.wide_arms | f0 }} other judged arms, so the sheet covers {{ st.all_arms | f0 }} arms in all.{{ require(st.paired_answers + st.wide_answers == st.answers and st.paired_arms + st.wide_arms == st.all_arms and st.cards == st.questions, "the sheet's two parts add up to its answers and arms, with one card per question") }}{% endif %}</li>
+{% elif st.state == "partial" %}
+  <li><strong>A person has started grading, and the agreement figures wait until the person has graded every answer.</strong> The person has graded {{ st.graded | f0 }} of {{ st.answers | f0 }} answers on {{ st.cards | f0 }} cards.{{ require(st.state == "partial" and st.graded < st.answers, "grading has started but is not complete") }}</li>
+{% else %}
+  <li><strong>A person has graded every answer of the sheet.</strong> The person graded {{ st.graded | f0 }} of {{ st.answers | f0 }} answers on {{ st.cards | f0 }} cards, {{ st.cannot_judge | f0 }} of them as cannot judge.{{ require(st.state == "complete" and st.graded == st.answers, "every answer is graded") }}</li>
+{% endif %}
+{% if not (done and has_table(A)) %}
+  <li><strong>None of the four hypotheses has a verdict.</strong> Each verdict rests on the agreement and contrast tables, which the summary writes only once a person has graded every answer, and neither is in this edition.{{ require(not has_table(A) and not has_table(C), "no agreement or contrast table yet") }}</li>
+{% endif %}
+</ul>
+
+{% if done and has_table(A) %}
+<h4>Agreement with a person</h4>
+{% set shown = [] %}
+{% for r in rows(A, primary=true, **mine) %}
+{% set _ = shown.append(dict(r, rater_name=rater_names.get(r.rater, r.rater), part_name=part_names.get(r.part, r.part), agree_text=span(r.agree, r.agree_low, r.agree_high), kappa_text=span(r.kappa, r.kappa_low, r.kappa_high))) %}
+{% endfor %}
+{{ m.table(shown, [("rater_name", "Rater", "text"), ("part_name", "Answers", "text"), ("n", "Answers compared", "f0"), ("distinct_texts", "Distinct texts", "f0"), ("questions", "Questions", "f0"), ("agree_text", "Agreement with the person", "text"), ("kappa_text", "Cohen's kappa", "text"), ("lenient", "Rater yes, person no", "f0"), ("strict", "Rater no, person yes", "f0")], "Agreement with a person, primary setting. Agreement intervals are over questions, with Wilson intervals on per-question means for the paired and wide parts and a question bootstrap for the part that weights every arm equally. Kappa intervals resample questions. The table compares exact match only on replies with an ANSWER line. next_judge_cal__agreement.csv holds every sensitivity row.") }}
+<ul>
+{% for r in rows(A, rater_kind="judge", part="paired", primary=true, **mine) %}
+  <li><strong>On the answers every judge graded, {{ r.rater }} agreed with the person on a share of {{ r.agree | f3 }}.</strong> {{ ev("measured") }} That is over {{ r.n | f0 }} answers to {{ r.questions | f0 }} questions, with a 95% interval of {{ r.agree_low | f2 }} to {{ r.agree_high | f2 }} and a kappa of {{ span(r.kappa, r.kappa_low, r.kappa_high) }}.{{ require(done, "agreement figures are quoted only for a completely graded sheet") }}</li>
+{% endfor %}
+{% for r in rows(A, rater=PRIMARY, part="all", primary=true, **mine) %}
+  <li><strong>Over all {{ r.arms | f0 }} judged arms weighted equally, {{ r.rater }} agreed with the person on a share of {{ r.agree | f3 }}.</strong> {{ ev("measured") }} That is over {{ r.n | f0 }} answers to {{ r.questions | f0 }} questions, with a 95% interval of {{ r.agree_low | f2 }} to {{ r.agree_high | f2 }} and a kappa of {{ span(r.kappa, r.kappa_low, r.kappa_high) }}.{{ require(done, "agreement figures are quoted only for a completely graded sheet") }}</li>
+{% endfor %}
+{# The lean and the mean score of each judge on the part the design named for it: the
+   primary judge over all arms, the second judge on the answers both judges graded. #}
+{% for r in rows(A, rater_kind="judge", primary=true, **mine) if (r.rater == PRIMARY and r.part == "all") or (r.rater != PRIMARY and r.part == "paired") %}
+{% set md = rows(C, metric="mean_diff", rater_a=r.rater, part=r.part, **mine) if has_table(C) else [] %}
+{% set up = r.lean_low is not none and r.lean_low > 0 %}
+{% set down = r.lean_high is not none and r.lean_high < 0 %}
+  <li><strong>{% if up %}On {{ part_phrases[r.part] }}, {{ r.rater }} says correct measurably more often than the person.{{ require(r.lean_low > 0, "the judge's lean interval lies above zero") }}{% elif down %}On {{ part_phrases[r.part] }}, {{ r.rater }} says correct measurably less often than the person.{{ require(r.lean_high < 0, "the judge's lean interval lies below zero") }}{% else %}On {{ part_phrases[r.part] }}, whether {{ r.rater }} says correct more or less often than the person is not measurable at this sample size.{{ require(r.lean_low is none or r.lean_high is none or r.lean_low <= 0 <= r.lean_high, "the judge's lean interval includes zero") }}{% endif %}</strong> {{ ev("measured") }} Over {{ r.n | f0 }} answers to {{ r.questions | f0 }} questions, its yes rate minus the person's is {{ span(r.lean, r.lean_low, r.lean_high, "signed") }}. Where the two disagreed, {{ r.rater }} called {{ r.lenient | f0 }} of the answers correct and {{ r.strict | f0 }} wrong.{% if md and md[0].low is not none and md[0].high is not none %}{% set d = md[0] %} Its mean answer-accuracy score minus the person's mean level, which counts full as 1, partial as 0.5 and wrong as 0, is {{ span(d.value, d.low, d.high, "signed") }} over {{ d.n | f0 }} answers.{% if d.low > 0 and up %} So its Answer accuracy means overstate accuracy as this person grades it.{{ require(d.low > 0 and r.lean_low > 0, "the judge's mean score and yes rate both lie measurably above the person's") }}{% elif d.high < 0 and down %} So its Answer accuracy means understate accuracy as this person grades it.{{ require(d.high < 0 and r.lean_high < 0, "the judge's mean score and yes rate both lie measurably below the person's") }}{% else %} Together with the lean, that does not show that its Answer accuracy means overstate or understate accuracy as this person grades it.{{ require(not (d.low > 0 and up) and not (d.high < 0 and down), "the mean score and the lean do not both lie on one side of zero") }}{% endif %}{% endif %}{{ require(done, "agreement figures are quoted only for a completely graded sheet") }}</li>
+{% endfor %}
+{% if has_table(C) %}
+{% for c in rows(C, metric="agree_diff", part="paired", **mine) if c.low is not none and c.high is not none %}
+{% set within = -margin < c.low and c.high < margin %}
+{% set more, less = (c.rater_a, c.rater_b) if c.low > 0 else (c.rater_b, c.rater_a) %}
+  <li><strong>{% if within and (c.low > 0 or c.high < 0) %}{{ more }} agreed with the person measurably more often than {{ less }}, by less than {{ margin | f1 }}.{{ require(within and (c.low > 0 or c.high < 0), "the agreement difference excludes zero and lies within the margin") }}{% elif within %}The two judges agree with the person equally well within {{ margin | f1 }} either way.{{ require(within and c.low <= 0 <= c.high, "the agreement difference lies within the margin") }}{% elif c.low > 0 or c.high < 0 %}{{ more }} agreed with the person measurably more often than {{ less }}.{{ require((c.low > 0 or c.high < 0) and not within, "the agreement difference excludes zero") }}{% else %}Whether one judge agrees with the person more often than the other is not measurable at this sample size.{{ require(c.low <= 0 <= c.high and not within, "the agreement difference includes zero and is wider than the margin") }}{% endif %}</strong> {{ ev("measured") }} On {{ c.n | f0 }} answers to {{ c.questions | f0 }} questions that both judges graded, {{ c.rater_a }}'s agreement with the person minus {{ c.rater_b }}'s is {{ span(c.value, c.low, c.high, "signed") }}.{% if not within and c.low <= 0 <= c.high %} The interval includes no difference and is too wide to show that the judges are equally close to the person.{% endif %}{{ require(done, "contrast figures are quoted only for a completely graded sheet") }}</li>
+{% endfor %}
+{% endif %}
+{% for r in rows(A, rater="exact_match", part="all", primary=true, **mine) %}
+{% set strict_side = r.lean_high is not none and r.lean_high < 0 %}
+{% set lenient_side = r.lean_low is not none and r.lean_low > 0 %}
+  <li><strong>{% if strict_side %}Exact match says correct less often than the person, so the report's exact-match figures understate accuracy on the vault as this person grades it.{{ require(r.lean_high < 0, "exact match's lean interval lies below zero") }}{% elif lenient_side %}Exact match says correct more often than the person, a direction the design set no rule for.{{ require(r.lean_low > 0, "exact match's lean interval lies above zero") }}{% else %}Whether exact match errs on the strict or the lenient side is not measurable at this sample size.{{ require(r.lean_low is none or r.lean_high is none or r.lean_low <= 0 <= r.lean_high, "exact match's lean interval includes zero") }}{% endif %}</strong> {{ ev("measured") }} On {{ r.n | f0 }} answers with an ANSWER line, to {{ r.questions | f0 }} questions from all arms weighted equally, exact match agreed with the person on a share of {{ r.agree | f3 }} (95% interval {{ r.agree_low | f2 }} to {{ r.agree_high | f2 }}). It scored wrong an answer the person graded fully correct {{ r.strict | f0 }} times, and the reverse {{ r.lenient | f0 }} times. Its yes rate minus the person's is {{ span(r.lean, r.lean_low, r.lean_high, "signed") }}. Replies with no ANSWER line, {{ st.unparsed_shown | f0 }} of the sample, score 0 by construction, and these figures leave them out{% if strict_side %}. Counting them could only widen the gap{% endif %}.{{ require(done, "agreement figures are quoted only for a completely graded sheet") }}</li>
+{% endfor %}
+{% if has_table(C) %}
+{% for r in rows(C, metric="sides_with_judge", rater_a=PRIMARY, part="all", **mine) if r.low is not none and r.high is not none %}
+  <li><strong>{% if r.low > 0.5 %}On the vault, where {{ r.rater_a }} and exact match disagreed, the person sided with the judge more often.{{ require(r.low > 0.5, "the person sided with the judge measurably more often") }}{% elif r.high < 0.5 %}On the vault, where {{ r.rater_a }} and exact match disagreed, the person sided with exact match more often.{{ require(r.high < 0.5, "the person sided with exact match measurably more often") }}{% else %}On the vault, where {{ r.rater_a }} and exact match disagreed, the person did not side measurably more often with either.{{ require(r.low <= 0.5 <= r.high, "the share where the person sided with the judge includes one half") }}{% endif %}</strong> {{ ev("measured") }} On {{ r.n | f0 }} parsed answers where the two disagreed, the person's verdict matched the judge's on a share of {{ r.value | f3 }}, with a 95% interval of {{ r.low | f2 }} to {{ r.high | f2 }}.{% if has_table("judge_vs_exact_match") %} The table of the judge against exact match in the answers section also counts the MuSiQue answers, which this sample does not cover, so this share says nothing about that table.{% endif %}{{ require(done, "contrast figures are quoted only for a completely graded sheet") }}</li>
+{% endfor %}
+{% endif %}
+{% for rt in rows(A, rater_kind="retest", primary=true, grader=st.grader) %}
+{% set rs = rows(S, sheet=rt.sheet, grader=st.grader) %}
+{% if rs and rs[0].state == "complete" %}
+  <li><strong>Shown {{ rt.distinct_texts | f0 }} answer texts again, the person gave the same verdict on a share of {{ rt.agree | f3 }}.</strong> {{ ev("measured") }} The package built the retest sheet at least {{ rs[0].retest_gap_hours | f1 }} hours after it read in the first grades, and nothing on the sheet marked a card as a repeat. The 95% interval is {{ rt.agree_low | f2 }} to {{ rt.agree_high | f2 }}, over {{ rt.questions | f0 }} questions. The same questions came back, so memory of the first sitting can raise this figure. It is a ceiling on how closely any judge could agree with this person, not a comparison with a judge.{{ require(rs[0].state == "complete", "the retest sheet is completely graded") }}</li>
+{% endif %}
+{% endfor %}
+</ul>
+{% endif %}
+
+{% if done and has_table(C) %}
+<h4>Paired contrasts</h4>
+{% set contrast_rows = [] %}
+{% for r in rows(C, **mine) %}
+{% set _ = contrast_rows.append(dict(r, metric_name=metric_names.get(r.metric, r.metric), part_name=part_names.get(r.part, r.part), b_name=rater_names.get(r.rater_b, r.rater_b), value_text=(span(r.value, r.low, r.high) if r.metric == "sides_with_judge" else span(r.value, r.low, r.high, "signed")))) %}
+{% endfor %}
+{{ m.table(contrast_rows, [("metric_name", "Contrast", "text"), ("rater_a", "Rater", "text"), ("b_name", "Against", "text"), ("part_name", "Answers", "text"), ("n", "Answers compared", "f0"), ("questions", "Questions", "f0"), ("value_text", "Value", "text")], "Paired contrasts, primary setting. Every interval treats the question as the unit. Differences resample questions. The share where the person sided with the judge takes a Wilson interval over questions on the answers every judge graded, and a question bootstrap over all arms.") }}
+{% endif %}
+
+{% if done and has_table(CF) %}
+{% set pairs = [] %}
+{% for r in rows(CF, by="all", **mine) %}{% if (r.rater, r.part) not in pairs %}{% set _ = pairs.append((r.rater, r.part)) %}{% endif %}{% endfor %}
+{% set conf_rows = [] %}
+{% for rater, part in pairs %}
+{% set where = dict(mine, by="all", rater=rater, part=part) %}
+{% set _ = conf_rows.append({"rater_name": rater_names.get(rater, rater), "part_name": part_names.get(part, part), "yes_yes": pick(CF, "count", person_label="correct", rater_label="correct", **where), "no_yes": pick(CF, "count", person_label="not_correct", rater_label="correct", **where), "yes_no": pick(CF, "count", person_label="correct", rater_label="not_correct", **where), "no_no": pick(CF, "count", person_label="not_correct", rater_label="not_correct", **where)}) %}
+{% endfor %}
+{{ m.table(conf_rows, [("rater_name", "Rater", "text"), ("part_name", "Answers", "text"), ("yes_yes", "Both say correct", "f0"), ("no_yes", "Rater correct, person not", "f0"), ("yes_no", "Person correct, rater not", "f0"), ("no_no", "Both say not correct", "f0")], "Answer-level counts in the primary setting, unweighted. next_judge_cal__confusion.csv breaks them out by arm and by question type.") }}
+{% endif %}
+
+{% if done %}
+<p>The scope of what the person graded is narrow. {% if st.answers == st.frame_unchanged %}No judge file changed after the package drew the sample.{{ require(st.frame_unchanged == st.answers, "judge scores unchanged since sampling") }}{% else %}The judge files changed after the package drew the sample, for {{ (st.answers - st.frame_unchanged) | f0 }} answers, and the figures use the snapshot the package took when it drew the sample.{{ require(st.frame_unchanged < st.answers, "some judge scores changed after sampling") }}{% endif %} One person graded these answers, on the small vault, from the first repeat. The {{ st.questions | f0 }} questions graded have references from 1 to {{ st.references_max_sentences | f0 }} sentences long, and for {{ st.references_multi | f0 }} of them the reference spells out the steps to the answer in more than one sentence. The sheet asked the person whether the answer is correct, not whether it repeats the steps.{{ require(st.references_single + st.references_multi == st.questions, "every graded question has a reference of one or more sentences") }} {% if st.declared_blind %}The grader declared that they saw no judge or exact-match score before grading.{{ require(st.declared_blind, "the grader declared blindness") }}{% else %}The grader did not declare that they graded without seeing judge or exact-match scores.{{ require(not st.declared_blind, "the grader did not declare blindness") }}{% endif %}</p>
+{% endif %}
+
+<h4>What stays open</h4>
+{% if st.state == "pending" and st.answers > 0 %}
+<p>Everything this follow-up measures is still open. The package has drawn a sheet of {{ st.answers | f0 }} answers, and a person still has to grade every answer on it, which the design estimates at 60 to 100 minutes for a full sheet. At least 12 hours after the package reads those grades in, the same person grades a retest sheet of 30 cards, about 15 to 25 minutes. The retest shows how consistent the person is with themselves, although memory of the first sitting can raise that figure.{{ require(st.state == "pending" and st.answers > 0 and st.graded == 0, "a sheet is drawn and nobody has graded it") }}</p>
+{% elif st.state == "partial" %}
+<p>Everything this follow-up measures is still open. A person has graded {{ st.graded | f0 }} of the {{ st.answers | f0 }} answers on the sheet and still has to grade the other {{ (st.answers - st.graded) | f0 }}. At least 12 hours after the package reads the full set of grades in, the same person grades a retest sheet of 30 cards, about 15 to 25 minutes. The retest shows how consistent the person is with themselves, although memory of the first sitting can raise that figure.{{ require(st.state == "partial" and 0 < st.graded < st.answers, "grading has started but is not complete") }}</p>
+{% elif not done and (answers_run or judges_run) %}
+<p>Everything this follow-up measures is still open. {% if judges_run %}The paid answer and judge runs of the main study are in this edition, but the package has not drawn the calibration sample from them yet.{{ require(st.answers == 0 and judges_run, "the judge runs exist and no sample is drawn") }}{% else %}The paid answer runs of the main study are in this edition, but the paid judge runs, which the sample also needs, are not.{{ require(st.answers == 0 and answers_run and not judges_run, "the answer runs exist without the judge runs") }}{% endif %} After the sample, a person grades about 250 answers on the HTML sheet the package renders, which the design estimates at 60 to 100 minutes, in one sitting or several. At least 12 hours after the package reads those grades in, the same person grades a retest sheet of 30 cards, about 15 to 25 minutes.</p>
+{% elif not done %}
+<p>Everything this follow-up measures is still open. It needs three things, in this order. First come the paid answer runs and the paid judge runs of the main study. Nobody has made them yet, and they wait for API keys. They create the answers the package draws the sample from. Then a person grades the sample on the HTML sheet the package renders, about 250 answers that the design estimates at 60 to 100 minutes, in one sitting or several. At least 12 hours after the package reads those grades in, the same person grades a retest sheet of 30 cards, about 15 to 25 minutes. The retest shows how consistent the person is with themselves, although memory of the first sitting can raise that figure.{{ require(st.answers == 0 and not answers_run and not judges_run, "no answer or judge run of the main study is in this edition and no sample is drawn") }}</p>
+{% else %}
+<p>The grading of this sheet is complete. No second grader has taken part, so the report has no agreement between two people.</p>
+{% endif %}
+{% if not done and st.answers == 0 %}
+<p>Everything that does not need the paid runs is ready. The sampler, the grading sheet, the ingest step and the summary exist, and the package's tests run each of them on made-up rows. The sheet is one HTML file that makes no network request, saves progress in the browser and exports the grades as a small JSON file that holds no name. Anyone can render a demo sheet with made-up answers for 12 vault questions now, with <code>uv run python -m lrr.next.judge_cal.demo --out DIR</code>, to try the page and the rubric before the package builds the real sheet.{{ require(st.answers == 0, "no sample is drawn") }}</p>
+{% endif %}
+
+<h4>Limits of this follow-up</h4>
+<ul>
+  <li>One person's standard is one standard. The retest measures how consistent that person is, not whether they are right, and the design has no second grader.</li>
+  <li>The grader may be the study's owner and know the arms, and a reply with no ANSWER line appears whole on the sheet and can reveal its arm{% if st.answers > 0 %}{% if st.unparsed_shown == 0 %}, although none of the {{ st.answers | f0 }} sampled answers lacks one{% else %}, as {{ st.unparsed_shown | f0 }} of the {{ st.answers | f0 }} sampled answers do{% endif %}{% endif %}. That the grader saw no score before grading rests on the grader's own declaration. In the retest the same questions come back, so memory can raise the person's agreement with themselves.</li>
+  <li>The sample is small by design. The design's planning figures come from a small simulation that assumed how hard the questions are, a judge that flips the person's verdict on 10% of answer texts, and a share of repeated texts. They put the half-width of the kappa interval near 0.14 to 0.17 on the 120 answers to 40 questions both judges graded. For all arms weighted equally, about 250 answers with an effective size near 198, the design puts it near 0.10 without simulating it. On the 120 paired answers, a kappa near the simulated 0.75 stands clear of {{ thr | f1 }} only when few answer texts repeat{% if not done %}, so H1b may well stay open{% endif %}. A difference between the two judges smaller than about 0.1 in raw agreement on those 120 answers is not measurable{% if not done %}, so the likely verdict on H3 is open{% endif %}. These are planning figures, not results.</li>
+  <li>The answers come from a synthetic vault with short answers, from the small vault and the first repeat only, and MuSiQue is not in the sample. {% if st.references_max_sentences > 0 %}The {{ st.questions | f0 }} questions sampled have references from 1 to {{ st.references_max_sentences | f0 }} sentences long.{% else %}The 160 answerable vault questions have references of one to three sentences, 86 of them more than one.{% endif %} {{ ev("opinion") }} Agreement on real prose with long answers may be lower.</li>
+{% if st.answers == 0 %}
+  <li>Until the package draws a sample, the pipeline has run only on made-up rows. Those tests show that it computes what it should, and they say nothing about the judges.{{ require(st.answers == 0, "no sample is drawn") }}</li>
+{% endif %}
+  <li>The person grades correctness and the judge grades equivalence to the reference, on purpose. A judge that marks down a short correct answer to a reference that spells out several steps will show up as disagreement.</li>
+  <li>The design named every interval this section quotes before any grading, and none is corrected for multiple comparisons.</li>
+  <li>This follow-up compares no timing, so running on one machine does not limit it. The sheet records only the person's seconds per card, as a cost figure.</li>
+</ul>
+{% if not done %}
+<p>{{ ev("opinion") }} Until a person has graded the sample, someone choosing a retrieval setup should read the Answer accuracy column{% if not judges_run %}, once the report publishes it,{% endif %} as the judge's opinion of each answer, not as a count of correct answers, and should not choose between two setups on a judge score difference alone.</p>
+{% else %}
+<p>{{ ev("opinion") }} Someone choosing a retrieval setup should weigh the Answer accuracy column by the verdict on H1a above, and the exact-match figures by the verdict on H2, before choosing between two setups on either alone.</p>
+{% endif %}
+{% endif %}

@@ -1,0 +1,7 @@
+hypothesis,subject,a,b,sizes,decision_S,decision_L,decision_XL,reading_S,reading_L,reading_XL,holds,overlap_min,behaves_like_fts5,code,commit
+H1,pg_textsearch,pg_textsearch/question,sqlite-fts5/bm25,S L XL,False,True,False,level,level,level,False,0.7316666666666666,False,01bef893c8,2422af7
+H1,paradedb,paradedb/question,sqlite-fts5/bm25,S L XL,True,False,False,level,level,ahead,False,0.7633333333333334,False,01bef893c8,2422af7
+H2a,postgres-fts,postgres-fts/ts_rank_q,postgres-fts/ts_rank,S L XL,True,False,False,ahead,ahead,ahead,False,,,01bef893c8,2422af7
+H2b,postgres-fts-split,postgres-fts-split/fts5tok,sqlite-fts5/bm25,S L XL,True,True,True,behind,behind,behind,True,,,01bef893c8,2422af7
+H3,pg_textsearch,pg_textsearch-hybrid/question,study-hybrid/terms,S L XL,True,True,False,ahead,level,level,False,,,01bef893c8,2422af7
+H3,paradedb,paradedb-hybrid/question,study-hybrid/terms,S L XL,True,True,True,ahead,level,level,True,,,01bef893c8,2422af7

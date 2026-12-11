@@ -1,0 +1,54 @@
+{# A chart with its table twin. The caller block is the table view. #}
+{% macro chart(name, args, title, sub="", caption="") %}
+<figure data-chart="{{ name }}" data-args='{{ args | tojson }}'>
+  <h4>{{ title }}</h4>
+  {% if sub %}<p class="sub">{{ sub }}</p>{% endif %}
+  <p class="scroll-hint" hidden>This chart is wider than the screen. Scroll it sideways.</p>
+  <div class="plot" role="group" aria-label="{{ title }}"></div>
+  {% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
+  {% if caller %}
+  <details class="table-view">
+    <summary>Table view</summary>
+    {{ caller() }}
+  </details>
+  {% endif %}
+</figure>
+{% endmacro %}
+
+{# columns: a list of (key, heading, format). Formats: text, label, f0..f4, ms, signed, ci. #}
+{% macro table(rows, columns, caption="", class="") %}
+<div class="scroll">
+<table{% if class %} class="{{ class }}"{% endif %}>
+  {% if caption %}<caption>{{ caption }}</caption>{% endif %}
+  <thead><tr>
+  {% for key, heading, fmt in columns %}
+    <th{% if fmt not in TEXT %} class="num"{% endif %} scope="col">{{ heading }}</th>
+  {% endfor %}
+  </tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+    {% for key, heading, fmt in columns %}
+      <td{% if fmt not in TEXT %} class="num"{% endif %}>{{ cell(row, key, fmt) }}</td>
+    {% endfor %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}
+
+{# A paired difference with its interval, for a sentence: "+0.064 (95% interval +0.020 to +0.110)". #}
+{% macro gap(method, baseline, questions="all", metric="recall@5", corpus="vault-S") -%}
+{{ pair("diff", method, baseline, metric, corpus, questions) | signed }} (95% interval {{ pair("low", method, baseline, metric, corpus, questions) | signed }} to {{ pair("high", method, baseline, metric, corpus, questions) | signed }})
+{%- endmacro %}
+
+{# What a larger vault or a smaller embedding model changed for one method, paired. #}
+{% macro shift(method, corpus, embedder="bge-base", questions="all", metric="recall@5") -%}
+{{ across("diff", method, corpus, embedder, metric, questions) | signed }} (95% interval {{ across("low", method, corpus, embedder, metric, questions) | signed }} to {{ across("high", method, corpus, embedder, metric, questions) | signed }})
+{%- endmacro %}
+
+{# How much the lead of a method over a baseline differs between a condition and a base condition, paired. #}
+{% macro drift(method, baseline, corpus, base="vault-S", questions="all", metric="recall@5") -%}
+{{ contrast("diff", method, baseline, corpus, base, metric, questions) | signed }} (95% interval {{ contrast("low", method, baseline, corpus, base, metric, questions) | signed }} to {{ contrast("high", method, baseline, corpus, base, metric, questions) | signed }})
+{%- endmacro %}

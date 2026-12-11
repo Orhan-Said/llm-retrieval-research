@@ -1,0 +1,24 @@
+{# Included by retrieval.html.j2 once MuSiQue results exist. #}
+<h3>The public check: MuSiQue</h3>
+<p>MuSiQue is a multi-hop question set built from Wikipedia paragraphs{{ cite("musique") }}. The slice used here has {{ pick("question_counts", "n", set="musique", questions="all") }} questions ({{ pick("question_counts", "n", set="musique", questions="2hop") }} with two hops, {{ pick("question_counts", "n", set="musique", questions="3hop") }} with three, {{ pick("question_counts", "n", set="musique", questions="4hop") }} with four) over {{ corpus("notes", "musique") | f0 }} paragraphs. It has no links, so the link-graph methods do not apply. Its role is to show which vault results survive on natural text.</p>
+{% call m.chart("qualityByType", {"corpus": "musique"}, "Evidence recall@5 on MuSiQue, by number of hops", "Mean over questions of the share of each question's supporting paragraphs in the top five. Dot is the mean, line the 95% Wilson interval.") %}
+  {{ m.table(rows("retrieval", corpus="musique", embedder="bge-base", questions="all"), ci_columns) }}
+  {% for kind in ["2hop", "3hop", "4hop"] %}
+  {{ m.table(rows("retrieval", corpus="musique", embedder="bge-base", questions=kind), ci_columns[:5], kind | label) }}
+  {% endfor %}
+  {% if has("retrieval_latency", corpus="musique", embedder="bge-base") %}
+  {{ m.table(rows("retrieval_latency", corpus="musique", embedder="bge-base"), latency_columns, "Per-query latency") }}
+  {% endif %}
+{% endcall %}
+{% include "sections/retrieval_public_findings.html.j2" %}
+{% if has("retrieval", corpus="musique", embedder="bge-small", method="dense", questions="all") %}
+<h3>A smaller embedding model</h3>
+<p>The sizes in the captions are the ones the two model cards state{{ cite("bge_base_card", "bge_small_card") }}.</p>
+{% call m.chart("embedderPair", {"corpus": "vault-S"}, "The small vault with a model a third the size", "Evidence recall@5 with bge-base (768 dimensions, listed at 0.1 billion parameters) and bge-small (384 dimensions, 33.4 million). BM25 does not use the embedding model, so it has one dot, for reference.") %}
+  {{ m.table(rows("retrieval", corpus="vault-S", embedder="bge-small", questions="all"), [("method", "Method", "label"), ("recall@5", "Evidence recall@5, bge-small", "ci"), ("mrr", "MRR", "f3")]) }}
+{% endcall %}
+{% call m.chart("embedderPair", {"corpus": "musique"}, "MuSiQue with the same two models", "Evidence recall@5 with bge-base and bge-small.") %}
+  {{ m.table(rows("retrieval", corpus="musique", embedder="bge-small", questions="all"), [("method", "Method", "label"), ("recall@5", "Evidence recall@5, bge-small", "ci"), ("mrr", "MRR", "f3")]) }}
+{% endcall %}
+{% include "sections/retrieval_embedder_findings.html.j2" %}
+{% endif %}

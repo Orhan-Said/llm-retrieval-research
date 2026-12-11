@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM Retrieval Study</title>
+<meta name="description" content="A measured comparison of retrieval approaches for LLM applications: keyword, dense, hybrid, reranked, parent-document, query-rewriting, link-graph, knowledge-graph, agentic and long-context methods, tested on an Obsidian-style Markdown vault and a public multi-hop set. Covers answer quality, cost, latency and storage back ends such as pgvector, Qdrant, LanceDB and SQLite.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+{{ css }}
+</style>
+</head>
+<body>
+{% include "sections/masthead.html.j2" %}
+<div class="layout">
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+    {% for section in sections %}
+      <li><a href="#{{ section.id }}">{{ section.title }}</a></li>
+    {% endfor %}
+    </ol>
+  </nav>
+  <main>
+  {% for section in sections %}
+    <section id="{{ section.id }}">
+      <h2>{{ section.title }}</h2>
+      {{ section.html }}
+    </section>
+  {% endfor %}
+  </main>
+</div>
+<script type="application/json" id="report-data">{{ data_json }}</script>
+{# Exact versions with the SHA-256 that jsDelivr's data API lists for each file, so the
+   browser refuses a library whose bytes differ. #}
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha256-8glLv2FBs1lyLE/kVOtsSw8OQswQzHr5IfwVj864ZTk=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.17/dist/plot.umd.min.js" integrity="sha256-Q1gIZGd0B3fdeI1rJ6lc69uu/dUMcwowYBFwc71xNMs=" crossorigin="anonymous"></script>
+<script>
+(() => {
+"use strict";
+{{ script }}
+})();
+</script>
+</body>
+</html>

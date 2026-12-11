@@ -1,0 +1,61 @@
+LLM retrieval research
+Copyright (c) 2026 Orhan Said
+
+This repository holds or uses material from the sources below.
+
+MuSiQue
+
+Questions, answers and paragraphs in data/questions/musique.jsonl and in the
+musique files under results/raw/ come from MuSiQue-Ans v1.0 (dev split):
+H. Trivedi, N. Balasubramanian, T. Khot, A. Sabharwal, "MuSiQue: Multihop
+Questions via Single-hop Question Composition", TACL 2022,
+https://github.com/StonyBrookNLP/musique, licensed CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Changes: 150 questions sampled
+with seed 20261209, duplicate paragraphs merged, records reformatted, and
+retrieved paragraphs concatenated into model contexts.
+
+Wikipedia
+
+The paragraph text is from English Wikipedia articles by Wikipedia
+contributors, licensed CC BY-SA 3.0 (text from before June 2023) or
+CC BY-SA 4.0. The article title is the first part of each paragraph id. These
+files are adaptations and are distributed under CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/).
+
+The files derived from MuSiQue are the files under data/ and results/raw/
+whose name contains "musique":
+
+- data/questions/musique.jsonl, which holds the questions and answers
+- results/raw/generation/contexts__musique.jsonl, which holds most of the
+  paragraph text
+- results/raw/generation/musique__*.jsonl, which hold model answers and some
+  question and paragraph text
+- results/raw/retrieval/musique__*.jsonl, which hold paragraph ids, each made
+  of the Wikipedia article title and a hash
+- results/raw/judge/musique__*.jsonl,
+  results/raw/retrieval_latency/musique__*.jsonl,
+  results/raw/index/musique__*.jsonl and
+  results/raw/next/embed_gap/*musique*, which hold ids and numbers only
+
+Obsidian Tasks
+
+The real-vault follow-up uses the docs folder of Obsidian Tasks
+(https://github.com/obsidian-tasks-group/obsidian-tasks) at commit
+57b1fcb08b3261388c667c818e1e8009ff9931e9, MIT License, Copyright (c) 2021
+Clare Macrae, Ilyas Landikov and Martin Schenck. This repository does not
+commit the documentation. The files derived from it are
+data/questions/tasks_docs.jsonl, data/questions/tasks_docs_v1.jsonl,
+data/questions/tasks_docs_log.jsonl and the files under
+results/raw/next/real_vault/. They hold note titles, character offsets and
+SHA-256 hashes of passages, and their questions, answers and model replies
+repeat short phrases of the documentation. The copyright notice above applies
+to that material. The permission notice of the MIT License is the text of the
+LICENSE file in this repository, from "Permission is hereby granted" on.
+
+Software this repository runs but does not contain
+
+Neo4j Community (GPLv3), ParadeDB pg_search (AGPL-3.0), Qdrant, pgvector and
+pg_textsearch run only as unmodified local containers. The embedding and
+reranking models are downloaded at run time. The report page loads d3,
+Observable Plot and three Google Fonts from public CDNs. None of them is
+included in this repository.

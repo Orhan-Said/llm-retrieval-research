@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-azcozozlFQgwxa00VPBf1SnjLTeLcMbs/9gz2Wzv6HQ='; style-src 'sha256-FWi0V/hoWYYuwnk1peQgpXXtECwaSPiG+hCgxR5hSTs='; img-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grading sheet s0442bee943ed</title>
+<style>
+:root { color-scheme: light dark; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  margin: 0;
+  padding: 1rem;
+}
+main { max-width: 46rem; margin: 0 auto; }
+h1 { font-size: 1.4rem; margin: 0 0 0.75rem; }
+h2 {
+  font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em;
+  margin: 1rem 0 0.25rem; opacity: 0.75;
+}
+.rubric {
+  border: 1px solid #8884; border-radius: 6px; padding: 0.25rem 0.75rem; font-size: 0.92rem;
+}
+.rubric p { margin: 0.4rem 0; }
+.before { font-weight: 600; }
+.blind, .flag, .import, .exported { display: block; margin: 0.5rem 0; }
+#progress { font-weight: 600; }
+.moves { display: flex; align-items: center; gap: 0.75rem; margin: 0.75rem 0; }
+#card { border: 1px solid #8886; border-radius: 6px; padding: 0.25rem 1rem 0.75rem; }
+#question, #reference { margin: 0; white-space: pre-wrap; }
+#items { padding-left: 1.4rem; }
+#items li {
+  border: 2px solid transparent; border-radius: 6px; padding: 0.4rem 0.5rem; margin: 0.4rem 0;
+}
+#items li.selected { border-color: #3b82f6; }
+#items .text { margin: 0 0 0.4rem; white-space: pre-wrap; }
+#items .labels { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+button {
+  font: inherit; padding: 0.25rem 0.7rem; border-radius: 4px; border: 1px solid #8888;
+  cursor: pointer;
+}
+button[aria-pressed="true"] { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+.keys { font-size: 0.85rem; opacity: 0.8; }
+.tools { border-top: 1px solid #8884; margin-top: 1rem; padding-top: 0.5rem; }
+#exported { width: 100%; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.8rem; }
+#message:empty { display: none; }
+</style>
+</head>
+<body>
+<main id="sheet" data-labels="full partial wrong cannot_judge" data-max-seconds="600">
+<h1>Grading sheet</h1>
+<section class="rubric" aria-label="How to grade">
+<p>The reference gives the correct answer to the question and, for some questions, the steps that lead to it. Grade whether the answer gives the correct answer to the question. It does not need to repeat the steps or use the same words.</p>
+<p>Full: the answer is correct and complete. Every name, number, date, unit and list item the question asks for is right, and nothing it gives as the answer is wrong.</p>
+<p>Partial: the answer is right in part. For example a list with an item missing or a wrong item added, a date with the right year but not the day the question asks for, or the right answer offered next to a wrong one.</p>
+<p>Wrong: the answer is wrong, does not answer the question, or says NOT_FOUND when the question has an answer.</p>
+<p>Cannot judge: you cannot tell, for example because the reference itself looks wrong.</p>
+</section>
+<p class="before">Grade every answer before you open anything under results/raw/judge or the judge summaries, and keep the key file of this sheet closed.</p>
+<label class="blind"><input type="checkbox" id="blind"> I have not looked at any judge score or exact-match score for a single answer before grading.</label>
+<p id="progress" aria-live="polite"></p>
+<nav class="moves" aria-label="Cards">
+<button type="button" id="previous">Previous card</button>
+<span id="position"></span>
+<button type="button" id="next">Next card</button>
+</nav>
+<article id="card" aria-live="polite">
+<h2>Question</h2>
+<p id="question"></p>
+<h2>Reference</h2>
+<p id="reference"></p>
+<h2>Answers to grade</h2>
+<ol id="items"></ol>
+<label class="flag"><input type="checkbox" id="flag"> The reference looks wrong or ambiguous</label>
+</article>
+<p class="keys">Keys: 1 full, 2 partial, 3 wrong, 4 cannot judge, for the selected answer;
+up and down select an answer; left and right move between cards; r marks the reference.
+Progress is kept in this browser as you go. Export when you are done, and hand in the file.</p>
+<section class="tools" aria-label="Save and restore">
+<button type="button" id="export">Export</button>
+<label class="import">Import an exported file
+<input type="file" id="import" accept="application/json,.json"></label>
+<button type="button" id="clear">Clear saved progress</button>
+<p id="message" role="status"></p>
+<label class="exported">The exported file, in case the download is blocked:
+<textarea id="exported" readonly rows="4"></textarea></label>
+</section>
+</main>
+<script type="application/json" id="data">{"cards":[{"card":"c88fd2a8d05","items":[{"item":"t1e09561559","text":"NOT_FOUND"}],"question":"Which option was chosen in the decision record that the journal entry of Pavel Lombardi for 2022-04-25 calls \"the Tuesday mess\"?","reference":"In the journal entry Log 2022-04-25 (Pavel Lombardi), \"the Tuesday mess\" links to ADR-0155. ADR-0155 chose active-active regions."},{"card":"c9361a72821","items":[{"item":"tff52aa84c2","text":"driagrax-indexer"}],"question":"Which component did INC-1083 affect?","reference":"INC-1083 affected driagrax-indexer."},{"card":"c3530014735","items":[{"item":"t32da097edf","text":"Log 2024-02-04 (Goran Wolcott)"},{"item":"t9a55812372","text":"2024-02-04 Quoudirn sync"}],"question":"Which journal entry mentions the 2024-02-04 Quoudirn sync meeting?","reference":"Log 2024-02-04 (Goran Wolcott) mentions the 2024-02-04 Quoudirn sync meeting."},{"card":"ce638b01db1","items":[{"item":"t97234daa85","text":"INC-1003; INC-1038"}],"question":"Which incidents affected vlaenin-planner?","reference":"INC-1003 and INC-1038 affected vlaenin-planner."},{"card":"c39d42e958e","items":[{"item":"t779711e581","text":"4"},{"item":"tea8cec9d50","text":"NOT_FOUND"}],"question":"How many incidents affected components owned by Team Gareiklor?","reference":"4 incidents affected components owned by Team Gareiklor: INC-1071, INC-1083, INC-1098, INC-1106."},{"card":"c6a499313cb","items":[{"item":"t1f78dbf274","text":"NOT_FOUND"}],"question":"Which office is the mentor of Odette Yeboah based at?","reference":"Odette Yeboah is mentored by Zoran Hendriksen. Zoran Hendriksen is based at the Grifeil Office."},{"card":"c58617b6466","items":[{"item":"t33c00f9bd8","text":"per-service repositories"}],"question":"Which alternative was rejected in ADR-0140?","reference":"ADR-0140 rejected per-service repositories."},{"card":"c6e6833fac3","items":[{"item":"tb26ea13103","text":"A canary comparison job"},{"item":"t1139095b81","text":"canary comparison job"}],"question":"How was INC-1098 first detected?","reference":"INC-1098 was first detected through a canary comparison job."},{"card":"c843e11b8b8","items":[{"item":"t8674c8947b","text":"Project Liaviatirn; Project Cebehian"}],"question":"Which projects is Team Caededrum responsible for?","reference":"Team Caededrum is responsible for Project Liaviatirn and Project Cebehian."},{"card":"c00912ceba0","items":[{"item":"t7561db0a94","text":"Nightly batch loads"}],"question":"Which alternative was rejected in ADR-0151?","reference":"ADR-0151 rejected nightly batch loads."},{"card":"c07c1ef1a60","items":[{"item":"tf5fd5db978","text":"NOT_FOUND"}],"question":"Which office is the primary maintainer of prioprul-planner based at?","reference":"prioprul-planner is maintained by Camille Baptiste. Camille Baptiste is based at the Fulibres Office."},{"card":"c04fc0f69b0","items":[{"item":"taaaefd580a","text":"NOT_FOUND"},{"item":"t9a52b87421","text":"2017-06-26"}],"question":"On what date did the lead of Project Fuciar join?","reference":"Project Fuciar is led by Rania Farrow. Rania Farrow joined on 2017-06-26."},{"card":"c77c0d369f1","items":[{"item":"t0f4030b83f","text":"NOT_FOUND"},{"item":"t8d8ded82ce","text":"Kalinda Jankowski"}],"question":"Who is the site lead of the office where the facilitator of the 2023-10-30 Lipiti sync meeting is based?","reference":"The 2023-10-30 Lipiti sync meeting was facilitated by Valeria Oduya. Valeria Oduya is based at the Zaetroth Office. The site lead of the Zaetroth Office is Kalinda Jankowski."},{"card":"c79809afa07","items":[{"item":"tf5aae76652","text":"ADR-0225"}],"question":"Which decision record replaced ADR-0191?","reference":"ADR-0225 replaced ADR-0191."},{"card":"c0691bd96c1","items":[{"item":"t6bd75f7d52","text":"NOT_FOUND"},{"item":"t3b55f3b7d5","text":"Canary comparison job"}],"question":"How was the SEV1 incident listed under the related incidents of Project Cesteitoun first detected?","reference":"The SEV1 incident listed under Project Cesteitoun is INC-1012. INC-1012 was first detected through a canary comparison job."},{"card":"c695fc29c29","items":[{"item":"te7af803ee8","text":"Project Preigei; Project Trugioskur"}],"question":"Which projects is Team Peviokleis responsible for?","reference":"Team Peviokleis is responsible for Project Preigei and Project Trugioskur."},{"card":"cd73eff03ef","items":[{"item":"t1f74e386f4","text":"An unindexed query introduced in a release"},{"item":"t849bc593e7","text":"NOT_FOUND"}],"question":"What was the root cause of the SEV3 incident listed under the related incidents of Project Vluho?","reference":"The SEV3 incident listed under Project Vluho is INC-1081. The root cause of INC-1081 was an unindexed query introduced in a release."},{"card":"c2837859c33","items":[{"item":"t9ad707a753","text":"Kofi Delacroix"},{"item":"tfcc9a1858b","text":"NOT_FOUND"}],"question":"Who signed off the decision record that the journal entry of Uma Mbeki for 2022-11-24 calls \"the rain-check\"?","reference":"In the journal entry Log 2022-11-24 (Uma Mbeki), \"the rain-check\" links to ADR-0191. ADR-0191 was signed off by Kofi Delacroix."},{"card":"c611cb609c2","items":[{"item":"tc646016578","text":"NOT_FOUND"},{"item":"tefedc16ca7","text":"Kalinda Jankowski"}],"question":"Who resolved the incident that the journal entry of Uma Mbeki for 2023-05-16 calls \"the fire drill\"?","reference":"In the journal entry Log 2023-05-16 (Uma Mbeki), \"the fire drill\" links to INC-1112. INC-1112 was resolved by Kalinda Jankowski."},{"card":"ce74693d4a6","items":[{"item":"t06a3fb67d9","text":"Kalinda Jankowski"}],"question":"Who resolved INC-1112?","reference":"INC-1112 was resolved by Kalinda Jankowski."},{"card":"c8f00b96b73","items":[{"item":"t0d1c84e8b6","text":"NOT_FOUND"},{"item":"t8c95e6421b","text":"Lena Jorgensen"}],"question":"Who is the account owner for the external supplier that the component affected by INC-1048 relies on?","reference":"INC-1048 affected veikux-planner. veikux-planner relies on Trudriarn Systems. The account owner for Trudriarn Systems is Lena Jorgensen."},{"card":"c52f461c802","items":[{"item":"t4f450a063c","text":"4"},{"item":"td0fb494c7e","text":"3"},{"item":"tbf25ff8bd7","text":"2"}],"question":"How many members of Team Piasern are based at the Grifeil Office?","reference":"Members of Team Piasern based at the Grifeil Office: Selma Mbeki, Wanda Silvestri, Hamid Ruiz, Zoran Hendriksen. That makes 4."},{"card":"cf6d7983eed","items":[{"item":"tbe73ab6de8","text":"canary comparison job"}],"question":"How was the SEV1 incident listed under the related incidents of Project Vluho first detected?","reference":"The SEV1 incident listed under Project Vluho is INC-1074. INC-1074 was first detected through a canary comparison job."},{"card":"c909152217e","items":[{"item":"t29fd62da3f","text":"2023-03-03"},{"item":"t86f23ba869","text":"NOT_FOUND"}],"question":"On what date did the person who signed off ADR-0107 join?","reference":"ADR-0107 was signed off by Vasil Wolcott. Vasil Wolcott joined on 2023-03-03."},{"card":"ce04a6d1b91","items":[{"item":"t81d25bd040","text":"Team Piasern"}],"question":"Which team owns vlaenin-planner?","reference":"vlaenin-planner is owned by Team Piasern."},{"card":"cd78308b335","items":[{"item":"t6a58ff3916","text":"Project Paegatrus; Project Beibrelt"}],"question":"Which projects touch braebru-notifier?","reference":"braebru-notifier is touched by Project Klupeiskem, Project Beibrelt, Project Paegatrus."},{"card":"ce46d240b13","items":[{"item":"tcccc585e6b","text":"2020"}],"question":"In which year did kioheilt-archive first go live?","reference":"kioheilt-archive first went live in 2020."},{"card":"c157a3ed62f","items":[{"item":"t6210fa9946","text":"NOT_FOUND"},{"item":"t736572da4a","text":"INC-1172"}],"question":"Which incident on a component owned by Team Stidrelt lasted the longest?","reference":"INC-1148 lasted 366 minutes; INC-1160 lasted 311 minutes; INC-1172 lasted 417 minutes. INC-1172 lasted the longest."},{"card":"c16a94c21ee","items":[{"item":"te67656fc8b","text":"NOT_FOUND"}],"question":"In which year did the office where the primary maintainer of brouzuth-cache is based open?","reference":"brouzuth-cache is maintained by Uma Mbeki. Uma Mbeki is based at the Zaetroth Office. The Zaetroth Office opened in 2009."},{"card":"cf445fb1cfa","items":[{"item":"tedda29d249","text":"A partner's status email"},{"item":"t0c47247743","text":"NOT_FOUND"}],"question":"How was the incident that the journal entry of Uma Mbeki for 2023-07-19 calls \"the awkward one\" first detected?","reference":"In the journal entry Log 2023-07-19 (Uma Mbeki), \"the awkward one\" links to INC-1117. INC-1117 was first detected through a partner's status email."},{"card":"cc38f88d11b","items":[{"item":"tb2431ed900","text":"Bo Cardoso"},{"item":"t99cc8c6125","text":"NOT_FOUND"}],"question":"Who joined first: Bo Cardoso, Ana Nordstrom or Wim Abbasi?","reference":"Bo Cardoso joined on 2019-11-20; Ana Nordstrom joined on 2020-05-26; Wim Abbasi joined on 2021-06-18. Bo Cardoso joined first."},{"card":"c9e1833c443","items":[{"item":"tbf25651865","text":"NOT_FOUND"}],"question":"What is the job title of the sponsor of Project Quoudirn?","reference":"Project Quoudirn is sponsored by Goran Wolcott. Goran Wolcott is a Engineering Manager."},{"card":"c5f722be072","items":[{"item":"t48116ceb0e","text":"Camille Baptiste"},{"item":"t9b87583660","text":"NOT_FOUND"}],"question":"Who resolved the SEV1 incident listed under the related incidents of Project Trugioskur?","reference":"The SEV1 incident listed under Project Trugioskur is INC-1074. INC-1074 was resolved by Camille Baptiste."},{"card":"c473356a7f2","items":[{"item":"tbb0e9a459d","text":"NOT_FOUND"},{"item":"t8279826a2d","text":"stegrein-archive; veikux-planner"}],"question":"Which components call nazeirn-relay at runtime?","reference":"nazeirn-relay is called by stegrein-archive, veikux-planner."},{"card":"cd247bd8486","items":[{"item":"t7f39ce160d","text":"2026-03-14"}],"question":"On what date does the Thaehoutal Systems contract come up for renewal?","reference":"The Thaehoutal Systems contract renews on 2026-03-14."},{"card":"c64f0f27e29","items":[{"item":"t708ec65292","text":"Isolde Castellano"}],"question":"Who facilitated the meeting that the journal entry of Lena Jorgensen for 2022-08-22 calls \"that pager storm\"?","reference":"In the journal entry Log 2022-08-22 (Lena Jorgensen), \"that pager storm\" links to 2022-05-31 Quoudirn sync. The 2022-05-31 Quoudirn sync meeting was facilitated by Isolde Castellano."},{"card":"cebe06d9766","items":[{"item":"t08681f2441","text":"Project Skocofis"}],"question":"Which project started earlier, Project Preigei or Project Skocofis?","reference":"Project Preigei started on 2023-07-01 and Project Skocofis started on 2022-11-26, so Project Skocofis started earlier."},{"card":"caf83e26c4c","items":[{"item":"tb2f6b830d2","text":"563000"}],"question":"What is the annual contract value, in euros, for Peitahourn Systems?","reference":"The Peitahourn Systems contract is worth 563000 euros a year."},{"card":"ce60fb96068","items":[{"item":"t80ebcab384","text":"NOT_FOUND"}],"question":"What is the job title of the primary maintainer of biacem-gateway?","reference":"biacem-gateway is maintained by Vasil Wolcott. Vasil Wolcott is a Site Reliability Engineer."},{"card":"c52124e1fae","items":[{"item":"t894cc66e55","text":"NOT_FOUND"},{"item":"tafc2944a6d","text":"2022-05-14"}],"question":"On what date did the account owner for Peitahourn Systems join?","reference":"The account owner for Peitahourn Systems is Xavi Galloway. Xavi Galloway joined on 2022-05-14."},{"card":"ce51df29e73","items":[{"item":"t4a586deed5","text":"NOT_FOUND"}],"question":"Which team does the mentor of the primary maintainer of vimioth-monitor belong to?","reference":"vimioth-monitor is maintained by Uma Almeida. Uma Almeida is mentored by Darius Fontaine. Darius Fontaine is on Team Quoliakio."},{"card":"ce47d5f1a44","items":[{"item":"tfdb66e59cf","text":"2"}],"question":"How many members of Team Lethes are based at the Dinour Office?","reference":"Members of Team Lethes based at the Dinour Office: Arjun Urquhart, Henrik Holmberg, Isolde Castellano, Arjun Thorsen. That makes 4."},{"card":"c618120c922","items":[{"item":"t101715fcb0","text":"Kalinda Jankowski"},{"item":"t49562e49d3","text":"NOT_FOUND"}],"question":"Who joined first: Rania Farrow, Pavel Vasquez or Kalinda Jankowski?","reference":"Rania Farrow joined on 2017-06-26; Pavel Vasquez joined on 2020-07-05; Kalinda Jankowski joined on 2016-06-04. Kalinda Jankowski joined first."},{"card":"cb6bd223544","items":[{"item":"t7fdfec293f","text":"1415000"}],"question":"What is the combined approved funding, in euros, of the projects run by Team Lethes?","reference":"Project Quoudirn has approved funding of 510000 euros. Project Siabirn has approved funding of 905000 euros. The combined funding is 1415000 euros."},{"card":"c2724ecc0c3","items":[{"item":"t3a96815d64","text":"ADR-0121"}],"question":"Which is the most recent decision record for Project Quothasin?","reference":"ADR-0107 is dated 2023-04-16; ADR-0121 is dated 2024-12-06. ADR-0121 is the most recent."},{"card":"c25ca0d9d28","items":[{"item":"t7b6dd7b5c4","text":"Project Liaviatirn"}],"question":"Which project does ADR-0236 belong to?","reference":"ADR-0236 belongs to Project Liaviatirn."},{"card":"c737741cf78","items":[{"item":"tba98865708","text":"2025-03-06 Vluho sync"},{"item":"tc5b2b22c98","text":"NOT_FOUND"}],"question":"Which meetings revisited ADR-0160?","reference":"ADR-0160 was revisited at: 2025-03-06 Vluho sync."},{"card":"c5bf3920bb4","items":[{"item":"t22aff652ee","text":"every six weeks"},{"item":"t43d93c696c","text":"Every six weeks"},{"item":"tba7f86784b","text":"NOT_FOUND"}],"question":"How often does the team that the person who signed off ADR-0225 belongs to hold architecture reviews?","reference":"ADR-0225 was signed off by Yelena Ortega. Yelena Ortega is on Team Treisteir. Team Treisteir holds architecture reviews every six weeks."},{"card":"cc2ae221b89","items":[{"item":"t60b2404057","text":"NOT_FOUND"},{"item":"t9309ce67a8","text":"131"}],"question":"How many minutes did the SEV1 incident listed under the related incidents of Project Quothasin last?","reference":"The SEV1 incident listed under Project Quothasin is INC-1029. INC-1029 lasted 131 minutes."},{"card":"cc9ec23b447","items":[{"item":"t389cb091da","text":"Project Preigei"}],"question":"Which project started earlier, Project Preigei or Project Vluho?","reference":"Project Preigei started on 2023-07-01 and Project Vluho started on 2024-02-05, so Project Preigei started earlier."},{"card":"c583bc952b5","items":[{"item":"t3b25630a25","text":"Uma Mbeki"}],"question":"Who attended both the 2022-05-29 Fuciar sync meeting and the 2023-07-18 Fuciar sync meeting?","reference":"Uma Mbeki attended both meetings."},{"card":"ceb7724cd22","items":[{"item":"tdeb3f2eac9","text":"every six weeks"}],"question":"How often does Team Treisteir hold architecture reviews?","reference":"Team Treisteir holds architecture reviews every six weeks."},{"card":"ccddb33eec5","items":[{"item":"tebe67ef093","text":"2"}],"question":"How many members of Team Treisteir are based at the Brasuhei Office?","reference":"Members of Team Treisteir based at the Brasuhei Office: Yelena Ortega, Emre Ostrowski. That makes 2."},{"card":"cb4c27bc3a7","items":[{"item":"t6f5d8aa5ce","text":"NOT_FOUND"},{"item":"t8d67cc0d96","text":"385"}],"question":"How many minutes did INC-1038 last?","reference":"INC-1038 lasted 385 minutes."},{"card":"c56ac878347","items":[{"item":"t817fd5c81a","text":"NOT_FOUND"}],"question":"Who attended both the 2022-04-25 Quothasin sync meeting and the 2023-07-09 Skeistis sync meeting?","reference":"Goran Holmberg and Lorcan Ziegler attended both meetings."},{"card":"c82257a32b8","items":[{"item":"t99bcee78f9","text":"2024-01-15"},{"item":"tcaab925d1e","text":"NOT_FOUND"}],"question":"On what date did the facilitator of the 2023-05-16 Thourel sync meeting join?","reference":"The 2023-05-16 Thourel sync meeting was facilitated by Valeria Oduya. Valeria Oduya joined on 2024-01-15."},{"card":"c864b050dbf","items":[{"item":"t9a16c455d1","text":"NOT_FOUND"},{"item":"tfbfb70ed65","text":"2026-04-22"}],"question":"On what date does the external supplier that the component affected by INC-1118 relies on contract come up for renewal?","reference":"INC-1118 affected piaprix-mixer. piaprix-mixer relies on Gepis Systems. The Gepis Systems contract renews on 2026-04-22."},{"card":"c73bac2cf18","items":[{"item":"t542042d4c2","text":"2024-02-08"}],"question":"On what date was ADR-0206 signed off?","reference":"ADR-0206 was signed off on 2024-02-08."},{"card":"c18dba141e7","items":[{"item":"t2cac68b312","text":"NOT_FOUND"}],"question":"Which team does the facilitator of the 2024-06-12 Paegatrus sync meeting belong to?","reference":"The 2024-06-12 Paegatrus sync meeting was facilitated by Zoran Whitlock. Zoran Whitlock is on Team Zetrim."},{"card":"c5860978aec","items":[{"item":"t11d74cd590","text":"2040000"}],"question":"What is the combined approved funding, in euros, of the projects run by Team Treisteir?","reference":"Project Lipiti has approved funding of 670000 euros. Project Thourel has approved funding of 1370000 euros. The combined funding is 2040000 euros."},{"card":"c52ef9a82f4","items":[{"item":"t1004238165","text":"Goran Holmberg; Uma Almeida"},{"item":"td29c7ef6a8","text":"Uma Almeida; Goran Holmberg"}],"question":"Who attended both the 2023-02-19 Cesteitoun sync meeting and the 2023-07-09 Skeistis sync meeting?","reference":"Uma Almeida and Goran Holmberg attended both meetings."},{"card":"ceb968bff07","items":[{"item":"t3cae2535c4","text":"NOT_FOUND"}],"question":"Which decision record did ADR-0120 replace?","reference":"ADR-0120 replaced ADR-0106."},{"card":"c5093b362e0","items":[{"item":"t0ade78d1f1","text":"Ana Nordstrom"}],"question":"Who facilitated the 2023-05-29 Ziomun sync meeting?","reference":"The 2023-05-29 Ziomun sync meeting was facilitated by Ana Nordstrom."},{"card":"cab1215b48c","items":[{"item":"t20e6c5db01","text":"a vendor agent"},{"item":"t30ede62f47","text":"Vendor agent"},{"item":"t5523c017c4","text":"vendor agent"}],"question":"Which option was chosen in ADR-0157?","reference":"ADR-0157 chose a vendor agent."},{"card":"c993811026f","items":[{"item":"t6069425714","text":"Otis Wolcott"}],"question":"Who is mentored by Quinn Tkachenko?","reference":"Quinn Tkachenko mentors Otis Wolcott."},{"card":"cebe2078d8a","items":[{"item":"t75a0e60e98","text":"Lorcan Ziegler"}],"question":"Who is the primary maintainer of zovux-mixer?","reference":"zovux-mixer is maintained by Lorcan Ziegler."},{"card":"ceed5015593","items":[{"item":"t1ffa62d676","text":"INC-1141; INC-1175"},{"item":"t8b3e6790a2","text":"NOT_FOUND"}],"question":"Which incidents affected drasae-indexer?","reference":"INC-1141 and INC-1175 affected drasae-indexer."},{"card":"ccc9b297884","items":[{"item":"t4e3a8cee76","text":"NOT_FOUND"}],"question":"Who is the site lead of the office where the facilitator of the 2022-12-31 Safilt sync meeting is based?","reference":"The 2022-12-31 Safilt sync meeting was facilitated by Selma Mbeki. Selma Mbeki is based at the Grifeil Office. The site lead of the Grifeil Office is Goran Holmberg."},{"card":"c1586d1777c","items":[{"item":"t5a4c8f966e","text":"Project Skeistis; Project Quothasin"}],"question":"Which projects is Team Kabriaskan responsible for?","reference":"Team Kabriaskan is responsible for Project Quothasin and Project Skeistis."},{"card":"ccd63987ca9","items":[{"item":"t90f04a7f62","text":"NOT_FOUND"}],"question":"On what date was the decision record that ADR-0175 replaced signed off?","reference":"ADR-0175 replaced ADR-0155. ADR-0155 was signed off on 2022-04-23."},{"card":"cf1db196df1","items":[{"item":"tccb0f59f62","text":"NOT_FOUND"}],"question":"Who resolved the SEV3 incident listed under the related incidents of Project Feistaen?","reference":"The SEV3 incident listed under Project Feistaen is INC-1112. INC-1112 was resolved by Kalinda Jankowski."},{"card":"cd664c3357c","items":[{"item":"t79ee5c4570","text":"Project Beibrelt"}],"question":"Which project started earlier, Project Beibrelt or Project Gribour?","reference":"Project Beibrelt started on 2022-06-16 and Project Gribour started on 2024-09-22, so Project Beibrelt started earlier."},{"card":"c5ae4a97fc3","items":[{"item":"tc112b8988a","text":"NOT_FOUND"}],"question":"Which is the most recent decision record for Project Bialilt?","reference":"ADR-0191 is dated 2022-11-24; ADR-0225 is dated 2025-05-11. ADR-0225 is the most recent."},{"card":"c00a99459ec","items":[{"item":"td8b5f20e31","text":"INC-1110; INC-1140"}],"question":"Which incidents affected rithaem-relay?","reference":"INC-1110 and INC-1140 affected rithaem-relay."},{"card":"c5837cd05e2","items":[{"item":"t28fc4dd5d3","text":"Project Brioskund"}],"question":"Which project started earlier, Project Brioskund or Project Trugioskur?","reference":"Project Brioskund started on 2023-05-12 and Project Trugioskur started on 2024-09-04, so Project Brioskund started earlier."},{"card":"c4b80a66390","items":[{"item":"t638bfb5b23","text":"NOT_FOUND"}],"question":"Which team does the sponsor of Project Giapu belong to?","reference":"Project Giapu is sponsored by Darius Fontaine. Darius Fontaine is on Team Quoliakio."},{"card":"c9a7e564079","items":[{"item":"t7a9daf4412","text":"2019-11-20"}],"question":"On what date did Bo Cardoso join?","reference":"Bo Cardoso joined on 2019-11-20."},{"card":"c2d41937415","items":[{"item":"tf1093a8096","text":"NOT_FOUND"}],"question":"Which office is the lead of Project Lipiti based at?","reference":"Project Lipiti is led by Freya Dumont. Freya Dumont is based at the Zaetroth Office."},{"card":"cd9f2e1654a","items":[{"item":"td19cabb0bb","text":"two weeks"}],"question":"How often does the team that owns nazeirn-relay hold architecture reviews?","reference":"nazeirn-relay is owned by Team Lethes. Team Lethes holds architecture reviews every two weeks."},{"card":"c364bc45fad","items":[{"item":"t45a7367d89","text":"NOT_FOUND"},{"item":"te9ce7f5c9b","text":"Go"}],"question":"Which programming language is the component affected by INC-1118 written in?","reference":"INC-1118 affected piaprix-mixer. piaprix-mixer is written in Go."},{"card":"cc65ce8d238","items":[{"item":"tf3e7bec01f","text":"Ines Ivanov"}],"question":"Who is the primary maintainer of thevlae-cache?","reference":"thevlae-cache is maintained by Ines Ivanov."},{"card":"c3e106b10df","items":[{"item":"t99ce4a0919","text":"NOT_FOUND"},{"item":"tf660bd35a1","text":"Mateo Lundgren"}],"question":"Who signed off ADR-0132?","reference":"ADR-0132 was signed off by Mateo Lundgren."},{"card":"cccc75b58cb","items":[{"item":"taeda0b3108","text":"2023-12-21 Sabrepim sync"},{"item":"t88ac0de82c","text":"NOT_FOUND"}],"question":"Which meetings revisited ADR-0144?","reference":"ADR-0144 was revisited at: 2023-12-21 Sabrepim sync."},{"card":"cfadeee2bad","items":[{"item":"tc0d2972e7f","text":"NOT_FOUND"}],"question":"Which journal entry mentions the 2022-08-20 Miabeim sync meeting?","reference":"Log 2022-08-22 (Lena Jorgensen) mentions the 2022-08-20 Miabeim sync meeting."},{"card":"caac33f5d2b","items":[{"item":"tf06d257d28","text":"2026-12-24"}],"question":"On what date does the Zeidioveix Systems contract come up for renewal?","reference":"The Zeidioveix Systems contract renews on 2026-12-24."},{"card":"cd3ef6f718c","items":[{"item":"t577e6d3144","text":"Pavel Vasquez"}],"question":"Who facilitated the 2023-07-18 Fuciar sync meeting?","reference":"The 2023-07-18 Fuciar sync meeting was facilitated by Pavel Vasquez."},{"card":"c21da1b74e1","items":[{"item":"t347cb7d453","text":"NOT_FOUND"}],"question":"Which team does the sponsor of Project Miabeim belong to?","reference":"Project Miabeim is sponsored by Henrik Holmberg. Henrik Holmberg is on Team Lethes."},{"card":"c0774b0e034","items":[{"item":"ta3ca8fadd7","text":"NOT_FOUND"}],"question":"How was the SEV2 incident listed under the related incidents of Project Vluho first detected?","reference":"The SEV2 incident listed under Project Vluho is INC-1083. INC-1083 was first detected through a partner's status email."},{"card":"c70deb47f8b","items":[{"item":"t1ea89f8984","text":"NOT_FOUND"}],"question":"How was the SEV1 incident listed under the related incidents of Project Ziomun first detected?","reference":"The SEV1 incident listed under Project Ziomun is INC-1098. INC-1098 was first detected through a canary comparison job."},{"card":"c103ab71c5c","items":[{"item":"t3dc19263e9","text":"79000"},{"item":"t02d4812182","text":"NOT_FOUND"}],"question":"What is the annual contract value, in euros, for the external supplier that the component affected by INC-1175 relies on?","reference":"INC-1175 affected drasae-indexer. drasae-indexer relies on Droucion Systems. The Droucion Systems contract is worth 79000 euros a year."},{"card":"c1113c69c5c","items":[{"item":"td6cfffc1ca","text":"NOT_FOUND"}],"question":"Who mentors the sponsor of the project that ADR-0191 belongs to?","reference":"ADR-0191 belongs to Project Bialilt. Project Bialilt is sponsored by Kalinda Jankowski. Kalinda Jankowski is mentored by Freya Dumont."},{"card":"c8931eaf57b","items":[{"item":"te6a55d9620","text":"Thiago Venter"}],"question":"Who mentors the site lead of the home office of Team Driparn?","reference":"Team Driparn is based at the Ziliotult Office. The site lead of the Ziliotult Office is Mateo Lundgren. Mateo Lundgren is mentored by Thiago Venter."},{"card":"cf8668e54b5","items":[{"item":"t6c0f11db8d","text":"NOT_FOUND"}],"question":"In which year did the office where Leo Faulkner is based open?","reference":"Leo Faulkner is based at the Fulibres Office. The Fulibres Office opened in 2010."},{"card":"c268c33e815","items":[{"item":"t2dfc068126","text":"2021"}],"question":"In which year did thouklith-archive first go live?","reference":"thouklith-archive first went live in 2021."},{"card":"c21d452d496","items":[{"item":"ta0669e3ed7","text":"Carla Zamora"}],"question":"Who attended both the 2022-08-02 Beibrelt sync meeting and the 2023-12-22 Klupeiskem sync meeting?","reference":"Carla Zamora attended both meetings."},{"card":"c65fd5a4cd0","items":[{"item":"tf5835e76eb","text":"NOT_FOUND"},{"item":"t891ebaf324","text":"OpenTelemetry"}],"question":"Which alternative was rejected in the decision record that the journal entry of Lena Jorgensen for 2022-08-15 calls \"the second attempt\"?","reference":"In the journal entry Log 2022-08-15 (Lena Jorgensen), \"the second attempt\" links to ADR-0137. ADR-0137 rejected OpenTelemetry."},{"card":"cf2229e2cea","items":[{"item":"t0ebdfd4534","text":"3140000"}],"question":"What is the combined approved funding, in euros, of the projects run by Team Kabriaskan?","reference":"Project Quothasin has approved funding of 1445000 euros. Project Skeistis has approved funding of 1695000 euros. The combined funding is 3140000 euros."},{"card":"c4bfa082962","items":[{"item":"t1c6b43976e","text":"NOT_FOUND"}],"question":"How many incidents affected components owned by Team Driparn?","reference":"2 incidents affected components owned by Team Driparn: INC-1048, INC-1056."},{"card":"c9a1223339c","items":[{"item":"td800ce06fe","text":"zodraex-resolver"}],"question":"Which component relies on Peitahourn Systems?","reference":"zodraex-resolver relies on Peitahourn Systems."},{"card":"c23091aaec3","items":[{"item":"t27c484ecf1","text":"ADR-0251"}],"question":"Which is the most recent decision record for Project Klupeiskem?","reference":"ADR-0228 is dated 2022-01-25; ADR-0251 is dated 2025-05-24. ADR-0251 is the most recent."},{"card":"cdbf3bac621","items":[{"item":"td81afcdf8c","text":"3270000"}],"question":"What is the combined approved funding, in euros, of the projects run by Team Codiox?","reference":"Project Fuciar has approved funding of 2200000 euros. Project Feistaen has approved funding of 1070000 euros. The combined funding is 3270000 euros."},{"card":"c56852eb585","items":[{"item":"t692456df28","text":"Site Reliability Engineer"}],"question":"What is the job title of Elif Petrov?","reference":"Elif Petrov is a Site Reliability Engineer."},{"card":"c9aca09270e","items":[{"item":"tba1f03a0b1","text":"ADR-0149"}],"question":"Which is the most recent decision record for Project Quoudirn?","reference":"ADR-0128 is dated 2022-02-16; ADR-0149 is dated 2023-03-25. ADR-0149 is the most recent."},{"card":"c67c82f35fd","items":[{"item":"t2a3d213241","text":"NOT_FOUND"},{"item":"tb2373d0266","text":"2021"}],"question":"In which year did the office where the person who resolved INC-1045 is based open?","reference":"INC-1045 was resolved by Isolde Castellano. Isolde Castellano is based at the Dinour Office. The Dinour Office opened in 2021."},{"card":"c494d38e932","items":[{"item":"tccb1e67f3f","text":"a monorepo"},{"item":"t6df9545a3b","text":"NOT_FOUND"},{"item":"t701f5f6d4c","text":"monorepo"},{"item":"tb4c00a6841","text":"A monorepo"}],"question":"Which option was chosen in the decision record that the journal entry of Carla Zamora for 2022-08-21 calls \"the green-light moment\"?","reference":"In the journal entry Log 2022-08-21 (Carla Zamora), \"the green-light moment\" links to ADR-0228. ADR-0228 chose a monorepo."},{"card":"c9d23de05e2","items":[{"item":"tbdf7e5f884","text":"650000"}],"question":"How much funding, in euros, was approved for Project Paegatrus?","reference":"Project Paegatrus has approved funding of 650000 euros."},{"card":"ca2deaeba28","items":[{"item":"tc6d0136cf8","text":"NOT_FOUND"},{"item":"t4ef704202a","text":"Zaetroth Office"}],"question":"Which office is Kofi Delacroix based at?","reference":"Kofi Delacroix is based at the Zaetroth Office."},{"card":"cc1e6f815c6","items":[{"item":"tbb25b058b6","text":"gRPC"}],"question":"Which option was chosen in the decision record that the journal entry of Lena Jorgensen for 2022-11-30 calls \"the rain-check\"?","reference":"In the journal entry Log 2022-11-30 (Lena Jorgensen), \"the rain-check\" links to ADR-0128. ADR-0128 chose gRPC."},{"card":"c65e1667d33","items":[{"item":"t1a82eb3df8","text":"NOT_FOUND"}],"question":"Which incident on a component owned by Team Quoliakio lasted the longest?","reference":"INC-1005 lasted 45 minutes; INC-1022 lasted 298 minutes. INC-1022 lasted the longest."},{"card":"c267b7c727a","items":[{"item":"tcd0ce03dad","text":"Team Peviokleis"},{"item":"tb7e8b98d65","text":"NOT_FOUND"}],"question":"Which team does the account owner for Pouklariol Systems belong to?","reference":"The account owner for Pouklariol Systems is Katya Paredes. Katya Paredes is on Team Peviokleis."},{"card":"c232dba5990","items":[{"item":"t4850f78ba1","text":"Project Quothasin"}],"question":"Which project was the 2022-04-25 Quothasin sync meeting about?","reference":"The 2022-04-25 Quothasin sync meeting was about Project Quothasin."},{"card":"c976d4fffe9","items":[{"item":"te763550d57","text":"Goran Wolcott"},{"item":"t84ddb5b348","text":"NOT_FOUND"}],"question":"Who is the on-call escalation contact for the team that owns veikux-planner?","reference":"veikux-planner is owned by Team Driparn. The on-call escalation contact for Team Driparn is Goran Wolcott."}],"sheet":"s0442bee943ed"}</script>
+<script>
+"use strict";
+// The grading page. It reads its cards from the JSON block, keeps progress in this
+// browser's localStorage, and exports a JSON file with exactly the keys the ingest
+// step accepts. Texts are put into the page with textContent, never as markup. The
+// export holds no name, note, time of day or anything else about the person.
+(function () {
+  const root = document.getElementById("sheet");
+  const LABELS = root.dataset.labels.split(" ");
+  const MAX_SECONDS = Number(root.dataset.maxSeconds);
+  const NAMES = { full: "Full", partial: "Partial", wrong: "Wrong", cannot_judge: "Cannot judge" };
+  const SCHEMA = "lrr.judge_cal.export/1";
+  const data = JSON.parse(document.getElementById("data").textContent);
+  const STORE = "lrr.judge_cal." + data.sheet;
+  const ITEMS = new Set();
+  const CARDS = new Set();
+  data.cards.forEach(function (card) {
+    CARDS.add(card.card);
+    card.items.forEach(function (item) { ITEMS.add(item.item); });
+  });
+  const $ = function (id) { return document.getElementById(id); };
+
+  let state = fresh();
+  let position = 0;
+  let selected = 0;
+
+  function fresh() {
+    return { declared_blind: false, grades: {}, cards: {} };
+  }
+
+  // Keeps only what this sheet knows: its own items and cards, allowed labels,
+  // whole seconds within the cap. Anything else in a saved or imported file is dropped.
+  function cleaned(value) {
+    const out = fresh();
+    if (!value || typeof value !== "object") return out;
+    out.declared_blind = value.declared_blind === true;
+    const grades = value.grades && typeof value.grades === "object" ? value.grades : {};
+    Object.keys(grades).forEach(function (item) {
+      if (ITEMS.has(item) && LABELS.indexOf(grades[item]) >= 0) out.grades[item] = grades[item];
+    });
+    const cards = value.cards && typeof value.cards === "object" ? value.cards : {};
+    Object.keys(cards).forEach(function (card) {
+      const entry = cards[card];
+      if (!CARDS.has(card) || !entry || typeof entry !== "object") return;
+      const seconds = Number.isInteger(entry.seconds) ? entry.seconds : 0;
+      out.cards[card] = {
+        seconds: Math.max(0, Math.min(MAX_SECONDS, seconds)),
+        reference_flag: entry.reference_flag === true,
+      };
+    });
+    return out;
+  }
+
+  function save() {
+    localStorage.setItem(STORE, JSON.stringify(state));
+  }
+
+  function load() {
+    const saved = localStorage.getItem(STORE);
+    if (saved !== null) state = cleaned(JSON.parse(saved));
+  }
+
+  function entry(card) {
+    if (!state.cards[card]) state.cards[card] = { seconds: 0, reference_flag: false };
+    return state.cards[card];
+  }
+
+  function exported() {
+    const cards = {};
+    data.cards.forEach(function (card) {
+      const known = state.cards[card.card] || { seconds: 0, reference_flag: false };
+      cards[card.card] = { seconds: known.seconds, reference_flag: known.reference_flag };
+    });
+    return {
+      schema: SCHEMA, sheet: data.sheet, declared_blind: state.declared_blind,
+      grades: Object.assign({}, state.grades), cards: cards,
+    };
+  }
+
+  function say(text) {
+    $("message").textContent = text;
+  }
+
+  function progress() {
+    const graded = Object.keys(state.grades).length;
+    $("progress").textContent = graded + " of " + ITEMS.size + " answers graded";
+  }
+
+  function render() {
+    const card = data.cards[position];
+    $("position").textContent = "Card " + (position + 1) + " of " + data.cards.length;
+    $("question").textContent = card.question;
+    $("reference").textContent = card.reference;
+    $("flag").checked = entry(card.card).reference_flag;
+    $("blind").checked = state.declared_blind;
+    const list = $("items");
+    list.replaceChildren();
+    card.items.forEach(function (item, index) {
+      const row = document.createElement("li");
+      row.className = index === selected ? "selected" : "";
+      if (index === selected) row.setAttribute("aria-current", "true");
+      const text = document.createElement("p");
+      text.className = "text";
+      text.textContent = item.text;
+      const buttons = document.createElement("div");
+      buttons.className = "labels";
+      LABELS.forEach(function (label, number) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = (number + 1) + " " + NAMES[label];
+        button.setAttribute("aria-pressed", String(state.grades[item.item] === label));
+        button.addEventListener("click", function () {
+          selected = index;
+          grade(label);
+        });
+        buttons.appendChild(button);
+      });
+      row.append(text, buttons);
+      list.appendChild(row);
+    });
+    progress();
+  }
+
+  function grade(label) {
+    const item = data.cards[position].items[selected];
+    state.grades[item.item] = label;
+    save();
+    render();
+  }
+
+  function move(step) {
+    const next = position + step;
+    if (next < 0 || next >= data.cards.length) return;
+    position = next;
+    selected = 0;
+    render();
+  }
+
+  function choose(step) {
+    const count = data.cards[position].items.length;
+    selected = Math.max(0, Math.min(count - 1, selected + step));
+    render();
+  }
+
+  function flag(value) {
+    entry(data.cards[position].card).reference_flag = value;
+    save();
+    render();
+  }
+
+  function download() {
+    const text = JSON.stringify(exported(), null, 1);
+    $("exported").value = text;
+    const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "judge_cal__" + data.sheet + ".json";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    say("Exported " + Object.keys(state.grades).length + " grades.");
+  }
+
+  function restore(file) {
+    const reader = new FileReader();
+    reader.addEventListener("load", function () {
+      let value;
+      try {
+        value = JSON.parse(String(reader.result));
+      } catch (error) {
+        say("That file is not an exported sheet: it is not JSON.");
+        return;
+      }
+      if (!value || value.schema !== SCHEMA || value.sheet !== data.sheet) {
+        say("That file was exported from another sheet, so nothing was restored.");
+        return;
+      }
+      state = cleaned(value);
+      save();
+      render();
+      say("Restored " + Object.keys(state.grades).length + " grades.");
+    });
+    reader.readAsText(file);
+  }
+
+  // The timer counts whole seconds while a card is shown and the page has focus,
+  // up to the cap: a card open longer than that was left, not graded.
+  function tick() {
+    if (document.hidden || !document.hasFocus()) return;
+    const known = entry(data.cards[position].card);
+    if (known.seconds >= MAX_SECONDS) return;
+    known.seconds += 1;
+    save();
+  }
+
+  document.addEventListener("keydown", function (event) {
+    // Text fields keep their keys. A checkbox does not need them, and clicking one
+    // focuses it, so the keys must still grade while it has the focus.
+    const target = event.target;
+    if (target instanceof HTMLTextAreaElement) return;
+    if (target instanceof HTMLInputElement && target.type !== "checkbox") return;
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const number = ["1", "2", "3", "4"].indexOf(event.key);
+    if (number >= 0) {
+      grade(LABELS[number]);
+    } else if (event.key === "ArrowUp") {
+      choose(-1);
+    } else if (event.key === "ArrowDown") {
+      choose(1);
+    } else if (event.key === "ArrowLeft") {
+      move(-1);
+    } else if (event.key === "ArrowRight") {
+      move(1);
+    } else if (event.key === "r" || event.key === "R") {
+      flag(!entry(data.cards[position].card).reference_flag);
+    } else {
+      return;
+    }
+    event.preventDefault();
+  });
+  $("previous").addEventListener("click", function () { move(-1); });
+  $("next").addEventListener("click", function () { move(1); });
+  $("flag").addEventListener("change", function (event) { flag(event.target.checked); });
+  $("blind").addEventListener("change", function (event) {
+    state.declared_blind = event.target.checked;
+    save();
+  });
+  $("export").addEventListener("click", download);
+  $("import").addEventListener("change", function (event) {
+    const files = event.target.files;
+    if (files && files.length) restore(files[0]);
+    event.target.value = "";
+  });
+  $("clear").addEventListener("click", function () {
+    if (!window.confirm("Clear the progress saved in this browser for this sheet?")) return;
+    localStorage.removeItem(STORE);
+    state = fresh();
+    render();
+    say("Saved progress cleared.");
+  });
+
+  load();
+  render();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+Content licence
+
+Copyright (c) 2026 Orhan Said
+
+The files listed here are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0). To view a copy of the licence, visit
+https://creativecommons.org/licenses/by/4.0/
+
+- the prose of README.md and the built report page, results/report/index.html
+- the chart images, results/charts/*.png
+- the generated vault, data/vault/S, and the question file made from it,
+  data/questions/vault.jsonl
+- the question files of the real-vault follow-up, data/questions/tasks_docs.jsonl,
+  data/questions/tasks_docs_v1.jsonl and data/questions/tasks_docs_log.jsonl.
+  They derive from the Obsidian Tasks documentation (see NOTICE)
+- the result files: results/summary/*.csv, results/environment.json,
+  results/environment_next.json and the files under results/raw/, except the
+  MuSiQue files named below
+
+When you reuse them, credit "LLM retrieval research" (report title "Retrieval
+approaches for LLMs, compared by measurement") by Orhan Said and link to
+https://github.com/Orhan-Said/llm-retrieval-research
+
+Files under other terms
+
+- The files under data/ and results/raw/ whose name contains "musique" derive
+  from MuSiQue, and some of them hold its text and text from Wikipedia (NOTICE
+  lists which). They are distributed under the Creative
+  Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0),
+  https://creativecommons.org/licenses/by-sa/4.0/. The NOTICE file gives the
+  attribution.
+- The code is under the MIT licence in the LICENSE file. That covers src/,
+  tests/, scripts/, docker/, mcp-vault/, docker-compose.yml and the templates,
+  styles, chart code and tests under report/.
+- Everything else in this repository is under the MIT licence in the LICENSE
+  file. Where a file holds both code and text, such as the templates under
+  report/, the built page and the grading sheet under
+  results/raw/next/judge_cal/sheet/, the code is under MIT and the text is
+  under CC BY 4.0.
+- Quotations from cited works, in report/sources.yaml and on the page, remain
+  with their authors.

@@ -1,0 +1,43 @@
+size,store,variant,queries,builds,n,recall@10,recall@10_min,recall@10_max,queries_with_full_recall,evidence_recall@10,evidence_recall@10_min,evidence_recall@10_max,evidence_recall@10_exact,segments_min,segments_max,segments_seen,errors,seed,held_out_hash,code,commit
+XL,pgvector-hnsw,ef40,questions,3,180,0.635,0.6294,0.6567,44,0.2978,0.2833,0.3083,0.4386,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,pgvector-hnsw,ef40,held-out chunks,3,180,0.9544,0.9356,0.9572,151,,,,,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,pgvector-hnsw,ef40,in-index chunks,3,180,0.9395,0.9284,0.9537,157,,,,,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,pgvector-hnsw,ef200,questions,3,180,0.7806,0.7656,0.8006,92,0.3295,0.3031,0.3589,0.4386,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,pgvector-hnsw,ef200,held-out chunks,3,180,0.9728,0.9517,0.9728,168,,,,,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,pgvector-hnsw,ef200,in-index chunks,3,180,0.9537,0.9488,0.9636,165,,,,,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,pgvector-hnsw,ef1000,questions,3,180,0.8817,0.8578,0.8911,127,0.4037,0.3627,0.4111,0.4386,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,pgvector-hnsw,ef1000,held-out chunks,3,180,0.9761,0.9711,0.9806,173,,,,,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,pgvector-hnsw,ef1000,in-index chunks,3,180,0.9728,0.9648,0.9753,172,,,,,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,pgvector-hnsw-m32,ef40,questions,3,180,0.7883,0.785,0.8094,79,0.3667,0.3646,0.3771,0.4386,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,pgvector-hnsw-m32,ef40,held-out chunks,3,180,0.9933,0.9878,0.9933,172,,,,,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,pgvector-hnsw-m32,ef40,in-index chunks,3,180,0.9914,0.9858,0.9975,175,,,,,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,pgvector-hnsw-m32,ef200,questions,3,180,0.8689,0.8528,0.8711,113,0.3771,0.376,0.3854,0.4386,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,pgvector-hnsw-m32,ef200,held-out chunks,3,180,0.9983,0.9928,0.9983,178,,,,,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,pgvector-hnsw-m32,ef200,in-index chunks,3,180,0.9981,0.9981,0.9988,178,,,,,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,pgvector-hnsw-m32,ef1000,questions,3,180,0.9133,0.905,0.9306,138,0.407,0.4023,0.4117,0.4386,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,pgvector-hnsw-m32,ef1000,held-out chunks,3,180,0.9994,0.9994,0.9994,179,,,,,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,pgvector-hnsw-m32,ef1000,in-index chunks,3,180,1.0,1.0,1.0,180,,,,,,,,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw,default,questions,3,180,0.875,0.8678,0.8789,103,0.3979,0.3893,0.4195,0.4386,8,8,8,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw,default,held-out chunks,3,180,0.9911,0.9906,0.9956,173,,,,,8,8,8,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw,default,in-index chunks,3,180,0.9907,0.9901,0.9975,172,,,,,8,8,8,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw,ef256,questions,3,180,0.9211,0.9189,0.9244,127,0.4318,0.4028,0.4346,0.4386,8,8,8,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw,ef256,held-out chunks,3,180,0.9961,0.9939,0.9989,176,,,,,8,8,8,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw,ef256,in-index chunks,3,180,0.9975,0.9969,0.9994,179,,,,,8,8,8,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw,ef1024,questions,3,180,0.9883,0.9861,0.9917,166,0.4366,0.4355,0.4397,0.4386,8,8,8,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw,ef1024,held-out chunks,3,180,1.0,1.0,1.0,180,,,,,8,8,8,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw,ef1024,in-index chunks,3,180,1.0,0.9994,1.0,180,,,,,8,8,8,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw,exact,questions,3,180,1.0,1.0,1.0,180,0.4386,0.4386,0.4386,0.4386,8,8,8,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw,exact,held-out chunks,3,180,1.0,1.0,1.0,180,,,,,8,8,8,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw,exact,in-index chunks,3,180,1.0,1.0,1.0,180,,,,,8,8,8,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw-1seg,default,questions,3,180,0.6756,0.6544,0.7472,63,0.3292,0.3075,0.3458,0.4386,2,2,2,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw-1seg,default,held-out chunks,3,180,0.9778,0.9678,0.9933,161,,,,,2,2,2,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw-1seg,default,in-index chunks,3,180,0.9815,0.9741,0.9901,172,,,,,2,2,2,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw-1seg,ef256,questions,3,180,0.77,0.7572,0.81,92,0.3625,0.3429,0.3646,0.4386,2,2,2,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw-1seg,ef256,held-out chunks,3,180,0.9856,0.9817,0.9956,167,,,,,2,2,2,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw-1seg,ef256,in-index chunks,3,180,0.9858,0.9821,0.9901,174,,,,,2,2,2,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw-1seg,ef1024,questions,3,180,0.8889,0.8728,0.8894,128,0.3867,0.3867,0.3981,0.4386,2,2,2,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw-1seg,ef1024,held-out chunks,3,180,0.995,0.9911,0.9978,171,,,,,2,2,2,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw-1seg,ef1024,in-index chunks,3,180,0.9988,0.9901,1.0,179,,,,,2,2,2,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw-1seg,exact,questions,3,180,1.0,1.0,1.0,180,0.4386,0.4386,0.4386,0.4386,2,2,2,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw-1seg,exact,held-out chunks,3,180,1.0,1.0,1.0,180,,,,,2,2,2,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4
+XL,qdrant-hnsw-1seg,exact,in-index chunks,3,180,1.0,1.0,1.0,180,,,,,2,2,2,0,20261209,52f458c75ac24e1a,b567c34b13,6c101e7|3decfdc|62352d4

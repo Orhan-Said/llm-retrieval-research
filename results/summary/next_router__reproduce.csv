@@ -1,0 +1,7 @@
+corpus,method,compared,equal,differing,fields_differing,max_abs_diff,only_published,only_rerun,reproduces,limit,published_code,published_commit,code,commit
+vault-S,graph_expand,160,160,,,0.0,0,0,True,,b567c34b13,f9fa81e,a5676be97d,1038a43
+vault-S,hybrid_rerank,160,160,,,0.0,0,0,True,,b567c34b13,f9fa81e,a5676be97d,1038a43
+vault-L,graph_expand,160,160,,,0.0,0,0,True,,b567c34b13,c927d44,a5676be97d,1038a43
+vault-L,hybrid_rerank,160,160,,,0.0,0,0,True,,b567c34b13,c927d44,a5676be97d,1038a43
+vault-XL,graph_expand,160,160,,,0.0,0,0,True,,b567c34b13,c927d44,a5676be97d,1038a43
+vault-XL,hybrid_rerank,160,160,,,0.0,0,0,True,,b567c34b13,c927d44,a5676be97d,1038a43

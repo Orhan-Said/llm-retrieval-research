@@ -1,0 +1,10 @@
+kind,corpus,method,compared,equal,differing,max_abs_diff,only_published,only_rerun,reproduces,published_code,published_commit,code,commit
+retrieval,vault-L,dense,160,160,,0.0,0,0,True,b567c34b13,c927d44,eb2202ef95,4b4d113
+retrieval,vault-L,graph_expand,160,160,,0.0,0,0,True,b567c34b13,c927d44,eb2202ef95,4b4d113
+retrieval,vault-L,hybrid_rerank,160,160,,0.0,0,0,True,b567c34b13,c927d44,eb2202ef95,4b4d113
+retrieval,vault-S,dense,160,160,,0.0,0,0,True,b567c34b13,f9fa81e,eb2202ef95,4b4d113
+retrieval,vault-S,graph_expand,160,160,,0.0,0,0,True,b567c34b13,f9fa81e,eb2202ef95,4b4d113
+retrieval,vault-S,hybrid_rerank,160,160,,0.0,0,0,True,b567c34b13,f9fa81e,eb2202ef95,4b4d113
+retrieval,vault-XL,dense,160,160,,0.0,0,0,True,b567c34b13,c927d44,eb2202ef95,4b4d113
+retrieval,vault-XL,graph_expand,160,160,,0.0,0,0,True,b567c34b13,c927d44,eb2202ef95,4b4d113
+retrieval,vault-XL,hybrid_rerank,160,160,,0.0,0,0,True,b567c34b13,c927d44,eb2202ef95,4b4d113

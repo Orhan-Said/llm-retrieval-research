@@ -1,0 +1,78 @@
+# Storage back ends for the benchmark. Images are pinned by version tag here and by
+# digest in results/environment.json. Ports are unusual on purpose, so nothing here
+# collides with a Postgres or Qdrant you already run.
+name: lrr
+services:
+  postgres:
+    image: pgvector/pgvector:1.0.0-pg17
+    environment:
+      POSTGRES_USER: lrr
+      POSTGRES_PASSWORD: lrr-local-only
+      POSTGRES_DB: lrr
+    # Tuned the way the pgvector README asks for: shared_buffers at about a quarter of
+    # the 8 GB Docker VM, and maintenance_work_mem large enough to hold the HNSW graph.
+    command: >
+      postgres -c shared_buffers=2GB -c maintenance_work_mem=2GB
+      -c max_parallel_maintenance_workers=7 -c effective_cache_size=4GB
+    ports: ["127.0.0.1:55432:5432"]
+    shm_size: 4g
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lrr -d lrr"]
+      interval: 2s
+      retries: 30
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    ports: ["127.0.0.1:56333:6333", "127.0.0.1:56334:6334"]
+    volumes: [qdrant:/qdrant/storage]
+  neo4j:
+    image: neo4j:5.26.35-community
+    environment:
+      NEO4J_AUTH: neo4j/lrr-local-only
+      NEO4J_server_memory_heap_max__size: 1G
+    ports: ["127.0.0.1:57474:7474", "127.0.0.1:57687:7687"]
+    volumes: [neo4j:/data]
+  # Follow-up, BM25 inside Postgres: two independent extensions, each in its own
+  # server so neither can disturb the tables of the published benchmark above.
+  # `postgres-textsearch` runs with the settings of the `postgres` service, so the
+  # comparison with its built-in full-text search is like for like. `paradedb` keeps
+  # the settings its image computes for the machine; every build row records them.
+  postgres-textsearch:
+    build:
+      context: data/raw/pg_textsearch
+      dockerfile: ../../../docker/postgres-textsearch/Dockerfile
+    image: lrr-postgres-textsearch:1.6.1-pg17
+    environment:
+      POSTGRES_USER: lrr
+      POSTGRES_PASSWORD: lrr-local-only
+      POSTGRES_DB: lrr
+    command: >
+      postgres -c shared_preload_libraries=pg_textsearch
+      -c shared_buffers=2GB -c maintenance_work_mem=2GB
+      -c max_parallel_maintenance_workers=7 -c effective_cache_size=4GB
+    ports: ["127.0.0.1:55433:5432"]
+    shm_size: 4g
+    volumes: [pgdata_textsearch:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lrr -d lrr"]
+      interval: 2s
+      retries: 30
+  paradedb:
+    image: paradedb/paradedb:pg17@sha256:5f8c56b9acb8eb47eb41619fec4f540ddb3f0613769a44a8838ab1be556c6753
+    environment:
+      POSTGRES_USER: lrr
+      POSTGRES_PASSWORD: lrr-local-only
+      POSTGRES_DB: lrr
+    ports: ["127.0.0.1:55434:5432"]
+    shm_size: 4g
+    volumes: [pgdata_paradedb:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lrr -d lrr"]
+      interval: 2s
+      retries: 30
+volumes:
+  pgdata:
+  qdrant:
+  neo4j:
+  pgdata_textsearch:
+  pgdata_paradedb:

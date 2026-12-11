@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or the study, please cite it as below."
+title: "Retrieval approaches for LLMs, compared by measurement"
+type: software
+authors:
+  - family-names: Said
+    given-names: Orhan
+version: "0.1.0"
+date-released: 2026-12-11
+repository-code: "https://github.com/Orhan-Said/llm-retrieval-research"
+url: "https://orhan-said.github.io/llm-retrieval-research/"
+license: MIT
+preferred-citation:
+  type: report
+  title: "Retrieval approaches for LLMs, compared by measurement"
+  authors:
+    - family-names: Said
+      given-names: Orhan
+  year: 2026
+  url: "https://orhan-said.github.io/llm-retrieval-research/"
+  repository-code: "https://github.com/Orhan-Said/llm-retrieval-research"
+  license: CC-BY-4.0

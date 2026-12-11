@@ -1,0 +1,4 @@
+commit,code,text_arm,n,em_equal,usd_equal,differing_ids,chosen_after_run
+1038a43,a5676be97d,graph_expand,180,True,True,,False
+1038a43,a5676be97d,hybrid_rerank,180,True,True,,False
+1038a43,a5676be97d,long_context,180,True,True,,True

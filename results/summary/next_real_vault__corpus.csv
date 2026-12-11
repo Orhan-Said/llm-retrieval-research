@@ -1,0 +1,6 @@
+corpus,parser,notes,chunks,tokens,tokens_per_note,chunks_per_note,chunks_median,chunks_max,links,links_per_note,no_outlinks,no_backlinks,files,left_out,child_chunks,nocode_chunks,unresolved,ambiguous,link_occurrences,self_links,self_heading_links,same_note_heading_links,note_embeds,file_embeds,display_occurrences,display_triples,display_title_filter,display_title_all_in_text,display_title_exact,display_text_filter,code_token_share,include_token_share,commit,code
+tasks-docs,real_vault,108,1211,195832,1813.259259,11.212963,8.0,105,655,6.064815,16,1,122,14,5146,1037,0,0,1247,24,15,132,26,2,563,398,66,64,44,5,0.15305,0.222614,73c679e,01bef893c8
+tasks-docs,load_vault,122,1248,199532,1635.508197,10.229508,7.0,105,651,5.336066,27,13,,,,,36,,,,,,,,,,,,,,,,73c679e,01bef893c8
+vault-S,load_vault,395,430,62281,157.673418,1.088608,1,3,1558,3.944304,0,70,,,,,0,,,,,,,,,,,,,,,,73c679e,01bef893c8
+vault-L,load_vault,3160,3440,498855,157.865506,1.088608,1.0,3,12544,3.96962,0,543,,,,,0,,,,,,,,,,,,,,,,73c679e,01bef893c8
+vault-XL,load_vault,31600,34400,4993006,158.006519,1.088608,1.0,3,125789,3.980665,0,5509,,,,,0,,,,,,,,,,,,,,,,73c679e,01bef893c8

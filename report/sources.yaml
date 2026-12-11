@@ -1,0 +1,191 @@
+# Every outside source the report cites. Each entry was opened and checked on
+# 2026-12-09 (titles, authors and years from the arXiv record or the page itself).
+# `kind` is "paper" or "docs". The report fails to build if it cites a key not listed here.
+rag:
+  kind: paper
+  text: 'Lewis, Perez, Piktus et al. "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks". NeurIPS 2020.'
+  url: https://arxiv.org/abs/2005.11401
+bm25:
+  kind: paper
+  text: 'Robertson and Zaragoza. "The Probabilistic Relevance Framework: BM25 and Beyond". Foundations and Trends in Information Retrieval, 2009.'
+  url: https://doi.org/10.1561/1500000019
+rrf:
+  kind: paper
+  text: 'Cormack, Clarke and Buettcher. "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods". SIGIR 2009.'
+  url: https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf
+hyde:
+  kind: paper
+  text: 'Gao, Ma, Lin et al. "Precise Zero-Shot Dense Retrieval without Relevance Labels" (the HyDE method). arXiv 2212.10496, 2022.'
+  url: https://arxiv.org/abs/2212.10496
+ragfusion:
+  kind: paper
+  text: 'Rackauckas. "RAG-Fusion: a New Take on Retrieval-Augmented Generation". IJNLC 13(1), 2024.'
+  url: https://arxiv.org/abs/2402.03367
+graphrag:
+  kind: paper
+  text: 'Edge, Trinh, Cheng et al. "From Local to Global: A Graph RAG Approach to Query-Focused Summarization". arXiv 2404.16130, 2024.'
+  url: https://arxiv.org/abs/2404.16130
+hipporag:
+  kind: paper
+  text: 'Gutierrez, Shu, Gu et al. "HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models". NeurIPS 2024.'
+  url: https://arxiv.org/abs/2405.14831
+ircot:
+  kind: paper
+  text: 'Trivedi, Balasubramanian, Khot et al. "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions". ACL 2023.'
+  url: https://arxiv.org/abs/2212.10509
+selfrag:
+  kind: paper
+  text: 'Asai, Wu, Wang et al. "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection". arXiv 2310.11511, 2023.'
+  url: https://arxiv.org/abs/2310.11511
+longcontext:
+  kind: paper
+  text: 'Li, Li, Zhang et al. "Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach". EMNLP 2024 industry track.'
+  url: https://arxiv.org/abs/2407.16833
+lostmiddle:
+  kind: paper
+  text: 'Liu, Lin, Hewitt et al. "Lost in the Middle: How Language Models Use Long Contexts". Transactions of the ACL 12, 2024, pp. 157-173.'
+  url: https://aclanthology.org/2024.tacl-1.9/
+musique:
+  kind: paper
+  text: 'Trivedi, Balasubramanian, Khot et al. "MuSiQue: Multihop Questions via Single-hop Question Composition". TACL 2022. Data under CC BY 4.0 (repository README).'
+  url: https://arxiv.org/abs/2108.00573
+squad:
+  kind: paper
+  text: 'Rajpurkar, Zhang, Lopyrev and Liang. "SQuAD: 100,000+ Questions for Machine Comprehension of Text". EMNLP 2016. Section 6.1: exact match and F1 "ignore punctuations and articles (a, an, the)", and F1 takes the maximum over the ground truth answers.'
+  url: https://arxiv.org/abs/1606.05250
+musique_repo:
+  kind: docs
+  text: 'StonyBrookNLP/musique repository README: "MuSiQue is distributed under a CC BY 4.0 License".'
+  url: https://github.com/StonyBrookNLP/musique
+ragas:
+  kind: paper
+  text: 'Es, James, Espinosa-Anke et al. "Ragas: Automated Evaluation of Retrieval Augmented Generation". arXiv 2309.15217, 2023.'
+  url: https://arxiv.org/abs/2309.15217
+hnsw:
+  kind: paper
+  text: 'Malkov and Yashunin. "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs". arXiv 1603.09320, 2016.'
+  url: https://arxiv.org/abs/1603.09320
+ood:
+  kind: paper
+  text: 'Jaiswal, Krishnaswamy, Garg et al. "OOD-DiskANN: Efficient and Scalable Graph ANNS for Out-of-Distribution Queries". arXiv 2211.12850, 2022.'
+  url: https://arxiv.org/abs/2211.12850
+bge:
+  kind: paper
+  text: 'Xiao, Liu, Zhang et al. "C-Pack: Packed Resources For General Chinese Embeddings" (the BGE embedding models). SIGIR 2024.'
+  url: https://arxiv.org/abs/2309.07597
+memgpt:
+  kind: paper
+  text: 'Packer, Wooders, Lin et al. "MemGPT: Towards LLMs as Operating Systems". arXiv 2310.08560, 2023.'
+  url: https://arxiv.org/abs/2310.08560
+mem0:
+  kind: paper
+  text: 'Chhikara, Khant, Aryan et al. "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory". arXiv 2504.19413, 2025.'
+  url: https://arxiv.org/abs/2504.19413
+zep:
+  kind: paper
+  text: 'Rasmussen, Paliychuk, Beauvais et al. "Zep: A Temporal Knowledge Graph Architecture for Agent Memory". arXiv 2501.13956, 2025.'
+  url: https://arxiv.org/abs/2501.13956
+spider:
+  kind: paper
+  text: 'Yu, Zhang, Yang et al. "Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task". EMNLP 2018.'
+  url: https://arxiv.org/abs/1809.08887
+bird:
+  kind: paper
+  text: 'Li, Hui, Qu et al. "Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs". NeurIPS 2023.'
+  url: https://arxiv.org/abs/2305.03111
+pgvector_docs:
+  kind: docs
+  text: 'pgvector README: HNSW defaults m = 16, ef_construction = 64, hnsw.ef_search = 40; index creation can use parallel workers, set by max_parallel_maintenance_workers.'
+  url: https://github.com/pgvector/pgvector
+qdrant_optimizer:
+  kind: docs
+  text: 'Qdrant documentation, optimizer: the indexing threshold is in kilobytes; smaller segments are searched by full scan.'
+  url: https://qdrant.tech/documentation/ops-optimization/optimizer/
+qdrant_indexing:
+  kind: docs
+  text: 'Qdrant documentation, indexing: HNSW defaults m = 16, ef_construct = 100; search-time hnsw_ef defaults to ef_construct.'
+  url: https://qdrant.tech/documentation/manage-data/indexing/
+postgres_fts:
+  kind: docs
+  text: 'PostgreSQL documentation, "Controlling Text Search", ranking: "the ranking functions do not use any global information".'
+  url: https://www.postgresql.org/docs/current/textsearch-controls.html
+sqlite_fts5:
+  kind: docs
+  text: 'SQLite FTS5 documentation, the bm25() function: k1 and b are "hard-coded at 1.2 and 0.75 respectively".'
+  url: https://www.sqlite.org/fts5.html#the_bm25_function
+lancedb_index:
+  kind: docs
+  text: 'LanceDB documentation, vector indexes: IVF_HNSW_SQ parameters and refine_factor ("Rerank candidates using full vectors to improve accuracy"). Defaults are not stated there; this report reads them from the installed package.'
+  url: https://docs.lancedb.com/indexing/vector-index
+mcp_transports:
+  kind: docs
+  text: 'Model Context Protocol specification, revision 2026-07-28, Streamable HTTP transport, "Security & Endpoint": servers MUST validate the Origin header; when running locally they SHOULD bind only to localhost (127.0.0.1); they SHOULD implement authentication.'
+  url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
+langchain_parent:
+  kind: docs
+  text: 'LangChain reference, ParentDocumentRetriever: "Retrieve small chunks then retrieve their parent documents."'
+  url: https://reference.langchain.com/python/langchain-classic/retrievers/parent_document_retriever/ParentDocumentRetriever
+obsidian_links:
+  kind: docs
+  text: 'Obsidian Help, "Internal links": the formats of a link between notes.'
+  url: https://obsidian.md/help/links
+obsidian_backlinks:
+  kind: docs
+  text: 'Obsidian Help, "Backlinks": "A backlink for a note is a link from another note to that note."'
+  url: https://obsidian.md/help/plugins/backlinks
+obsidian_tags:
+  kind: docs
+  text: 'Obsidian Help, "Tags": a tag is written inline with a hash sign or listed in the tags property.'
+  url: https://obsidian.md/help/tags
+obsidian_properties:
+  kind: docs
+  text: 'Obsidian Help, "Properties": "Properties are stored in YAML format at the top of the file."'
+  url: https://obsidian.md/help/properties
+anthropic_pricing:
+  kind: docs
+  text: 'Anthropic pricing page, Claude Haiku 5.5 (read 2026-12-09): prices per million tokens and the higher rate for prompts over 100,000 tokens.'
+  url: https://platform.claude.com/docs/en/about-claude/pricing
+openai_pricing:
+  kind: docs
+  text: 'OpenAI API pricing page, gpt-5.4-mini and gpt-5.4-nano (read 2026-12-09).'
+  url: https://developers.openai.com/api/docs/pricing
+qdrant_segments:
+  kind: docs
+  text: 'Qdrant API schema, OptimizersConfig.default_segment_number (read in qdrant-client 1.20.0, qdrant_client/http/models/models.py): a target number of segments that the real number may differ from; 0 lets the number of CPUs decide; one search thread per segment is the recommended ratio.'
+  url: https://pypi.org/project/qdrant-client/1.20.0/
+bge_base_card:
+  kind: docs
+  text: 'Hugging Face model card, BAAI/bge-base-en-v1.5: 768 dimensions, "0.1B params", MIT licence; the instruction "Represent this sentence for searching relevant passages:" goes on queries only.'
+  url: https://huggingface.co/BAAI/bge-base-en-v1.5
+bge_small_card:
+  kind: docs
+  text: 'Hugging Face model card, BAAI/bge-small-en-v1.5: 384 dimensions, "33.4M params", MIT licence.'
+  url: https://huggingface.co/BAAI/bge-small-en-v1.5
+bge_reranker_card:
+  kind: docs
+  text: 'Hugging Face model card, BAAI/bge-reranker-v2-m3: a reranker that takes the question and the document together and outputs a similarity score; "0.6B params", Apache-2.0 licence.'
+  url: https://huggingface.co/BAAI/bge-reranker-v2-m3
+dataview:
+  kind: docs
+  text: 'Dataview documentation: "Dataview is a live index and query engine over your personal knowledge base."'
+  url: https://blacksmithgu.github.io/obsidian-dataview/
+graphrag_local:
+  kind: docs
+  text: 'GraphRAG documentation, local search: it "combines structured data from the knowledge graph with unstructured data from the input documents", entering the graph through entities matched to the question.'
+  url: https://microsoft.github.io/graphrag/query/local_search/
+ragas_lib:
+  kind: docs
+  text: 'Ragas 0.4.4, ragas.metrics.collections (docstrings read in the installed package): Faithfulness, AnswerRelevancy, ContextPrecisionWithReference, ContextRecall and AnswerAccuracy. The last three compare against a reference answer.'
+  url: https://pypi.org/project/ragas/0.4.4/
+phipson_smyth:
+  kind: paper
+  text: 'Phipson and Smyth. "Permutation p-values should never be zero: calculating exact p-values when permutations are randomly drawn". Statistical Applications in Genetics and Molecular Biology 9(1), Article 39, 2010.'
+  url: https://arxiv.org/abs/1603.05766
+wilson_nist:
+  kind: docs
+  text: 'NIST/SEMATECH e-Handbook of Statistical Methods, section 7.2.4.1 "Confidence intervals": the Wilson method for the confidence interval of a proportion, with its formula.'
+  url: https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
+neo4j_txlog:
+  kind: docs
+  text: 'Neo4j Operations Manual (5 series), "Transaction logging": db.tx_log.preallocate is true by default, and a transaction log file is rotated at db.tx_log.rotation.size, 256 MiB by default.'
+  url: https://neo4j.com/docs/operations-manual/5/database-internals/transaction-logs/

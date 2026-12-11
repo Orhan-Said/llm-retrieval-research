@@ -1,0 +1,1 @@
+{"stage": "compose", "slug": "router", "commit": "1038a43", "code": "a5676be97d", "at": "2026-12-10T23:20:01+00:00", "load1": 3.05, "corpus": "vault-S", "arm": "text2sql", "first_calls": 540, "first_call_usd_mean": 0.000256}

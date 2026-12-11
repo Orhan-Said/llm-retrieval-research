@@ -1,0 +1,22 @@
+store,batch,repeats,rows_per_s,rows_per_s_min,rows_per_s_max,call_p50_ms,call_p95_ms,errors,count_ok,durability,comparable,load1_min,load1_max,code,commit
+lancedb,1,5,127.44901183881713,81.5154707033129,140.06056913663687,7.58655,15.764864999999999,0,True,"{'storage': 'local files, lancedb defaults', 'storage_options': None, 'read_consistency_s': None}",True,23.35,28.32,01bef893c8,2422af7
+lancedb,1024,5,97441.3378174708,70386.69210058029,238004.63675443278,8.8132,,0,True,"{'storage': 'local files, lancedb defaults', 'storage_options': None, 'read_consistency_s': None}",True,23.35,28.32,01bef893c8,2422af7
+lancedb,32,5,6136.1876866164985,2791.3461633957354,6711.291552769665,4.99175,16.67731999999998,0,True,"{'storage': 'local files, lancedb defaults', 'storage_options': None, 'read_consistency_s': None}",True,17.39,26.7,01bef893c8,2422af7
+lancedb-hnsw,1,5,116.56074970921298,74.29565077355568,143.46430752462348,7.92765,18.528944999999997,0,True,"{'storage': 'local files, lancedb defaults', 'storage_options': None, 'read_consistency_s': None}",True,29.33,35.93,01bef893c8,2422af7
+lancedb-hnsw,1024,5,96365.96644483035,73355.95505844582,108819.72151615674,8.9023,,0,True,"{'storage': 'local files, lancedb defaults', 'storage_options': None, 'read_consistency_s': None}",True,29.33,35.93,01bef893c8,2422af7
+lancedb-hnsw,32,5,4414.823817388811,3223.486345321112,6730.341317326579,5.914949999999999,12.825054999999997,0,True,"{'storage': 'local files, lancedb defaults', 'storage_options': None, 'read_consistency_s': None}",True,19.4,35.24,01bef893c8,2422af7
+numpy,1,5,201.30209833905562,163.99241276359072,217.6182553366619,4.99915,7.551609999999999,0,True,"{'writes': 'new arrays in memory, not written to disk'}",False,20.33,24.87,01bef893c8,2422af7
+numpy,1024,5,75527.55340992787,72666.65365397008,126683.27693105924,7.29505,,0,True,"{'writes': 'new arrays in memory, not written to disk'}",False,20.33,24.87,01bef893c8,2422af7
+numpy,32,5,5411.325995262958,1337.3570675390392,6436.412131405,5.84065,26.022,0,True,"{'writes': 'new arrays in memory, not written to disk'}",False,19.05,25.57,01bef893c8,2422af7
+pgvector,1,5,294.227404797538,126.52680350352514,315.228734528393,3.3625,9.071765,0,True,"{'synchronous_commit': 'on', 'fsync': 'on'}",True,20.74,58.49,01bef893c8,2422af7
+pgvector,1024,5,9996.947387503598,6726.862965366272,11123.296687046142,99.21039999999999,,0,True,"{'synchronous_commit': 'on', 'fsync': 'on'}",True,21.24,58.49,01bef893c8,2422af7
+pgvector,32,5,4648.082034812861,2181.9724877405674,5372.948062664551,6.74245,16.13935,0,True,"{'synchronous_commit': 'on', 'fsync': 'on'}",True,22.07,57.3,01bef893c8,2422af7
+pgvector-hnsw,1,5,72.47410787439749,67.06064928077089,91.08836636663115,12.58905,21.485715,0,True,"{'synchronous_commit': 'on', 'fsync': 'on'}",True,20.23,27.64,01bef893c8,2422af7
+pgvector-hnsw,1024,5,95.8608430498443,86.32088060940048,138.19294816431363,8511.5936,,0,True,"{'synchronous_commit': 'on', 'fsync': 'on'}",True,19.67,47.14,01bef893c8,2422af7
+pgvector-hnsw,32,5,110.76489389748703,93.91552526195392,117.73749049766386,286.03285,379.17143999999996,0,True,"{'synchronous_commit': 'on', 'fsync': 'on'}",True,19.89,24.52,01bef893c8,2422af7
+qdrant,1,5,227.7307992895671,219.20378050020898,275.6767296206214,3.7998,7.278,0,True,"{'wait': True, 'wal': {'wal_capacity_mb': 32, 'wal_segments_ahead': 0, 'wal_retain_closed': 1}}",True,25.23,52.37,01bef893c8,2422af7
+qdrant,1024,5,3476.729034494811,3229.6817758421594,13324.323457609662,273.81039999999996,,0,True,"{'wait': True, 'wal': {'wal_capacity_mb': 32, 'wal_segments_ahead': 0, 'wal_retain_closed': 1}}",True,25.66,44.72,01bef893c8,2422af7
+qdrant,32,5,1867.665493064073,1635.1256358162811,2470.2991109678705,15.71035,23.830219999999997,0,True,"{'wait': True, 'wal': {'wal_capacity_mb': 32, 'wal_segments_ahead': 0, 'wal_retain_closed': 1}}",True,25.4,81.58,01bef893c8,2422af7
+sqlite-vec,1,5,859.5126026382261,659.670884668702,902.8233076082295,1.0545499999999999,1.9123249999999998,0,True,"{'journal_mode': 'delete', 'synchronous': 2, 'sqlite': '3.54.0'}",True,19.88,25.34,01bef893c8,2422af7
+sqlite-vec,1024,5,4075.3893724539034,3142.2456448401454,4583.28776934185,204.61205,,0,True,"{'journal_mode': 'delete', 'synchronous': 2, 'sqlite': '3.54.0'}",True,20.05,27.14,01bef893c8,2422af7
+sqlite-vec,32,5,1984.7308424791836,1248.2083651411062,2798.318513466105,12.0414,34.570074999999996,0,True,"{'journal_mode': 'delete', 'synchronous': 2, 'sqlite': '3.54.0'}",True,20.79,25.61,01bef893c8,2422af7

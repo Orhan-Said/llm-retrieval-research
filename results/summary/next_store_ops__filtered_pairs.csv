@@ -1,0 +1,81 @@
+store,filter,a,b,measure,n,mean_a,mean_b,diff,low,high,p,differing,ahead,behind,builds_agree,status,p_holm,family_size,code,commit
+sqlite-vec,outside1,meta,partition,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+sqlite-vec,scope1,meta,partition,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+sqlite-vec,scope1,meta,partition,evidence,160,0.6436755952380953,0.6436755952380953,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+sqlite-vec,scope10,meta,partition,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+sqlite-vec,scope10,meta,partition,evidence,160,0.530892857142857,0.530892857142857,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+sqlite-vec,scope50,meta,partition,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+sqlite-vec,scope50,meta,partition,evidence,160,0.4743303571428571,0.4743303571428571,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+sqlite-vec,type1,meta,partition,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+sqlite-vec,type10,meta,partition,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+sqlite-vec,type50,meta,partition,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+lancedb,outside1,prefilter,scalar,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+lancedb,scope1,prefilter,scalar,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+lancedb,scope1,prefilter,scalar,evidence,160,0.6436755952380953,0.6436755952380953,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+lancedb,scope10,prefilter,scalar,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+lancedb,scope10,prefilter,scalar,evidence,160,0.530892857142857,0.530892857142857,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+lancedb,scope50,prefilter,scalar,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+lancedb,scope50,prefilter,scalar,evidence,160,0.4743303571428571,0.4743303571428571,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+lancedb,type1,prefilter,scalar,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+lancedb,type10,prefilter,scalar,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+lancedb,type50,prefilter,scalar,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+lancedb-hnsw,outside1,ef15,ef15-scalar,recall,180,0.9855555555555556,0.9855555555555556,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+lancedb-hnsw,scope1,ef15,ef15-scalar,recall,180,0.9827777777777779,0.9827777777777779,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+lancedb-hnsw,scope1,ef15,ef15-scalar,evidence,160,0.642782738095238,0.642782738095238,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+lancedb-hnsw,scope10,ef15,ef15-scalar,recall,180,0.8081481481481482,0.7998148148148149,0.008333333333333333,-0.004999999999999992,0.021666666666666664,0.22757724227577242,73,42,31,False,ok,1.0,80,01bef893c8,2422af7
+lancedb-hnsw,scope10,ef15,ef15-scalar,evidence,160,0.43576388888888895,0.43680555555555556,-0.001041666666666666,-0.011805555555555552,0.009375,0.8487151284871512,15,6,9,False,ok,1.0,80,01bef893c8,2422af7
+lancedb-hnsw,scope50,ef15,ef15-scalar,recall,180,0.707962962962963,0.6998148148148148,0.008148148148148146,-0.01185185185185186,0.029074074074074075,0.43215678432156784,106,57,49,True,ok,1.0,80,01bef893c8,2422af7
+lancedb-hnsw,scope50,ef15,ef15-scalar,evidence,160,0.3590277777777778,0.3590277777777778,0.0,-0.01701388888888889,0.018055555555555554,0.9869013098690131,22,9,13,False,ok,1.0,80,01bef893c8,2422af7
+lancedb-hnsw,type1,ef15,ef15-scalar,recall,180,0.9644444444444444,0.9644444444444444,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+lancedb-hnsw,type10,ef15,ef15-scalar,recall,180,0.7246296296296296,0.715,0.009629629629629639,-0.004444444444444429,0.023518518518518525,0.17618238176182383,148,84,64,False,ok,1.0,80,01bef893c8,2422af7
+lancedb-hnsw,type50,ef15,ef15-scalar,recall,180,0.6937037037037037,0.6746296296296297,0.019074074074074077,0.0012962962962963015,0.03925925925925926,0.035596440355964404,136,69,67,False,ok,1.0,80,01bef893c8,2422af7
+qdrant,outside1,default,indexed,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+qdrant,scope1,default,indexed,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+qdrant,scope1,default,indexed,evidence,160,0.6436755952380953,0.6436755952380953,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+qdrant,scope10,default,indexed,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+qdrant,scope10,default,indexed,evidence,160,0.530892857142857,0.530892857142857,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+qdrant,scope50,default,indexed,recall,180,0.9381481481481482,0.9203703703703703,0.01777777777777777,0.00833333333333334,0.027407407407407408,0.0007999200079992001,119,78,41,False,ok,0.063993600639936,80,01bef893c8,2422af7
+qdrant,scope50,default,indexed,evidence,160,0.45000496031746035,0.436046626984127,0.013958333333333333,-0.0008333333333333338,0.029098958333333313,0.0663933606639336,34,23,11,False,ok,1.0,80,01bef893c8,2422af7
+qdrant,type1,default,indexed,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+qdrant,type10,default,indexed,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+qdrant,type50,default,indexed,recall,180,0.9372222222222222,0.9361111111111111,0.0011111111111111228,-0.009814814814814802,0.011851851851851863,0.8445155484451555,103,52,51,False,ok,1.0,80,01bef893c8,2422af7
+pgvector,outside1,seq,btree,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector,scope1,seq,btree,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector,scope1,seq,btree,evidence,160,0.6436755952380953,0.6436755952380953,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector,scope10,seq,btree,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector,scope10,seq,btree,evidence,160,0.530892857142857,0.530892857142857,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector,scope50,seq,btree,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector,scope50,seq,btree,evidence,160,0.4743303571428571,0.4743303571428571,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector,type1,seq,btree,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector,type10,seq,btree,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector,type50,seq,btree,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,outside1,off,strict,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope1,off,strict,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope1,off,strict,evidence,160,0.6436755952380953,0.6436755952380953,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope10,off,strict,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope10,off,strict,evidence,160,0.530892857142857,0.530892857142857,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope50,off,strict,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope50,off,strict,evidence,160,0.4743303571428571,0.4743303571428571,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,type1,off,strict,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,type10,off,strict,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,type50,off,strict,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,outside1,relaxed,strict,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope1,relaxed,strict,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope1,relaxed,strict,evidence,160,0.6436755952380953,0.6436755952380953,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope10,relaxed,strict,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope10,relaxed,strict,evidence,160,0.530892857142857,0.530892857142857,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope50,relaxed,strict,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope50,relaxed,strict,evidence,160,0.4743303571428571,0.4743303571428571,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,type1,relaxed,strict,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,type10,relaxed,strict,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,type50,relaxed,strict,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,planner chose another path,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,outside1,strict,strict-btree,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope1,strict,strict-btree,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope1,strict,strict-btree,evidence,160,0.6436755952380953,0.6436755952380953,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope10,strict,strict-btree,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope10,strict,strict-btree,evidence,160,0.530892857142857,0.530892857142857,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope50,strict,strict-btree,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,scope50,strict,strict-btree,evidence,160,0.4743303571428571,0.4743303571428571,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,type1,strict,strict-btree,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,type10,strict,strict-btree,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7
+pgvector-hnsw,type50,strict,strict-btree,recall,180,1.0,1.0,0.0,0.0,0.0,1.0,0,0,0,True,ok,1.0,80,01bef893c8,2422af7

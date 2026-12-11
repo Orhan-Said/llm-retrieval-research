@@ -1,0 +1,22 @@
+corpus,method,baseline,low,high,diff,n,ahead,behind,sign_p,differing,rule,outcome,sign_p_holm,holm_family,null_inconclusive,null_reps,raised_all_sizes,code,commit
+vault-S,link_context,graph_expand,0.038462,0.346154,0.192308,13,6,1,0.125,7,alias_raised,not raised,1.0,12,,,False,a5676be97d,1038a43
+vault-S,link_context,graph_expand,0.005782,0.084476,0.045692,147,28,12,0.016589,40,not_alias,not worse,,,0.157,1000,,a5676be97d,1038a43
+vault-S,link_bonus,graph_expand,0.038462,0.269231,0.153846,13,4,0,0.125,4,alias_raised,not raised,1.0,12,,,False,a5676be97d,1038a43
+vault-S,link_bonus,graph_expand,0.008277,0.056236,0.031973,147,16,6,0.052479,22,not_alias,not worse,,,0.035,1000,,a5676be97d,1038a43
+vault-S,link_both,graph_expand,0.038462,0.346154,0.192308,13,6,1,0.125,7,alias_raised,not raised,1.0,12,,,False,a5676be97d,1038a43
+vault-S,link_both,graph_expand,-0.006463,0.076644,0.035714,147,28,16,0.096142,44,not_alias,not worse,,,0.18,1000,,a5676be97d,1038a43
+vault-S,link_context,link_title,0.0,0.0,0.0,13,0,0,1.0,0,alias_raised,not raised,1.0,12,,,False,a5676be97d,1038a43
+vault-L,link_context,graph_expand,0.038462,0.346154,0.192308,13,6,1,0.125,7,alias_raised,not raised,1.0,12,,,False,a5676be97d,1038a43
+vault-L,link_context,graph_expand,0.00068,0.075737,0.038322,147,25,11,0.028817,36,not_alias,not worse,,,0.136,1000,,a5676be97d,1038a43
+vault-L,link_bonus,graph_expand,-0.038462,0.269231,0.115385,13,4,1,0.375,5,alias_raised,not raised,1.0,12,,,False,a5676be97d,1038a43
+vault-L,link_bonus,graph_expand,-0.001474,0.037868,0.0178,147,11,5,0.210114,16,not_alias,not worse,,,0.023,1000,,a5676be97d,1038a43
+vault-L,link_both,graph_expand,0.038462,0.346154,0.192308,13,6,1,0.125,7,alias_raised,not raised,1.0,12,,,False,a5676be97d,1038a43
+vault-L,link_both,graph_expand,-0.020068,0.061111,0.021542,147,24,16,0.268187,40,not_alias,not worse,,,0.187,1000,,a5676be97d,1038a43
+vault-L,link_context,link_title,0.0,0.0,0.0,13,0,0,1.0,0,alias_raised,not raised,1.0,12,,,False,a5676be97d,1038a43
+vault-XL,link_context,graph_expand,0.153846,0.384615,0.269231,13,7,0,0.015625,7,alias_raised,raised,0.1875,12,,,False,a5676be97d,1038a43
+vault-XL,link_context,graph_expand,-0.011791,0.063492,0.02585,147,24,15,0.199591,39,not_alias,not worse,,,0.116,1000,,a5676be97d,1038a43
+vault-XL,link_bonus,graph_expand,0.0,0.230769,0.115385,13,3,0,0.25,3,alias_raised,not raised,1.0,12,,,False,a5676be97d,1038a43
+vault-XL,link_bonus,graph_expand,-0.006576,0.032766,0.012698,147,10,5,0.301758,15,not_alias,not worse,,,0.03,1000,,a5676be97d,1038a43
+vault-XL,link_both,graph_expand,0.038462,0.384615,0.230769,13,7,1,0.070312,8,alias_raised,not raised,0.773432,12,,,False,a5676be97d,1038a43
+vault-XL,link_both,graph_expand,-0.031295,0.053515,0.011905,147,25,20,0.551484,45,not_alias,not worse,,,0.184,1000,,a5676be97d,1038a43
+vault-XL,link_context,link_title,0.0,0.0,0.0,13,0,0,1.0,0,alias_raised,not raised,1.0,12,,,False,a5676be97d,1038a43

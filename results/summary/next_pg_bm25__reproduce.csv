@@ -1,0 +1,16 @@
+size,stage,questions,k,questions_sha,commit,code,method,source,compared,equal,differing,max_abs_diff,only_published,only_rerun,reproduces,published_code,published_commit,published_mean,published_values,rerun_mean
+L,quality,180,30,df4e4d0c3c4a9a10491e6545db800a373feba4dc4138039d35038845ba602235,2422af7,01bef893c8,bm25,methods,160,160,,0.0,0,0,True,b567c34b13,c927d44,,,
+L,quality,180,30,df4e4d0c3c4a9a10491e6545db800a373feba4dc4138039d35038845ba602235,2422af7,01bef893c8,hybrid,methods,160,160,,0.0,0,0,True,b567c34b13,c927d44,,,
+S,quality,180,30,df4e4d0c3c4a9a10491e6545db800a373feba4dc4138039d35038845ba602235,2422af7,01bef893c8,bm25,methods,160,160,,0.0,0,0,True,b567c34b13,f9fa81e,,,
+S,quality,180,30,df4e4d0c3c4a9a10491e6545db800a373feba4dc4138039d35038845ba602235,2422af7,01bef893c8,hybrid,methods,160,160,,0.0,0,0,True,b567c34b13,f9fa81e,,,
+XL,quality,180,30,df4e4d0c3c4a9a10491e6545db800a373feba4dc4138039d35038845ba602235,2422af7,01bef893c8,bm25,methods,160,160,,0.0,0,0,True,b567c34b13,c927d44,,,
+XL,quality,180,30,df4e4d0c3c4a9a10491e6545db800a373feba4dc4138039d35038845ba602235,2422af7,01bef893c8,hybrid,methods,160,160,,0.0,0,0,True,b567c34b13,c927d44,,,
+L,,,,,2422af7,01bef893c8,bm25,sqlite-fts5/bm25,160,160,,0.0,0,0,True,b567c34b13,c927d44,,,
+L,,,,,2422af7,01bef893c8,hybrid,study-hybrid/terms,160,160,,0.0,0,0,True,b567c34b13,c927d44,,,
+L,,,,,2422af7,01bef893c8,ts_rank,postgres-fts/ts_rank,160,,,0.0,,,True,b567c34b13,dea14fb,0.47191964285714283,1,0.47191964285714283
+S,,,,,2422af7,01bef893c8,bm25,sqlite-fts5/bm25,160,160,,0.0,0,0,True,b567c34b13,f9fa81e,,,
+S,,,,,2422af7,01bef893c8,hybrid,study-hybrid/terms,160,160,,0.0,0,0,True,b567c34b13,f9fa81e,,,
+S,,,,,2422af7,01bef893c8,ts_rank,postgres-fts/ts_rank,160,,,0.0,,,True,b567c34b13,dea14fb,0.5615029761904762,1,0.5615029761904762
+XL,,,,,2422af7,01bef893c8,bm25,sqlite-fts5/bm25,160,160,,0.0,0,0,True,b567c34b13,c927d44,,,
+XL,,,,,2422af7,01bef893c8,hybrid,study-hybrid/terms,160,160,,0.0,0,0,True,b567c34b13,c927d44,,,
+XL,,,,,2422af7,01bef893c8,ts_rank,postgres-fts/ts_rank,160,,,0.0,,,True,b567c34b13,dea14fb,0.45629464285714283,1,0.45629464285714283

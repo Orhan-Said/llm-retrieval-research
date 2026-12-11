@@ -1,0 +1,6 @@
+<p>Each entry was opened and checked on 9 December 2026. Papers are cited for the method or claim they introduce. Vendor documentation is cited for defaults and behaviour this study did not measure itself.</p>
+<ol class="sources">
+{% for source in sources %}
+  <li id="src-{{ source.key }}"><span class="num">{{ source.number }}</span><span>{{ source.text }} <a href="{{ source.url }}" rel="noopener">{{ source.url }}</a></span></li>
+{% endfor %}
+</ol>
