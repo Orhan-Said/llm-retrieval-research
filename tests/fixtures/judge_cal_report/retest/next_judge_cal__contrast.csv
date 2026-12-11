@@ -1,0 +1,10 @@
+sheet,grader,part,weighting,metric,rater_a,rater_b,n,questions,value,low,high,p,undefined_draws,code,commit
+sc5197239cd60,g1,paired,none,agree_diff,gpt-5.4-mini,gpt-5.4-nano,114,40,-0.008333,-0.041667,0.025,0.846115,,977ef5c7b6,3d21665
+sc5197239cd60,g1,paired,none,kappa_diff,gpt-5.4-mini,gpt-5.4-nano,114,40,-0.02085,-0.107777,0.067963,0.709329,0,977ef5c7b6,3d21665
+sc5197239cd60,g1,paired,none,mean_diff,gpt-5.4-mini,person,114,40,-0.010417,-0.047917,0.03125,0.613139,,977ef5c7b6,3d21665
+sc5197239cd60,g1,paired,none,mean_diff,gpt-5.4-nano,person,114,40,-0.029167,-0.069792,0.016667,0.192581,,977ef5c7b6,3d21665
+sc5197239cd60,g1,wide,none,mean_diff,gpt-5.4-nano,person,123,86,-0.016473,-0.05499,0.023014,0.412359,,977ef5c7b6,3d21665
+sc5197239cd60,g1,all,arm_equal,mean_diff,gpt-5.4-nano,person,237,101,-0.019994,-0.048668,0.009662,0.190181,,977ef5c7b6,3d21665
+sc5197239cd60,g1,paired,none,sides_with_judge,gpt-5.4-mini,exact_match,13,11,0.590909,0.316136,0.818621,,,977ef5c7b6,3d21665
+sc5197239cd60,g1,paired,none,sides_with_judge,gpt-5.4-nano,exact_match,10,9,0.722222,0.401909,0.909582,,,977ef5c7b6,3d21665
+sc5197239cd60,g1,all,arm_equal,sides_with_judge,gpt-5.4-nano,exact_match,31,28,0.719769,0.542942,0.878572,,,977ef5c7b6,3d21665
