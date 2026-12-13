@@ -15726,7 +15726,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
 <p>These are quotes, computed from o200k_base token counts and list prices before any call, not measured spend. A fixed rule sets each arm's input, and the rules differ. The quote takes single-shot retrieval at the five longest notes of the vault in full, the rule the study uses for a first reservation, which is more than the five passages it usually shows. It takes BM25 map-reduce at full batches of 8,000 tokens, and community summaries at their target length. Map-reduce over the notes packs the communities' texts in a seeded random order for each question, and its quote is the mean over those packings. The quote prices every call at an assumed 1,500 output tokens, a guess that the measured cost in the answer table below replaces, and at the 16,000-token output cap as a bound. A map prompt asks for at most 5 points of 60 words, about 400 tokens, so 1,500 tokens is probably high for a map call and inflates the quotes of the arms that make many calls. The long-context quote prices the vault as read from the prompt cache, as every question after the first in a run would be, and its bound prices a first call that writes the cache. Claude's own tokenizer may count more tokens than o200k_base.</p>
 <div class="scroll">
 <table>
-<caption>Quoted cost of one question per arm. Calls per question follow from the two quotes, because the same prompts are priced at two output lengths. The source arm&#39;s calls are a mean over its packings. The two summary lengths other than 600 tokens ran on vault S only. The cost of building the summaries, which only the community arms pay, is not in these columns. The measured cost per answer is in the answer table below.</caption>  <thead><tr>
+<caption>Quoted cost of one question per arm. Calls per question follow from the two quotes, because the same prompts are priced at two output lengths. The source arm&#39;s calls are a mean over its packings. The two target lengths other than 600 tokens ran on vault S only. The cost of building the summaries, which only the community arms pay, is not in these columns. The measured cost per answer is in the answer table below.</caption>  <thead><tr>
     <th scope="col">Arm</th>
     <th class="num" scope="col">Vault S, calls</th>
     <th class="num" scope="col">Vault S, prompt tokens</th>
@@ -15750,7 +15750,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
       <td class="num">0.0083</td>
     </tr>
     <tr>
-      <td>Community summaries, map-reduce (C1, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 600-token target)</td>
       <td class="num">4.0</td>
       <td class="num">19,915</td>
       <td class="num">0.0050</td>
@@ -15783,7 +15783,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
       <td class="num">0.1763</td>
     </tr>
     <tr>
-      <td>Community summaries, map-reduce (C0, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C0, 600-token target)</td>
       <td class="num">2.0</td>
       <td class="num">3,769</td>
       <td class="num">0.0019</td>
@@ -15805,7 +15805,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
       <td class="num">0.7157</td>
     </tr>
     <tr>
-      <td>Community summaries, map-reduce (C1, 300 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 300-token target)</td>
       <td class="num">3.0</td>
       <td class="num">10,342</td>
       <td class="num">0.0033</td>
@@ -15816,7 +15816,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
       <td class="num">n/a</td>
     </tr>
     <tr>
-      <td>Community summaries, map-reduce (C1, 1,200 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 1,200-token target)</td>
       <td class="num">6.0</td>
       <td class="num">39,061</td>
       <td class="num">0.0084</td>
@@ -15850,7 +15850,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
 <p>The 18 questions come from 12 fact families, and questions about the same facts are not independent, so every interval here resamples the families. A paired 95% interval of a difference between two arms is therefore wide, from 0.15 to 0.46 across the contrasts below. In this section a difference is measurable when that interval lies wholly on one side of zero and its p is below 0.03. A difference whose interval includes zero is called not measurable. A difference whose interval ends exactly at zero, or whose interval excludes zero with a p of 0.03 or more, is called not settled. The Holm-adjusted p over the six contrasts of a vault is a column for readers, not the rule. Only a large gap can be measurable with 12 independent units.</p>
 <div class="scroll">
 <table>
-<caption>Every arm on the 18 corpus-wide questions of each vault. The interval is a bootstrap over the 12 fact families. USD per answer is the measured spend of the answer&#39;s own calls, and the summary build cost is spread over every answer the summaries served. Money is this project&#39;s own metering of the provider&#39;s token counts at list prices (lrr.prices), not a provider bill. Prompt tokens are the provider&#39;s count, summed over an answer&#39;s calls, cache reads included. Model seconds add up the duration of an answer&#39;s calls, which ran with other questions in flight, so they are time under load and not the time a reader waits. The two summary lengths other than 600 tokens ran on vault S once, on one summary set. An answer that lists every entry of a question&#39;s vocabulary, written with no model, would score 0.426 on vault S and 0.336 on vault L over the 7 list and theme questions. An arm must score above that on those questions before its list adds anything.</caption>  <thead><tr>
+<caption>Every arm on the 18 corpus-wide questions of each vault. The interval is a bootstrap over the 12 fact families. USD per answer is the measured spend of the answer&#39;s own calls, and the summary build cost is spread over every answer the summaries served. Money is this project&#39;s own metering of the provider&#39;s token counts at list prices (lrr.prices), not a provider bill. Prompt tokens are the provider&#39;s count, summed over an answer&#39;s calls, cache reads included. Model seconds add up the duration of an answer&#39;s calls, which ran with other questions in flight, so they are time under load and not the time a reader waits. The two target lengths other than 600 tokens ran on vault S once, on one summary set. An answer that lists every entry of a question&#39;s vocabulary, written with no model, would score 0.426 on vault S and 0.336 on vault L over the 7 list and theme questions. An arm must score above that on those questions before its list adds anything.</caption>  <thead><tr>
     <th scope="col">Vault</th>
     <th scope="col">Arm</th>
     <th class="num" scope="col">Repeats</th>
@@ -15905,7 +15905,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
     </tr>
     <tr>
       <td>Vault S</td>
-      <td>Community summaries, map-reduce (C1, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 600-token target)</td>
       <td class="num">3</td>
       <td class="num">0.293 (0.16 to 0.42)</td>
       <td class="num">0.0051</td>
@@ -15931,7 +15931,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
     </tr>
     <tr>
       <td>Vault S</td>
-      <td>Community summaries, map-reduce (C0, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C0, 600-token target)</td>
       <td class="num">3</td>
       <td class="num">0.037 (0.00 to 0.08)</td>
       <td class="num">0.0011</td>
@@ -15944,7 +15944,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
     </tr>
     <tr>
       <td>Vault S</td>
-      <td>Community summaries, map-reduce (C1, 300 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 300-token target)</td>
       <td class="num">1</td>
       <td class="num">0.310 (0.09 to 0.48)</td>
       <td class="num">0.0035</td>
@@ -15957,7 +15957,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
     </tr>
     <tr>
       <td>Vault S</td>
-      <td>Community summaries, map-reduce (C1, 1,200 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 1,200-token target)</td>
       <td class="num">1</td>
       <td class="num">0.339 (0.12 to 0.51)</td>
       <td class="num">0.0064</td>
@@ -16009,7 +16009,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
     </tr>
     <tr>
       <td>Vault L</td>
-      <td>Community summaries, map-reduce (C1, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 600-token target)</td>
       <td class="num">1</td>
       <td class="num">0.140 (0.03 to 0.25)</td>
       <td class="num">0.0396</td>
@@ -16035,7 +16035,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
     </tr>
     <tr>
       <td>Vault L</td>
-      <td>Community summaries, map-reduce (C0, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C0, 600-token target)</td>
       <td class="num">1</td>
       <td class="num">0.035 (0.00 to 0.08)</td>
       <td class="num">0.0066</td>
@@ -16069,7 +16069,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
     <tr>
       <td>H1a</td>
       <td>Vault S</td>
-      <td>Community summaries, map-reduce (C1, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 600-token target)</td>
       <td>Single-shot retrieval (link expansion, five passages)</td>
       <td class="num">+0.157</td>
       <td class="num">+0.026</td>
@@ -16082,7 +16082,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
     <tr>
       <td>H1b</td>
       <td>Vault S</td>
-      <td>Community summaries, map-reduce (C1, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 600-token target)</td>
       <td>Map-reduce over BM25 chunks, same batches as C1</td>
       <td class="num">-0.436</td>
       <td class="num">-0.629</td>
@@ -16096,7 +16096,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
       <td>H2</td>
       <td>Vault S</td>
       <td>Whole vault in one prompt</td>
-      <td>Community summaries, map-reduce (C1, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 600-token target)</td>
       <td class="num">+0.565</td>
       <td class="num">+0.454</td>
       <td class="num">+0.714</td>
@@ -16109,7 +16109,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
       <td>H3</td>
       <td>Vault S</td>
       <td>Map-reduce over the notes themselves</td>
-      <td>Community summaries, map-reduce (C1, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 600-token target)</td>
       <td class="num">+0.584</td>
       <td class="num">+0.451</td>
       <td class="num">+0.759</td>
@@ -16121,8 +16121,8 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
     <tr>
       <td>C1 against C0</td>
       <td>Vault S</td>
-      <td>Community summaries, map-reduce (C1, 600 tokens)</td>
-      <td>Community summaries, map-reduce (C0, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 600-token target)</td>
+      <td>Community summaries, map-reduce (C0, 600-token target)</td>
       <td class="num">+0.256</td>
       <td class="num">+0.121</td>
       <td class="num">+0.403</td>
@@ -16147,7 +16147,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
     <tr>
       <td>H1a</td>
       <td>Vault L</td>
-      <td>Community summaries, map-reduce (C1, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 600-token target)</td>
       <td>Single-shot retrieval (link expansion, five passages)</td>
       <td class="num">+0.036</td>
       <td class="num">-0.018</td>
@@ -16160,7 +16160,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
     <tr>
       <td>H1b</td>
       <td>Vault L</td>
-      <td>Community summaries, map-reduce (C1, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 600-token target)</td>
       <td>Map-reduce over BM25 chunks, same batches as C1</td>
       <td class="num">-0.370</td>
       <td class="num">-0.631</td>
@@ -16174,7 +16174,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
       <td>H2</td>
       <td>Vault L</td>
       <td>Whole vault in one prompt</td>
-      <td>Community summaries, map-reduce (C1, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 600-token target)</td>
       <td class="num">+0.303</td>
       <td class="num">+0.071</td>
       <td class="num">+0.489</td>
@@ -16187,7 +16187,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
       <td>H3</td>
       <td>Vault L</td>
       <td>Map-reduce over the notes themselves</td>
-      <td>Community summaries, map-reduce (C1, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 600-token target)</td>
       <td class="num">+0.504</td>
       <td class="num">+0.308</td>
       <td class="num">+0.769</td>
@@ -16199,8 +16199,8 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
     <tr>
       <td>C1 against C0</td>
       <td>Vault L</td>
-      <td>Community summaries, map-reduce (C1, 600 tokens)</td>
-      <td>Community summaries, map-reduce (C0, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 600-token target)</td>
+      <td>Community summaries, map-reduce (C0, 600-token target)</td>
       <td class="num">+0.105</td>
       <td class="num">+0.000</td>
       <td class="num">+0.207</td>
@@ -16228,11 +16228,11 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
 
 <h4>The hypotheses fixed before the run</h4>
 <ul>
-  <li><strong>H1a. Community summaries (C1, 600 tokens) score higher than single-shot retrieval.</strong> <span class="ev ev-measured">Measured</span> Community summaries here are summaries of the C1 communities, about 600 tokens each, read by map-reduce. Single-shot retrieval is the study's link expansion arm, which shows the model five passages in one call. On vault S, community summaries (C1, 600 tokens) scored 0.293 against 0.137 for single-shot retrieval, a difference of +0.157 (95% interval +0.026 to +0.338, p 0.013), a measurable lead, so the data support the hypothesis here. On vault L, community summaries (C1, 600 tokens) scored 0.140 against 0.105 for single-shot retrieval, a difference of +0.036 (95% interval -0.018 to +0.128, p 0.440), so the two are not measurably apart, and the data neither support nor reject the hypothesis here. The summaries read 33,672 prompt tokens in 4.0 calls per answer on vault S and 280,700 in 24.0 on vault L, against 1,511 and 1,485 tokens in one call for single-shot retrieval.</li>
-  <li><strong>H1b. Community summaries score higher than map-reduce over BM25 chunks with the same number of batches.</strong> <span class="ev ev-measured">Measured</span> Only this contrast can credit a gap to the summaries rather than to reading more text in more calls. On vault S, community summaries (C1, 600 tokens) scored 0.293 against 0.729 for map-reduce over BM25 chunks, a difference of -0.436 (95% interval -0.629 to -0.266, p &lt; 0.001), so it is measurably behind, and the data reject the hypothesis here. On vault L, community summaries (C1, 600 tokens) scored 0.140 against 0.511 for map-reduce over BM25 chunks, a difference of -0.370 (95% interval -0.631 to -0.188, p &lt; 0.001), so it is measurably behind, and the data reject the hypothesis here. On both vaults the BM25 arm was ahead on most questions (15 and 10 of 18).</li>
-  <li><strong>H2. On vault S, which fits in one prompt, the whole vault in the prompt scores at least as high as community summaries, within a margin of 0.10.</strong> <span class="ev ev-measured">Measured</span> On vault S, the whole vault in one prompt scored 0.859 against 0.293 for community summaries (C1, 600 tokens), a difference of +0.565 (95% interval +0.454 to +0.714, p &lt; 0.001), so it scored measurably higher, which meets the rule. The design made no hypothesis for this contrast on vault L. There, the whole vault in one prompt scored 0.444 against 0.140 for community summaries (C1, 600 tokens), a difference of +0.303 (95% interval +0.071 to +0.489, p 0.013), a measurable lead, and its Holm p is 0.039.</li>
-  <li><strong>H3. Map-reduce over the raw notes scores at least as high as map-reduce over their summaries, within the same margin.</strong> <span class="ev ev-measured">Measured</span> On vault S, map-reduce over the notes themselves scored 0.877 against 0.293 for community summaries (C1, 600 tokens), a difference of +0.584 (95% interval +0.451 to +0.759, p &lt; 0.001), so it scored measurably higher, which meets the rule. On vault L, map-reduce over the notes themselves scored 0.645 against 0.140 for community summaries (C1, 600 tokens), a difference of +0.504 (95% interval +0.308 to +0.769, p &lt; 0.001), so it scored measurably higher, which meets the rule. The difference measures what summarising lost.</li>
-  <li><strong>The two other contrasts fixed before the run.</strong> <span class="ev ev-measured">Measured</span> The first compares the C1 summaries with the coarser C0 summaries. On vault S, community summaries (C1, 600 tokens) scored 0.293 against 0.037 for community summaries at the coarser C0 level, a difference of +0.256 (95% interval +0.121 to +0.403, p &lt; 0.001), a measurable lead. On vault L, community summaries (C1, 600 tokens) scored 0.140 against 0.035 for community summaries at the coarser C0 level, a difference of +0.105 (95% interval +0.000 to +0.207, p 0.064). The interval reaches zero, so this difference is not settled. The second compares the whole vault in one prompt with single-shot retrieval. On vault S, the whole vault in one prompt scored 0.859 against 0.137 for single-shot retrieval, a difference of +0.722 (95% interval +0.583 to +0.910, p &lt; 0.001), a measurable lead. On vault L, the whole vault in one prompt scored 0.444 against 0.105 for single-shot retrieval, a difference of +0.339 (95% interval +0.146 to +0.508, p &lt; 0.001), a measurable lead.</li>
+  <li><strong>H1a. Community summaries (C1, 600-token target) score higher than single-shot retrieval.</strong> <span class="ev ev-measured">Measured</span> Community summaries here are summaries of the C1 communities, and the arm reads them by map-reduce. The call that wrote each summary asked for 600 tokens. Single-shot retrieval is the study's link expansion arm, which shows the model five passages in one call. On vault S, community summaries (C1, 600-token target) scored 0.293 against 0.137 for single-shot retrieval, a difference of +0.157 (95% interval +0.026 to +0.338, p 0.013), a measurable lead, so the data support the hypothesis here. On vault L, community summaries (C1, 600-token target) scored 0.140 against 0.105 for single-shot retrieval, a difference of +0.036 (95% interval -0.018 to +0.128, p 0.440), so the two are not measurably apart, and the data neither support nor reject the hypothesis here. The summaries read 33,672 prompt tokens in 4.0 calls per answer on vault S and 280,700 in 24.0 on vault L, against 1,511 and 1,485 tokens in one call for single-shot retrieval.</li>
+  <li><strong>H1b. Community summaries score higher than map-reduce over BM25 chunks with the same number of batches.</strong> <span class="ev ev-measured">Measured</span> Only this contrast can credit a gap to the summaries rather than to reading more text in more calls. On vault S, community summaries (C1, 600-token target) scored 0.293 against 0.729 for map-reduce over BM25 chunks, a difference of -0.436 (95% interval -0.629 to -0.266, p &lt; 0.001), so it is measurably behind, and the data reject the hypothesis here. On vault L, community summaries (C1, 600-token target) scored 0.140 against 0.511 for map-reduce over BM25 chunks, a difference of -0.370 (95% interval -0.631 to -0.188, p &lt; 0.001), so it is measurably behind, and the data reject the hypothesis here. On both vaults the BM25 arm was ahead on most questions (15 and 10 of 18).</li>
+  <li><strong>H2. On vault S, which fits in one prompt, the whole vault in the prompt scores at least as high as community summaries, within a margin of 0.10.</strong> <span class="ev ev-measured">Measured</span> On vault S, the whole vault in one prompt scored 0.859 against 0.293 for community summaries (C1, 600-token target), a difference of +0.565 (95% interval +0.454 to +0.714, p &lt; 0.001), so it scored measurably higher, which meets the rule. The design made no hypothesis for this contrast on vault L. There, the whole vault in one prompt scored 0.444 against 0.140 for community summaries (C1, 600-token target), a difference of +0.303 (95% interval +0.071 to +0.489, p 0.013), a measurable lead, and its Holm p is 0.039.</li>
+  <li><strong>H3. Map-reduce over the raw notes scores at least as high as map-reduce over their summaries, within the same margin.</strong> <span class="ev ev-measured">Measured</span> On vault S, map-reduce over the notes themselves scored 0.877 against 0.293 for community summaries (C1, 600-token target), a difference of +0.584 (95% interval +0.451 to +0.759, p &lt; 0.001), so it scored measurably higher, which meets the rule. On vault L, map-reduce over the notes themselves scored 0.645 against 0.140 for community summaries (C1, 600-token target), a difference of +0.504 (95% interval +0.308 to +0.769, p &lt; 0.001), so it scored measurably higher, which meets the rule. The difference measures what summarising lost.</li>
+  <li><strong>The two other contrasts fixed before the run.</strong> <span class="ev ev-measured">Measured</span> The first compares the C1 summaries with the coarser C0 summaries. On vault S, community summaries (C1, 600-token target) scored 0.293 against 0.037 for community summaries at the coarser C0 level, a difference of +0.256 (95% interval +0.121 to +0.403, p &lt; 0.001), a measurable lead. On vault L, community summaries (C1, 600-token target) scored 0.140 against 0.035 for community summaries at the coarser C0 level, a difference of +0.105 (95% interval +0.000 to +0.207, p 0.064). The interval reaches zero, so this difference is not settled. The second compares the whole vault in one prompt with single-shot retrieval. On vault S, the whole vault in one prompt scored 0.859 against 0.137 for single-shot retrieval, a difference of +0.722 (95% interval +0.583 to +0.910, p &lt; 0.001), a measurable lead. On vault L, the whole vault in one prompt scored 0.444 against 0.105 for single-shot retrieval, a difference of +0.339 (95% interval +0.146 to +0.508, p &lt; 0.001), a measurable lead.</li>
   <li><strong>In short, the data support H1a on vault S, and H2 and H3 on every vault the design named for them. They reject H1b on both vaults. On vault L the data neither support nor reject H1a.</strong> On vault S the summaries beat single-shot retrieval. Map-reduce over BM25 chunks, with the same number of batches, beat the summaries on both vaults. So the summaries were not shown to add anything beyond reading more text in more calls. <span class="ev ev-opinion">Opinion</span> On these vaults the summary step lost facts that the questions needed, and the BM25 batches kept more of them. The retention table further down counts how many of five kinds of fact the summaries repeat word for word. It has no row for the BM25 batches, and no table puts the retention of a summary next to the scores of the answers built on it, so this reading stays untested.</li>
 </ul>
 <h4>Cost and time next to the score</h4>
@@ -16279,7 +16279,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
       <td class="num">0.000</td>
     </tr>
     <tr>
-      <td>Community summaries, map-reduce (C1, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C1, 600-token target)</td>
       <td class="num">0.293 (0.16 to 0.42)</td>
       <td class="num">0.140 (0.03 to 0.25)</td>
       <td class="num">-0.153</td>
@@ -16295,7 +16295,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
       <td class="num">0.000</td>
     </tr>
     <tr>
-      <td>Community summaries, map-reduce (C0, 600 tokens)</td>
+      <td>Community summaries, map-reduce (C0, 600-token target)</td>
       <td class="num">0.037 (0.00 to 0.08)</td>
       <td class="num">0.035 (0.00 to 0.08)</td>
       <td class="num">-0.002</td>
@@ -16310,7 +16310,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; color: var(--i
   <li><strong>Every arm's mean score was lower on vault L than on vault S, and no table tests any of these falls.</strong> <span class="ev ev-measured">Measured</span> The whole vault in one prompt fell the most, from 0.859 to 0.444 (-0.415). Map-reduce over the notes fell from 0.877 to 0.645, map-reduce over BM25 chunks from 0.729 to 0.511, and community summaries from 0.293 to 0.140. Single-shot retrieval (0.137 to 0.105) and the C0 summaries (0.037 to 0.035) started low and moved little. The table gives each interval. No table pairs the two vaults, so this section does not call any of these falls measurable. On the 6 questions about one division, whose truth is the same on both vaults, the whole vault in one prompt scored 1.000 on vault S and 0.833 on vault L, and map-reduce over the notes 0.491 and 0.444. Every other arm scored 0.000 on them on vault L. With 6 questions these are descriptions, not tests.</li>
   <li><strong>Re-running the final reduce call with a small context changed almost nothing.</strong> <span class="ev ev-measured">Measured</span> A map-reduce arm's reduce call reads up to 90,000 tokens of points (REDUCE_TOKENS in <code>src/lrr/next/global_q/settings.py</code>). A GraphRAG-like setup gives the reduce call a much smaller context, so a sensitivity run made the reduce call again from the stored points, keeping the highest-rated points up to 8,000 tokens (REDUCE_SENSITIVITY in the same file). An answer whose points already fit in 8,000 tokens was copied without a call. Those re-runs are the rows whose arm name ends in _rc8k. On vault S no _rc8k row made a call, and each equals its arm, so no answer there had more than 8,000 tokens of points. On vault L only map-reduce over the notes had such answers. Its re-run made 0.78 reduce calls per corpus-wide question, which cost 2.613 USD per 1,000 answers on top of the original run, and it scored 0.646 (95% interval 0.46 to 0.86) against 0.645 with the full reduce context. No table pairs the two, so that change is not tested.</li>
   <li><strong>The matching rule moved the scores a little and did not change which side of community summaries the map-reduce arms fell on.</strong> <span class="ev ev-measured">Measured</span> An answer's list items are matched to the question's vocabulary before scoring, and the design fixed four matching rules before the run, from exact matching to token F1 thresholds of 0.5, 0.6 (the primary) and 0.8. Under every rule, on both vaults, the mean of map-reduce over BM25 chunks and of map-reduce over the notes stayed above the mean of community summaries. Exact matching lowered map-reduce over the notes on vault S from 0.877 to 0.834 and the whole vault in one prompt from 0.859 to 0.850. These are means with no interval, so the sweep checks direction only.</li>
-  <li><strong>Shorter or longer summaries did not score higher than the 600-token ones on the one repeat each ran.</strong> <span class="ev ev-measured">Measured</span> On vault S, in the first repeat and with one summary set, summaries of about 300 tokens scored 0.310 and summaries of about 1,200 tokens 0.339, against 0.359 for 600 tokens in the same repeat. One repeat of each, with no paired interval, cannot show a difference. All three stay far below map-reduce over BM25 chunks.</li>
+  <li><strong>Summaries at a shorter or longer target did not score higher than those at the 600-token target on the one repeat each ran.</strong> <span class="ev ev-measured">Measured</span> On vault S, in the first repeat and with one summary set, summaries at the 300-token target scored 0.310 and summaries at the 1,200-token target 0.339, against 0.359 at the 600-token target in the same repeat. One repeat of each, with no paired interval, cannot show a difference. All three stay far below map-reduce over BM25 chunks.</li>
 </ul>
 
 <h4>What the summaries repeat word for word</h4>
