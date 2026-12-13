@@ -360,6 +360,8 @@ uv run python -m lrr.next.global_q.summary                                 # nex
 
 `communities` with `--rounds` above 0 is the timed pass (`--rounds 0` skips the timing). `stage` is paid and needs both keys. It runs the preflight call, the community summaries, the answer arms, the re-reduce and the judge of one corpus in order, under one cap. The command requires `--max-usd`, which caps every paid file of the corpus together, so a rerun resumes without paying twice. The design planned $4.00 for vault-S and $8.00 for vault-L, and you can read the vault-S results before paying for vault-L. A stage that stops at its cap exits with status 3. The step commands that `stage` calls (`preflight`, `summaries`, `run`, `rereduce`, `judge`) require `--max-usd` as well.
 
+`measured_usd_per_q` in `next_global_q__costs.csv` is the mean cost of an arm's answers over all 24 questions of a vault, the 18 corpus-wide ones and the 6 that each ask about one division, while `usd_per_q` in the rows of `next_global_q__answers.csv` whose `scope` is `corpus`, the cost per answer that the report shows, covers only the 18 corpus-wide questions.
+
 ### Filters, writes and concurrency (`store_ops`)
 
 It measures filtered vector search, inserts, updates and deletes with the freshness that readers see, and several clients querying at once, in the vector stores of the storage benchmark on the XL vectors.
@@ -492,7 +494,7 @@ uv run python -m lrr.report.build && (cd report && npx playwright test)
 ./scripts/verify.sh                            # import check, pyright, ruff, pytest with coverage, mcp-vault and report page checks, secrets scan
 ```
 
-The Docker tests are off unless `LRR_DOCKER_TESTS=1`, and they rebuild the tables the storage benchmark uses, so do not run them between benchmark runs. The report checks open `results/report/index.html` from disk, so build it first. The three tests in `tests/test_vault_mcp.py` that start the real MCP server are skipped until `npm ci` has run in `mcp-vault`.
+The Docker tests are off unless `LRR_DOCKER_TESTS=1`, and they rebuild the tables the storage benchmark uses, so do not run them between benchmark runs. The report checks open `results/report/index.html` from disk, so build it first. The three tests in `tests/test_vault_mcp.py` that start the real MCP server are skipped until `npm ci` has run in `mcp-vault`. The tests need a git checkout, because the code version comes from git, and in a copy of the tree without `.git`, such as a zip download, it reads `unknown` and 8 tests in `tests/test_next_global_q_costs.py`, `tests/test_next_global_q_paid.py` and `tests/test_next_global_q_run.py` fail with "code 'unknown' does not name a code version".
 
 ## Data and licences
 
